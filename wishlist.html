@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!--=============== FLATICON ===============-->
+    <link
+      rel="stylesheet"
+      href="https://cdn-uicons.flaticon.com/2.0.0/uicons-regular-straight/css/uicons-regular-straight.css"
+    />
+
+    <!--=============== SWIPER CSS ===============-->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"
+    />
+
+    <!--=============== CSS ===============-->
+    <link rel="stylesheet" href="./assets/css/styles.css" />
+
+    <title>Liora — Wishlist</title>
+  </head>
+  <body>
+    <!--=============== HEADER ===============-->
+    <!--=============== HEADER ===============-->
+  <!--=============== HEADER ===============-->
+  <header class="header">
+    <div class="header__top">
+      <div class="header__container container">
+        <div class="header__contact">
+          <span>Fresh flowers for every special moment 🌷</span>
+        </div>
+
+        <a href="login-register.html" class="header__top-action">
+          Log In / Sign Up
+        </a>
+      </div>
+    </div>
+
+    <nav class="nav container">
+      <div class="nav__menu" id="nav-menu">
+
+        <ul class="nav__list custom-nav">
+
+          <li class="nav__item brand-item">
+            <a href="index.html" class="nav__link brand-logo">LIORA</a>
+          </li>
+
+          <li class="nav__item">
+            <a href="flower.html" class="nav__link active-link">Flowers</a>
+          </li>
+
+
+
+          <li class="nav__item">
+            <a href="mother.html" class="nav__link">Mother’s Day</a>
+          </li>
+          <li class="nav__item">
+            <a href="birthday.html" class="nav__link">Birthday</a>
+          </li>
+
+
+          <li class="nav__item search-center">
+            <div class="header__search custom-search">
+              <input type="text" placeholder="Search flowers..." class="form__input search-input" />
+              <button class="search__btn">
+                <img src="assets/img/search.png" alt="search icon" />
+              </button>
+            </div>
+          </li>
+
+
+
+          <li class="nav__item">
+            <a href="birthday.html" class="nav__link">New Year</a>
+          </li>
+
+          <li class="nav__item">
+            <a href="valentine.html" class="nav__link">Valentine</a>
+          </li>
+          <li class="nav__item">
+            <a href="valentine.html" class="nav__link">Occasions</a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="header__user-actions">
+
+        <a href="wishlist.html" class="header__action-btn" title="Wishlist">
+          <img src="assets/img/heart-pink.svg" alt="Wishlist" />
+        </a>
+
+        <a href="cart.html" class="header__action-btn" title="Cart">
+          <img src="assets/img/cart-pink.svg" alt="Cart" />
+        </a>
+
+        <a href="chatbot.html" class="header__action-btn" title="AI Assistant">
+          <img src="assets/img/robot-pink.svg" alt="AI Assistant" class="robot-icon" />
+        </a>
+
+              <!-- Cute Menu Dropdown -->
+        <div class="user-menu-container">
+          <a href="#" class="header__action-btn user-menu-btn" title="My Liora Menu">
+            <img src="assets/img/menu-pink.svg" alt="Menu" />
+          </a>
+
+          <!-- Beautiful dropdown list -->
+          <div class="user-dropdown">
+            <ul>
+              <li><a href="login-register.html">🌸 Log In / Sign Up</a></li>
+              <li><a href="accounts.html">👤 My Account</a></li>
+              <li><a href="calendar.html">📅 Calendar & Schedule Delivery</a></li>
+              <li><a href="deliveryMap.html">📍 Locate My Delivery</a></li>
+              <li><a href="accounts.html">🎁 Flower Points & Rewards</a></li>
+              <li><a href="wishlist.html">❤️ My Wishlist</a></li>
+              <li><a href="cart.html">🛒 My Cart</a></li>
+              <li class="divider"></li>
+              <li><a href="flower.html">🌷 Browse All Flowers</a></li>
+              <li><a href="occasions.html">🎉 Special Occasions</a></li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </nav>
+  </header>
+
+    <!--=============== MAIN ===============-->
+    <main class="main">
+
+      <div class="cart__header cart__header-box container">
+  <h2 class="section__title">
+    <span>Your</span> Wishlist
+  </h2>
+  <p class="delivery__order">Save your favorite flowers for later 💕</p>
+</div>
+
+
+      <!--=============== WISHLIST ===============-->
+    <!--=============== WISHLIST ===============-->
+<section class="wishlist section--lg container">
+  <div class="table__container">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Image</th>
+          <th>Name</th>
+          <th>Price</th>
+          <th>Stock Status</th>
+          <th>Action</th>
+          <th>Remove</th>
+        </tr>
+      </thead>
+
+      <tbody id="wishlist-items">
+        <tr class="wishlist-item">
+          <td>
+            <img
+              src="./assets/img/product-1-2.jpg"
+              alt="Romantic Rose Bouquet"
+              class="table__img"
+            />
+          </td>
+          <td>
+            <a href="details.html" class="table__link">
+              <h3 class="table__title">Romantic Rose Bouquet</h3>
+            </a>
+            <p class="table__description">
+              Fresh handpicked roses in elegant wrapping.
+            </p>
+          </td>
+          <td>
+            <span class="table__price">$110</span>
+          </td>
+          <td><span class="table__stock">In Stock</span></td>
+          <td>
+            <a href="#" class="btn btn--sm wishlist-add-cart">Add to Cart</a>
+          </td>
+          <td>
+            <button class="table__remove wishlist-remove" aria-label="Remove Romantic Rose Bouquet from wishlist" type="button">
+              <i class="fi fi-rs-trash table__trash"></i>
+            </button>
+          </td>
+        </tr>
+
+        <tr class="wishlist-item">
+          <td>
+            <img
+              src="./assets/img/product-7-1.jpg"
+              alt="Fresh Tulip Delight"
+              class="table__img"
+            />
+          </td>
+          <td>
+            <a href="details.html" class="table__link">
+              <h3 class="table__title">Fresh Tulip Delight</h3>
+            </a>
+            <p class="table__description">
+              Vibrant tulips perfect for any occasion.
+            </p>
+          </td>
+          <td>
+            <span class="table__price">$95</span>
+          </td>
+          <td><span class="table__stock">In Stock</span></td>
+          <td>
+            <a href="#" class="btn btn--sm wishlist-add-cart">Add to Cart</a>
+          </td>
+          <td>
+            <button class="table__remove wishlist-remove" aria-label="Remove Fresh Tulip Delight from wishlist" type="button">
+              <i class="fi fi-rs-trash table__trash"></i>
+            </button>
+          </td>
+        </tr>
+
+        <tr class="wishlist-item">
+          <td>
+            <img
+              src="./assets/img/product-2-1.jpg"
+              alt="Elegant Lily Arrangement"
+              class="table__img"
+            />
+          </td>
+          <td>
+            <a href="details.html" class="table__link">
+              <h3 class="table__title">Elegant Lily Arrangement</h3>
+            </a>
+            <p class="table__description">
+              Pure white lilies with soft greenery.
+            </p>
+          </td>
+          <td>
+            <span class="table__price">$130</span>
+          </td>
+          <td><span class="table__stock">In Stock</span></td>
+          <td>
+            <a href="#" class="btn btn--sm wishlist-add-cart">Add to Cart</a>
+          </td>
+          <td>
+            <button class="table__remove wishlist-remove" aria-label="Remove Elegant Lily Arrangement from wishlist" type="button">
+              <i class="fi fi-rs-trash table__trash"></i>
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div id="wishlist-empty" class="wishlist__empty" style="display: none;">
+      <h3>Your wishlist is empty 💔</h3>
+      <p>Add your favorite flowers and gifts to see them here.</p>
+      <a href="flower.html" class="btn">Browse Flowers</a>
+    </div>
+  </div>
+</section>
+    </main>
+
+  
+
+    <!--=============== SWIPER JS ===============-->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+    <!--=============== MAIN JS ===============-->
+    <script src="assets/js/main.js"></script>
+  </body>
+</html>

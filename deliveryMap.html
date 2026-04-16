@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!--=============== FLATICON ===============-->
+  <link rel="stylesheet"
+    href="https://cdn-uicons.flaticon.com/2.0.0/uicons-regular-straight/css/uicons-regular-straight.css" />
+
+  <!--=============== LEAFLET CSS ===============-->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+  <!--=============== SWIPER CSS ===============-->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+
+  <!--=============== CSS ===============-->
+  <link rel="stylesheet" href="./assets/css/styles.css" />
+
+  <title>Liora — Track Your Delivery</title>
+
+  <style>
+    #map {
+      height: 450px;
+      border-radius: 12px;
+    }
+
+    .progress-bar {
+      height: 12px;
+      background: #eee;
+      border-radius: 9999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #e89bc2, #c14e8f);
+      transition: width 1s ease;
+    }
+  </style>
+</head>
+
+<body>
+  <header class="header">
+    <div class="header__top">
+      <div class="header__container container">
+        <div class="header__contact">
+          <span>Fresh flowers for every special moment 🌷</span>
+        </div>
+
+        <a href="login-register.html" class="header__top-action">
+          Log In / Sign Up
+        </a>
+      </div>
+    </div>
+
+    <nav class="nav container">
+      <div class="nav__menu" id="nav-menu">
+
+        <ul class="nav__list custom-nav">
+
+          <li class="nav__item brand-item">
+            <a href="index.html" class="nav__link brand-logo">LIORA</a>
+          </li>
+
+          <li class="nav__item">
+            <a href="flower.html" class="nav__link active-link">Flowers</a>
+          </li>
+
+
+
+          <li class="nav__item">
+            <a href="mother.html" class="nav__link">Mother’s Day</a>
+          </li>
+          <li class="nav__item">
+            <a href="birthday.html" class="nav__link">Birthday</a>
+          </li>
+
+
+          <li class="nav__item search-center">
+            <div class="header__search custom-search">
+              <input type="text" placeholder="Search flowers..." class="form__input search-input" />
+              <button class="search__btn">
+                <img src="assets/img/search.png" alt="search icon" />
+              </button>
+            </div>
+          </li>
+
+
+
+          <li class="nav__item">
+            <a href="birthday.html" class="nav__link">New Year</a>
+          </li>
+
+          <li class="nav__item">
+            <a href="valentine.html" class="nav__link">Valentine</a>
+          </li>
+          <li class="nav__item">
+            <a href="valentine.html" class="nav__link">Occasions</a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="header__user-actions">
+
+        <a href="wishlist.html" class="header__action-btn" title="Wishlist">
+          <img src="assets/img/heart-pink.svg" alt="Wishlist" />
+        </a>
+
+        <a href="cart.html" class="header__action-btn" title="Cart">
+          <img src="assets/img/cart-pink.svg" alt="Cart" />
+        </a>
+
+        <a href="chatbot.html" class="header__action-btn" title="AI Assistant">
+          <img src="assets/img/robot-pink.svg" alt="AI Assistant" class="robot-icon" />
+        </a>
+
+              <!-- Cute Menu Dropdown -->
+        <div class="user-menu-container">
+          <a href="#" class="header__action-btn user-menu-btn" title="My Liora Menu">
+            <img src="assets/img/menu-pink.svg" alt="Menu" />
+          </a>
+
+          <!-- Beautiful dropdown list -->
+          <div class="user-dropdown">
+            <ul>
+              <li><a href="login-register.html">🌸 Log In / Sign Up</a></li>
+              <li><a href="accounts.html">👤 My Account</a></li>
+              <li><a href="calendar.html">📅 Calendar & Schedule Delivery</a></li>
+              <li><a href="deliveryMap.html">📍 Locate My Delivery</a></li>
+              <li><a href="accounts.html">🎁 Flower Points & Rewards</a></li>
+              <li><a href="wishlist.html">❤️ My Wishlist</a></li>
+              <li><a href="cart.html">🛒 My Cart</a></li>
+              <li class="divider"></li>
+              <li><a href="flower.html">🌷 Browse All Flowers</a></li>
+              <li><a href="occasions.html">🎉 Special Occasions</a></li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </nav>
+  </header>
+
+  <!--=============== MAIN ===============-->
+  <main class="main">
+  
+
+    <!--=============== DELIVERY TRACKING ===============-->
+<section class="delivery section container" style="padding-top: 2rem;">
+  <div class="delivery__header delivery__header-box">
+  <h2 class="section__title" style="margin-bottom: .5rem;">
+    <span>Track</span> Your Order
+  </h2>
+  <p class="delivery__order">Order #LIO-784392 • Placed on March 27, 2026</p>
+</div>
+
+      <div class="delivery__progress">
+        <div class="progress-bar">
+          <div class="progress-fill" id="progressFill" style="width: 70%"></div>
+        </div>
+
+        <div class="progress-steps">
+          <div class="step active">
+            <div class="step-circle">1</div>
+            <span>Pending</span>
+          </div>
+
+          <div class="step active">
+            <div class="step-circle">2</div>
+            <span>Preparing</span>
+          </div>
+
+          <div class="step active">
+            <div class="step-circle">3</div>
+            <span>In Transit</span>
+          </div>
+
+          <div class="step">
+            <div class="step-circle">4</div>
+            <span>Delivered</span>
+          </div>
+        </div>
+
+        <div id="map"></div>
+
+        <div class="delivery__info grid" style="margin-top: 2rem;">
+          <div>
+            <h4>Current Location</h4>
+            <p><strong>Truck is near Sulaymaniyah</strong></p>
+            <p>Estimated delivery: Tomorrow by 2:00 PM</p>
+          </div>
+          <div>
+            <h4>Your Bouquet</h4>
+            <p>Romantic Rose Bouquet × 2</p>
+            <p>Total: $232</p>
+          </div>
+        </div>
+    </section>
+    </main>
+    <!--=============== LEAFLET JS ===============-->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <!--=============== SWIPER JS ===============-->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+    <!--=============== MAIN JS ===============-->
+    <script src="assets/js/main.js"></script>
+
+</body>
+
+</html>
