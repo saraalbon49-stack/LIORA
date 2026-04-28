@@ -13,11 +13,16 @@
     <!--=============== SWIPER CSS ===============-->
     <link
       rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"
+      href="assets/css/swiper.css"
     />
 
+    <!--=============== SEARCH CSS ===============-->
+    <link rel="stylesheet" href="assets/css/search.css" />
     <!--=============== CSS ===============-->
     <link rel="stylesheet" href="./assets/css/styles.css" />
+    <script src="assets/js/search.js"></script>
+    
+
 
     <title>Liora — Wishlist</title>
   </head>
@@ -139,118 +144,15 @@
 
       <!--=============== WISHLIST ===============-->
     <!--=============== WISHLIST ===============-->
-<section class="wishlist section--lg container">
-  <div class="table__container">
-    <table class="table">
-      <thead>
-        <tr>
-          <th>Image</th>
-          <th>Name</th>
-          <th>Price</th>
-          <th>Stock Status</th>
-          <th>Action</th>
-          <th>Remove</th>
-        </tr>
-      </thead>
+<section class="products container section--lg">
+  <div class="products__container grid" id="wishlist-items">
+    <!-- JS will inject products here -->
+  </div>
 
-      <tbody id="wishlist-items">
-        <tr class="wishlist-item">
-          <td>
-            <img
-              src="./assets/img/product-1-2.jpg"
-              alt="Romantic Rose Bouquet"
-              class="table__img"
-            />
-          </td>
-          <td>
-            <a href="details.html" class="table__link">
-              <h3 class="table__title">Romantic Rose Bouquet</h3>
-            </a>
-            <p class="table__description">
-              Fresh handpicked roses in elegant wrapping.
-            </p>
-          </td>
-          <td>
-            <span class="table__price">$110</span>
-          </td>
-          <td><span class="table__stock">In Stock</span></td>
-          <td>
-            <a href="#" class="btn btn--sm wishlist-add-cart">Add to Cart</a>
-          </td>
-          <td>
-            <button class="table__remove wishlist-remove" aria-label="Remove Romantic Rose Bouquet from wishlist" type="button">
-              <i class="fi fi-rs-trash table__trash"></i>
-            </button>
-          </td>
-        </tr>
-
-        <tr class="wishlist-item">
-          <td>
-            <img
-              src="./assets/img/product-7-1.jpg"
-              alt="Fresh Tulip Delight"
-              class="table__img"
-            />
-          </td>
-          <td>
-            <a href="details.html" class="table__link">
-              <h3 class="table__title">Fresh Tulip Delight</h3>
-            </a>
-            <p class="table__description">
-              Vibrant tulips perfect for any occasion.
-            </p>
-          </td>
-          <td>
-            <span class="table__price">$95</span>
-          </td>
-          <td><span class="table__stock">In Stock</span></td>
-          <td>
-            <a href="#" class="btn btn--sm wishlist-add-cart">Add to Cart</a>
-          </td>
-          <td>
-            <button class="table__remove wishlist-remove" aria-label="Remove Fresh Tulip Delight from wishlist" type="button">
-              <i class="fi fi-rs-trash table__trash"></i>
-            </button>
-          </td>
-        </tr>
-
-        <tr class="wishlist-item">
-          <td>
-            <img
-              src="./assets/img/product-2-1.jpg"
-              alt="Elegant Lily Arrangement"
-              class="table__img"
-            />
-          </td>
-          <td>
-            <a href="details.html" class="table__link">
-              <h3 class="table__title">Elegant Lily Arrangement</h3>
-            </a>
-            <p class="table__description">
-              Pure white lilies with soft greenery.
-            </p>
-          </td>
-          <td>
-            <span class="table__price">$130</span>
-          </td>
-          <td><span class="table__stock">In Stock</span></td>
-          <td>
-            <a href="#" class="btn btn--sm wishlist-add-cart">Add to Cart</a>
-          </td>
-          <td>
-            <button class="table__remove wishlist-remove" aria-label="Remove Elegant Lily Arrangement from wishlist" type="button">
-              <i class="fi fi-rs-trash table__trash"></i>
-            </button>
-          </td>
-        </tr>
-      </tbody>
-    </table>
-
-    <div id="wishlist-empty" class="wishlist__empty" style="display: none;">
-      <h3>Your wishlist is empty 💔</h3>
-      <p>Add your favorite flowers and gifts to see them here.</p>
-      <a href="flower.html" class="btn">Browse Flowers</a>
-    </div>
+  <div id="wishlist-empty" class="wishlist__empty" style="display:none;">
+    <h3>Your wishlist is empty 💔</h3>
+    <p>Add your favorite flowers and gifts to see them here.</p>
+    <a href="flower.html" class="btn">Browse Flowers</a>
   </div>
 </section>
     </main>
@@ -258,9 +160,11 @@
   
 
     <!--=============== SWIPER JS ===============-->
-    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
-
+    <script src="assets/js/swiper.js"></script>
+<script src="assets/js/wishlist.js"></script>
     <!--=============== MAIN JS ===============-->
     <script src="assets/js/main.js"></script>
+     <!--=============== search ===============-->
+    <script src="assets/js/search.js"></script>
   </body>
 </html>

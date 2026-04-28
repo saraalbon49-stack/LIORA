@@ -1,28 +1,34 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <!--=============== FLATICON ===============-->
-    <link
-      rel="stylesheet"
-      href="https://cdn-uicons.flaticon.com/2.0.0/uicons-regular-straight/css/uicons-regular-straight.css"
-    />
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <!--=============== SWIPER CSS ===============-->
-    <link
-      rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"
-    />
+  <!--=============== PAGE TITLE ===============-->
+  <title>🌷 Liora — My Account</title>
+  <meta name="description" content="Manage your orders, reward points, addresses & profile at Liora Floral Boutique 💖">
 
-    <!--=============== CSS ===============-->
-    <link rel="stylesheet" href="./assets/css/styles.css" />
+  <!--=============== FAVICON ===============-->
+  <link rel="icon" href="./assets/img/logo.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./assets/img/logo.svg">
 
-    <title>Liora — My Account</title>
-  </head>
-  <body>
-     <!--=============== HEADER ===============-->
+  <!--=============== FLATICON ===============-->
+  <link rel="stylesheet"
+    href="https://cdn-uicons.flaticon.com/2.0.0/uicons-regular-straight/css/uicons-regular-straight.css" />
+
+  <!--=============== SWIPER CSS ===============-->
+  <link rel="stylesheet" href="assets/css/swiper.css" />
+
+  <!--=============== SEARCH CSS ===============-->
+  <link rel="stylesheet" href="assets/css/search.css" />
+
+  <!--=============== MAIN STYLES ===============-->
+  <link rel="stylesheet" href="./assets/css/styles.css" />
+</head>
+
+<body>
+  <!--=============== HEADER ===============-->
   <header class="header">
     <div class="header__top">
       <div class="header__container container">
@@ -97,7 +103,7 @@
           <img src="assets/img/robot-pink.svg" alt="AI Assistant" class="robot-icon" />
         </a>
 
-              <!-- Cute Menu Dropdown -->
+        <!-- Cute Menu Dropdown -->
         <div class="user-menu-container">
           <a href="#" class="header__action-btn user-menu-btn" title="My Liora Menu">
             <img src="assets/img/menu-pink.svg" alt="Menu" />
@@ -110,7 +116,7 @@
               <li><a href="accounts.html">👤 My Account</a></li>
               <li><a href="calendar.html">📅 Calendar & Schedule Delivery</a></li>
               <li><a href="deliveryMap.html">📍 Locate My Delivery</a></li>
-              <li><a href="accounts.html">🎁 Flower Points & Rewards</a></li>
+              <li><a href="accounts.html#reward-points">🎁 Flower Points & Rewards</a></li>
               <li><a href="wishlist.html">❤️ My Wishlist</a></li>
               <li><a href="cart.html">🛒 My Cart</a></li>
               <li class="divider"></li>
@@ -123,284 +129,195 @@
       </div>
     </nav>
   </header>
-    <!--=============== MAIN ===============-->
-    <main class="main">
-     
+  <!--=============== MAIN ===============-->
+  <main class="main">
 
-      <!--=============== ACCOUNTS ===============-->
-      <section class="accounts section--lg">
-        <div class="accounts__container container grid">
-          <div class="account__tabs">
-            <p class="account__tab active-tab" data-target="#dashboard">
-              <i class="fi fi-rs-settings-sliders"></i> Dashboard
-            </p>
-            <p class="account__tab" data-target="#orders">
-              <i class="fi fi-rs-shopping-bag"></i> Orders
-            </p>
-            <p class="account__tab" data-target="#reward-points">
-              <i class="fi fi-rs-gift"></i> Reward Points
-            </p>
-            <p class="account__tab" data-target="#update-profile">
-              <i class="fi fi-rs-user"></i> Update Profile
-            </p>
-            <p class="account__tab" data-target="#address">
-              <i class="fi fi-rs-marker"></i> My Address
-            </p>
-            <p class="account__tab" data-target="#change-password">
-              <i class="fi fi-rs-settings-sliders"></i> Change Password
-            </p>
-            <p class="account__tab">
-              <i class="fi fi-rs-exit"></i> Logout
-            </p>
+
+    <!--=============== ACCOUNTS ===============-->
+    <section class="accounts section--lg">
+        <div class="delivery__header delivery__header-box">
+        <h2 class="section__title" style="margin-bottom: .5rem; font-size: 2.2rem;">
+          <span style="color: #e83e7c;">My</span> Account
+        </h2>
+        <p class="delivery__order">My account</p>
+      </div>
+      <div class="accounts__container container grid">
+        <div class="account__tabs">
+          <p class="account__tab active-tab" data-target="#dashboard">
+            <i class="fi fi-rs-settings-sliders"></i> Dashboard
+          </p>
+          <p class="account__tab" data-target="#orders">
+            <i class="fi fi-rs-shopping-bag"></i> Orders
+          </p>
+          <p class="account__tab" data-target="#reward-points">
+            <i class="fi fi-rs-gift"></i> Reward Points
+          </p>
+          <p class="account__tab" data-target="#update-profile">
+            <i class="fi fi-rs-user"></i> Update Profile
+          </p>
+          <p class="account__tab" data-target="#address">
+            <i class="fi fi-rs-marker"></i> My Address
+          </p>
+          <p class="account__tab" data-target="#change-password">
+            <i class="fi fi-rs-settings-sliders"></i> Change Password
+          </p>
+          <p class="account__tab">
+            <i class="fi fi-rs-exit"></i> Logout
+          </p>
+        </div>
+
+        <div class="tabs__content">
+          <div class="tab__content active-tab" content id="dashboard">
+            <h3 class="tab__header">Hello Rosie</h3>
+            <div class="tab__body">
+              <p class="tab__description">
+                From your account dashboard, you can easily check and view your
+                recent orders, manage your shipping and billing addresses,
+                save special calendar dates, track your reward points, and edit
+                your password and account details.
+              </p>
+            </div>
           </div>
 
-          <div class="tabs__content">
-            <div class="tab__content active-tab" content id="dashboard">
-              <h3 class="tab__header">Hello Rosie</h3>
-              <div class="tab__body">
-                <p class="tab__description">
-                  From your account dashboard, you can easily check and view your
-                  recent orders, manage your shipping and billing addresses,
-                  save special calendar dates, track your reward points, and edit
-                  your password and account details.
-                </p>
+          <div class="tab__content" content id="orders">
+            <h3 class="tab__header">Your Orders</h3>
+            <div class="tab__body">
+              <table class="placed__order-table">
+                <thead>
+                  <tr>
+                    <th>Orders</th>
+                    <th>Date</th>
+                    <th>Status</th>
+                    <th>Totals</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>#1357</td>
+                    <td>March 19, 2026</td>
+                    <td>Processing</td>
+                    <td>$125.00</td>
+                    <td><a href="#" class="view__order">View</a></td>
+                  </tr>
+                  <tr>
+                    <td>#2468</td>
+                    <td>June 29, 2026</td>
+                    <td>Completed</td>
+                    <td>$364.00</td>
+                    <td><a href="#" class="view__order">View</a></td>
+                  </tr>
+                  <tr>
+                    <td>#2366</td>
+                    <td>August 02, 2026</td>
+                    <td>Completed</td>
+                    <td>$280.00</td>
+                    <td><a href="#" class="view__order">View</a></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="tab__content" content id="reward-points">
+            <h3 class="tab__header">My Reward Points</h3>
+            <div class="tab__body">
+              <p class="tab__description" style="margin-bottom: 1rem;">
+                Collect Flower Points with every order and use them later for
+                discounts, special gifts, and exclusive bouquet offers.
+              </p>
+
+              <table class="placed__order-table">
+                <thead>
+                  <tr>
+                    <th>Current Points</th>
+                    <th>Reward Level</th>
+                    <th>Next Reward</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>120 Points</td>
+                    <td>Silver Bloom</td>
+                    <td>200 Points = 10% Discount</td>
+                    <td>Active</td>
+                  </tr>
+                </tbody>
+              </table>
+
+              <div style="margin-top: 1rem;">
+                <a href="flower.html" class="btn btn--md">Earn More Points</a>
               </div>
             </div>
+          </div>
 
-            <div class="tab__content" content id="orders">
-              <h3 class="tab__header">Your Orders</h3>
-              <div class="tab__body">
-                <table class="placed__order-table">
-                  <thead>
-                    <tr>
-                      <th>Orders</th>
-                      <th>Date</th>
-                      <th>Status</th>
-                      <th>Totals</th>
-                      <th>Actions</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <td>#1357</td>
-                      <td>March 19, 2026</td>
-                      <td>Processing</td>
-                      <td>$125.00</td>
-                      <td><a href="#" class="view__order">View</a></td>
-                    </tr>
-                    <tr>
-                      <td>#2468</td>
-                      <td>June 29, 2026</td>
-                      <td>Completed</td>
-                      <td>$364.00</td>
-                      <td><a href="#" class="view__order">View</a></td>
-                    </tr>
-                    <tr>
-                      <td>#2366</td>
-                      <td>August 02, 2026</td>
-                      <td>Completed</td>
-                      <td>$280.00</td>
-                      <td><a href="#" class="view__order">View</a></td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-            </div>
-
-            <div class="tab__content" content id="reward-points">
-              <h3 class="tab__header">My Reward Points</h3>
-              <div class="tab__body">
-                <p class="tab__description" style="margin-bottom: 1rem;">
-                  Collect Flower Points with every order and use them later for
-                  discounts, special gifts, and exclusive bouquet offers.
-                </p>
-
-                <table class="placed__order-table">
-                  <thead>
-                    <tr>
-                      <th>Current Points</th>
-                      <th>Reward Level</th>
-                      <th>Next Reward</th>
-                      <th>Status</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <td>120 Points</td>
-                      <td>Silver Bloom</td>
-                      <td>200 Points = 10% Discount</td>
-                      <td>Active</td>
-                    </tr>
-                  </tbody>
-                </table>
-
-                <div style="margin-top: 1rem;">
-                  <a href="flower.html" class="btn btn--md">Earn More Points</a>
+          <div class="tab__content" content id="update-profile">
+            <h3 class="tab__header">Update Profile</h3>
+            <div class="tab__body">
+              <form class="form grid">
+                <div class="form__group grid">
+                  <input type="text" placeholder="First Name" class="form__input" />
+                  <input type="text" placeholder="Last Name" class="form__input" />
                 </div>
-              </div>
+                <input type="text" placeholder="Username" class="form__input" />
+                <input type="email" placeholder="Email Address" class="form__input" />
+                <div class="form__btn">
+                  <button class="btn btn--md">Save Changes</button>
+                </div>
+              </form>
             </div>
+          </div>
 
-            <div class="tab__content" content id="update-profile">
-              <h3 class="tab__header">Update Profile</h3>
-              <div class="tab__body">
-                <form class="form grid">
-                  <div class="form__group grid">
-                    <input
-                      type="text"
-                      placeholder="First Name"
-                      class="form__input"
-                    />
-                    <input
-                      type="text"
-                      placeholder="Last Name"
-                      class="form__input"
-                    />
-                  </div>
-                  <input
-                    type="text"
-                    placeholder="Username"
-                    class="form__input"
-                  />
-                  <input
-                    type="email"
-                    placeholder="Email Address"
-                    class="form__input"
-                  />
-                  <div class="form__btn">
-                    <button class="btn btn--md">Save Changes</button>
-                  </div>
-                </form>
-              </div>
+          <div class="tab__content" content id="address">
+            <h3 class="tab__header">Shipping Address</h3>
+            <div class="tab__body">
+              <address class="address">
+                3522 Interstate <br />
+                75 Business Spur, <br />
+                Sault Ste. <br />
+                Marie, Mi 49783
+              </address>
+              <p class="city">New York</p>
+              <a href="#" class="edit">Edit</a>
             </div>
+          </div>
 
-            <div class="tab__content" content id="address">
-              <h3 class="tab__header">Shipping Address</h3>
-              <div class="tab__body">
-                <address class="address">
-                  3522 Interstate <br />
-                  75 Business Spur, <br />
-                  Sault Ste. <br />
-                  Marie, Mi 49783
-                </address>
-                <p class="city">New York</p>
-                <a href="#" class="edit">Edit</a>
-              </div>
-            </div>
-
-            <div class="tab__content" content id="change-password">
-              <h3 class="tab__header">Change Password</h3>
-              <div class="tab__body">
-                <form class="form grid">
-                  <input
-                    type="password"
-                    placeholder="Current Password"
-                    class="form__input"
-                  />
-                  <input
-                    type="password"
-                    placeholder="New Password"
-                    class="form__input"
-                  />
-                  <input
-                    type="password"
-                    placeholder="Confirm Password"
-                    class="form__input"
-                  />
-                  <div class="form__btn">
-                    <button class="btn btn--md">Save Password</button>
-                  </div>
-                </form>
-              </div>
+          <div class="tab__content" content id="change-password">
+            <h3 class="tab__header">Change Password</h3>
+            <div class="tab__body">
+              <form class="form grid">
+                <input type="password" placeholder="Current Password" class="form__input" />
+                <input type="password" placeholder="New Password" class="form__input" />
+                <input type="password" placeholder="Confirm Password" class="form__input" />
+                <div class="form__btn">
+                  <button class="btn btn--md">Save Password</button>
+                </div>
+              </form>
             </div>
           </div>
         </div>
-      </section>
-    </main>
-<!--=============== NEWSLETTER ===============-->
-      <section class="newsletter section home__newsletter">
-        <div class="newsletter__container container grid">
-          <h3 class="newsletter__title flex">
-            <img src="./assets/img/icon-email.svg" alt="" class="newsletter__icon" />
-            Sign in to Newsletter
-          </h3>
-          <p class="newsletter__description">
-            ...and receive $25 coupon for first shopping.
-          </p>
-          <form action="" class="newsletter__form">
-            <input type="text" placeholder="Enter Your Email" class="newsletter__input" />
-            <button type="submit" class="newsletter__btn">Subscribe</button>
-          </form>
-        </div>
-      </section>
-    <!--=============== FOOTER ===============-->
-    <footer class="footer container">
-      <div class="footer__container grid">
-        <div class="footer__content">
-          <a href="index.html" class="footer__logo">
-            <img src="./assets/img/logo.svg" alt="" class="footer__logo-img" />
-          </a>
-          <h4 class="footer__subtitle">Contact</h4>
-          <p class="footer__description">
-            <span>Address:</span> 13 Tlemcen Road, Street 32, Beb-Wahren
-          </p>
-          <p class="footer__description">
-            <span>Phone:</span> +01 2222 365 /(+91) 01 2345 6789
-          </p>
-          <p class="footer__description">
-            <span>Hours:</span> 10:00 - 18:00, Mon - Sat
-          </p>
-
-          <div class="footer__social">
-            <h4 class="footer__subtitle">Follow Me</h4>
-            <div class="footer__links flex">
-              <a href="#"><img src="./assets/img/icon-facebook.svg" alt="" class="footer__social-icon" /></a>
-              <a href="#"><img src="./assets/img/icon-twitter.svg" alt="" class="footer__social-icon" /></a>
-              <a href="#"><img src="./assets/img/icon-instagram.svg" alt="" class="footer__social-icon" /></a>
-              <a href="#"><img src="./assets/img/icon-pinterest.svg" alt="" class="footer__social-icon" /></a>
-              <a href="#"><img src="./assets/img/icon-youtube.svg" alt="" class="footer__social-icon" /></a>
-            </div>
-          </div>
-        </div>
-
-        <div class="footer__content">
-          <h3 class="footer__title">Address</h3>
-          <ul class="footer__links">
-            <li><a href="#" class="footer__link">About Us</a></li>
-            <li><a href="#" class="footer__link">Delivery Information</a></li>
-            <li><a href="#" class="footer__link">Privacy Policy</a></li>
-            <li><a href="#" class="footer__link">Terms & Conditions</a></li>
-            <li><a href="#" class="footer__link">Contact Us</a></li>
-            <li><a href="#" class="footer__link">Support Center</a></li>
-          </ul>
-        </div>
-
-        <div class="footer__content">
-          <h3 class="footer__title">My Account</h3>
-          <ul class="footer__links">
-            <li><a href="#" class="footer__link">Sign In</a></li>
-            <li><a href="cart.html" class="footer__link">View Cart</a></li>
-            <li><a href="wishlist.html" class="footer__link">My Wishlist</a></li>
-            <li><a href="#" class="footer__link">Track My Order</a></li>
-            <li><a href="#" class="footer__link">Help</a></li>
-            <li><a href="#" class="footer__link">Order</a></li>
-          </ul>
-        </div>
-
-        <div class="footer__content">
-          <h3 class="footer__title">Secured Payed Gateways</h3>
-          <img src="./assets/img/payment-method.png" alt="" class="payment__img" />
-        </div>
       </div>
+    </section>
+  </main>
+  <!--=============== SWIPER JS ===============-->
+  <script src="assets/js/swiper.js"></script>
 
-      <div class="footer__bottom">
-        <p class="copyright">&copy; 2026 Liora. All right reserved</p>
-      </div>
-    </footer>
+  <!--=============== SEARCH JS ===============-->
+  <script src="assets/js/search.js"></script>
+  <!--=============== MAIN JS ===============-->
+  <script src="assets/js/main.js"></script>
+  <!--<script src="assets/js/account.js"></script>
+    <div id="login-popup" class="login-popup">
 
-    <!--=============== SWIPER JS ===============-->
-    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <div class="popup-box">
+    <h2>🌸 Oops!</h2>
+    <p>Please login first 💖</p>
+    <button id="go-login-btn">Go to Login</button>
+  </div>
+</div>
+=============== search ===============
+    <script src="assets/js/search.js"></script>-->
+</body>
 
-    <!--=============== MAIN JS ===============-->
-    <script src="assets/js/main.js"></script>
-  </body>
 </html>

@@ -10,19 +10,22 @@
     href="https://cdn-uicons.flaticon.com/2.0.0/uicons-regular-straight/css/uicons-regular-straight.css" />
 
   <!--=============== SWIPER CSS ===============-->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+  <link rel="stylesheet" href="assets/css/swiper.css">
 
+  <!--=============== SEARCH CSS ===============-->
+  <link rel="stylesheet" href="assets/css/search.css">
   <!--=============== CSS ===============-->
   <link rel="stylesheet" href="./assets/css/styles.css" />
 
   <!-- ✅ ADD THIS: details-extra.css  (paste contents into your styles.css or link separately) -->
   <link rel="stylesheet" href="./assets/css/details-extra.css" />
 
+  
   <title>Liora — Flower Detail</title>
 </head>
 
 <body>
-<header class="header">
+  <header class="header">
     <div class="header__top">
       <div class="header__container container">
         <div class="header__contact">
@@ -48,15 +51,12 @@
             <a href="flower.html" class="nav__link active-link">Flowers</a>
           </li>
 
-
-
           <li class="nav__item">
-            <a href="mother.html" class="nav__link">Mother’s Day</a>
+            <a href="mother.html" class="nav__link">Mother's Day</a>
           </li>
           <li class="nav__item">
             <a href="birthday.html" class="nav__link">Birthday</a>
           </li>
-
 
           <li class="nav__item search-center">
             <div class="header__search custom-search">
@@ -66,8 +66,6 @@
               </button>
             </div>
           </li>
-
-
 
           <li class="nav__item">
             <a href="birthday.html" class="nav__link">New Year</a>
@@ -96,7 +94,7 @@
           <img src="assets/img/robot-pink.svg" alt="AI Assistant" class="robot-icon" />
         </a>
 
-              <!-- Cute Menu Dropdown -->
+        <!-- Cute Menu Dropdown -->
         <div class="user-menu-container">
           <a href="#" class="header__action-btn user-menu-btn" title="My Liora Menu">
             <img src="assets/img/menu-pink.svg" alt="Menu" />
@@ -136,7 +134,8 @@
 
         <!-- LEFT: Images -->
         <div class="details__group">
-          <img id="detail-img-main" src="./assets/img/product-8-1.jpg" alt="Flower" class="details__img details__img--main" />
+          <img id="detail-img-main" src="./assets/img/product-8-1.jpg" alt="Flower"
+            class="details__img details__img--main" />
           <div class="details__thumbnails" id="detail-thumbnails">
             <!-- Thumbnails injected by JS -->
           </div>
@@ -222,90 +221,6 @@
       </div>
     </section>
 
-    <!--=============== DETAILS TAB ===============-->
-    <section class="details__tab container">
-      <div class="detail__tabs">
-        <span class="detail__tab active-tab" data-target="#reviews">Reviews (3)</span>
-      </div>
-
-      <div class="details__tabs-content">
-        <div class="details__tab-content active-tab" id="reviews">
-          <div class="reviews__container grid">
-
-            <div class="review__single">
-              <div>
-                <img src="./assets/img/avatar-1.jpg" alt="" class="review__img" />
-                <h4 class="review__title">Sara Ahmed</h4>
-              </div>
-              <div class="review__data">
-                <div class="review__rating">
-                  <i class="fi fi-rs-star"></i><i class="fi fi-rs-star"></i><i class="fi fi-rs-star"></i>
-                  <i class="fi fi-rs-star"></i><i class="fi fi-rs-star"></i>
-                </div>
-                <p class="review__description">
-                  The bouquet looked elegant and fresh. The wrapping was beautiful and it made a lovely gift.
-                </p>
-                <span class="review__date">January 14, 2026 at 3:12 pm</span>
-              </div>
-            </div>
-
-            <div class="review__single">
-              <div>
-                <img src="./assets/img/avatar-2.jpg" alt="" class="review__img" />
-                <h4 class="review__title">Meriem Ali</h4>
-              </div>
-              <div class="review__data">
-                <div class="review__rating">
-                  <i class="fi fi-rs-star"></i><i class="fi fi-rs-star"></i><i class="fi fi-rs-star"></i>
-                  <i class="fi fi-rs-star"></i><i class="fi fi-rs-star"></i>
-                </div>
-                <p class="review__description">
-                  Very pretty and the delivery was on time. I would order this bouquet again.
-                </p>
-                <span class="review__date">February 9, 2026 at 6:45 pm</span>
-              </div>
-            </div>
-
-            <div class="review__single">
-              <div>
-                <img src="./assets/img/avatar-3.jpg" alt="" class="review__img" />
-                <h4 class="review__title">Noor Hassan</h4>
-              </div>
-              <div class="review__data">
-                <div class="review__rating">
-                  <i class="fi fi-rs-star"></i><i class="fi fi-rs-star"></i><i class="fi fi-rs-star"></i>
-                  <i class="fi fi-rs-star"></i><i class="fi fi-rs-star"></i>
-                </div>
-                <p class="review__description">
-                  The flowers smelled amazing and stayed fresh for days. Perfect choice for a romantic surprise.
-                </p>
-                <span class="review__date">March 3, 2026 at 10:01 am</span>
-              </div>
-            </div>
-
-          </div>
-
-          <div class="review__form">
-            <h4 class="review__form-title">Add a review</h4>
-            <div class="rate__product">
-              <i class="fi fi-rs-star"></i><i class="fi fi-rs-star"></i><i class="fi fi-rs-star"></i>
-              <i class="fi fi-rs-star"></i><i class="fi fi-rs-star"></i>
-            </div>
-            <form action="" class="form grid">
-              <textarea class="form__input textarea" placeholder="Write Comment"></textarea>
-              <div class="form__group grid">
-                <input type="text" placeholder="Name" class="form__input" />
-                <input type="email" placeholder="Email" class="form__input" />
-              </div>
-              <div class="form__btn">
-                <button class="btn" type="button">Submit Review</button>
-              </div>
-            </form>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <!--=============== RELATED PRODUCTS ===============-->
     <section class="products container section--lg">
       <h3 class="section__title"><span>Related</span> Products</h3>
@@ -316,387 +231,166 @@
 
   </main>
 
-
   <!--=============== SWIPER JS ===============-->
-  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
-
+  <script src="assets/js/swiper.js"></script>
+  <!--=============== SEARCH JS ===============-->
+  <script src="assets/js/search.js"></script>
   <!--=============== MAIN JS ===============-->
   <script src="assets/js/main.js"></script>
 
-  <!--=============== DETAILS JS ===============-->
-  <!--
-    ✅ You can either:
-    (A) Keep this inline here as-is, OR
-    (B) Cut everything inside this <script> tag and paste it into a new file:
-        assets/js/details.js
-        then replace this block with:
-        <script src="assets/js/details.js"></script>
-  -->
+  <!-- ✅ AUTO-LOAD CORRECT COLLECTION SCRIPT — ALL 12 FLOWER TYPES READY -->
   <script>
-    // ============================================================
-    // FLOWER DATA — all 12 flower types
-    // Link to any flower like: details.html?id=rose
-    // ============================================================
-    const flowerData = {
+    (function () {
+      const id = new URLSearchParams(window.location.search).get("id") || "";
 
-      rose: {
-        title: "Romantic Rose Bouquet",
-        category: "Bouquets",
-        badge: "Hot",
-        price: "$116",
-        oldPrice: "$200.00",
-        discount: "42% Off",
-        image: "assets/img/product-8-1.jpg",
-        images: ["assets/img/product-8-1.jpg", "assets/img/product-8-2.jpg"],
-        description: "Fresh handpicked roses arranged in a stunning bouquet, perfect for birthdays, anniversaries, and heartfelt romantic surprises. Each rose is selected for peak bloom freshness and arranged with elegant ribbon and luxury wrapping.",
-        details: {
-          "Flower Type": "Rose",
-          "Color": "Red / Pink / White",
-          "Stems": "24 stems",
-          "Freshness": "7–10 days",
-          "Occasion": "Romantic, Anniversary, Birthday",
-          "Fragrance": "Strong floral",
-        }
-      },
+      // Extract collection name from ID (e.g., "rose-red" → "rose", "tulip-pink" → "tulip")
+      const collection = id.split("-")[0];
 
-      tulip: {
-        title: "Fresh Tulip Delight",
-        category: "Bouquets",
-        badge: "Hot",
-        price: "$95",
-        oldPrice: "$130.00",
-        discount: "27% Off",
-        image: "assets/img/product-1-1.jpg",
-        images: ["assets/img/product-1-1.jpg", "assets/img/product-1-2.jpg"],
-        description: "Cheerful and elegant tulips in a soft pastel wrap, ideal for spring celebrations, Mother's Day, and thoughtful gifting. Available in pink, purple, yellow, and white varieties.",
-        details: {
-          "Flower Type": "Tulip",
-          "Color": "Pink / Purple / Yellow / White",
-          "Stems": "20 stems",
-          "Freshness": "5–7 days",
-          "Occasion": "Spring, Mother's Day, Casual Gift",
-          "Fragrance": "Mild",
-        }
-      },
+      // ✅ ALL COLLECTIONS MAPPED — Just create the JS file and you're done!
+      const collectionMap = {
+        "buttercup": "buttercup.js",
+        "daffodil": "daffodils.js",
+        "daisy": "daisy.js",
+        "rose": "rose.js",
+        "tulip": "tulip.js",
+        "lily": "lily.js",
+        "orchid": "orchids.js",
+        "sunflower": "sunflower.js",
+        "mixed": "mixed_flower.js",
+        "minirose": "minirose.js",
+        "vip": "vip.js",
+        "gift": "gifts.js",
+        "bear": "bearchocolate.js",
+        "chocolate": "bearchocolate.js"
+      };
 
-      lily: {
-        title: "Elegant Lily Arrangement",
-        category: "Bouquets",
-        badge: "New",
-        price: "$130",
-        oldPrice: "$160.00",
-        discount: "19% Off",
-        image: "assets/img/product-2-1.jpg",
-        images: ["assets/img/product-2-1.jpg", "assets/img/product-2-2.jpg"],
-        description: "Luxurious white and cream lilies beautifully arranged for elegant gifting. Their rich fragrance and long vase life make them a favorite for weddings, sympathy gifts, and formal occasions.",
-        details: {
-          "Flower Type": "Lily",
-          "Color": "White / Cream / Blush",
-          "Stems": "15 stems",
-          "Freshness": "8–12 days",
-          "Occasion": "Wedding, Sympathy, Formal Events",
-          "Fragrance": "Strong & sweet",
-        }
-      },
+      const scriptName = collectionMap[collection] || "buttercup.js";
 
-      orchid: {
-        title: "Exotic Orchid Basket",
-        category: "Premium",
-        badge: "VIP",
-        price: "$150",
-        oldPrice: "$195.00",
-        discount: "23% Off",
-        image: "assets/img/product-4-1.jpg",
-        images: ["assets/img/product-4-1.jpg", "assets/img/product-4-2.jpg"],
-        description: "A breathtaking arrangement of exotic orchids presented in a premium wicker basket. Perfect as a luxury gift for special occasions, corporate events, or as a statement home decoration.",
-        details: {
-          "Flower Type": "Orchid",
-          "Color": "Purple / White / Pink",
-          "Stems": "10 stems",
-          "Freshness": "2–3 weeks",
-          "Occasion": "Corporate, Luxury Gift, Home Decor",
-          "Fragrance": "Subtle & delicate",
-        }
-      },
-
-      sunflower: {
-        title: "Golden Sunflower Bouquet",
-        category: "Bouquets",
-        badge: "Happy",
-        price: "$88",
-        oldPrice: "$115.00",
-        discount: "23% Off",
-        image: "assets/img/product-6-1.jpg",
-        images: ["assets/img/product-6-1.jpg", "assets/img/product-6-2.jpg"],
-        description: "Bright and cheerful sunflowers that radiate warmth and joy. A beautiful gift for friends, birthdays, and anyone who needs a little sunshine in their day. Wrapped in rustic kraft paper.",
-        details: {
-          "Flower Type": "Sunflower",
-          "Color": "Golden Yellow",
-          "Stems": "12 stems",
-          "Freshness": "7–9 days",
-          "Occasion": "Birthday, Friendship, Cheer-Up",
-          "Fragrance": "Light, earthy",
-        }
-      },
-
-      mixed: {
-        title: "Vibrant Mixed Bouquet",
-        category: "Bouquets",
-        badge: "-22%",
-        price: "$120",
-        oldPrice: "$155.00",
-        discount: "22% Off",
-        image: "assets/img/product-3-1.jpg",
-        images: ["assets/img/product-3-1.jpg", "assets/img/product-3-2.jpg"],
-        description: "A vibrant explosion of seasonal flowers handpicked and artfully combined into a stunning mixed bouquet. Every arrangement is one-of-a-kind — roses, lilies, daisies, and more in one beautiful package.",
-        details: {
-          "Flower Type": "Mixed",
-          "Color": "Multicolor",
-          "Stems": "30+ stems",
-          "Freshness": "6–8 days",
-          "Occasion": "All Occasions",
-          "Fragrance": "Mixed floral",
-        }
-      },
-
-      buttercup: {
-        title: "Sunny Buttercup Bunch",
-        category: "Seasonal",
-        badge: "Spring",
-        price: "$72",
-        oldPrice: "$95.00",
-        discount: "24% Off",
-        image: "assets/img/product-5-1.jpg",
-        images: ["assets/img/product-5-1.jpg", "assets/img/product-5-2.jpg"],
-        description: "Delicate and charming buttercups gathered in a light, airy bunch. Their bright yellow petals bring a sense of carefree spring joy and make a wonderful casual gift or table centerpiece.",
-        details: {
-          "Flower Type": "Buttercup",
-          "Color": "Bright Yellow",
-          "Stems": "25 stems",
-          "Freshness": "4–6 days",
-          "Occasion": "Spring, Casual, Picnic",
-          "Fragrance": "Faint & fresh",
-        }
-      },
-
-      daisy: {
-        title: "Classic Daisy Bouquet",
-        category: "Bouquets",
-        badge: "Fresh",
-        price: "$65",
-        oldPrice: "$85.00",
-        discount: "24% Off",
-        image: "assets/img/product-7-1.jpg",
-        images: ["assets/img/product-7-1.jpg", "assets/img/product-7-2.jpg"],
-        description: "Innocent and timeless, daisies symbolize purity and new beginnings. This cheerful bouquet is perfect for children's birthdays, get-well-soon gifts, and casual celebrations.",
-        details: {
-          "Flower Type": "Daisy",
-          "Color": "White & Yellow",
-          "Stems": "30 stems",
-          "Freshness": "5–7 days",
-          "Occasion": "Casual, Get-well, Kids Birthday",
-          "Fragrance": "Light & fresh",
-        }
-      },
-
-      minirose: {
-        title: "Mini Rose Gift Box",
-        category: "Gift Box",
-        badge: "Bestseller",
-        price: "$99",
-        oldPrice: "$125.00",
-        discount: "21% Off",
-        image: "assets/img/product-9-1.jpg",
-        images: ["assets/img/product-9-1.jpg", "assets/img/product-9-2.jpg"],
-        description: "Adorable mini roses arranged in a premium gift box — an irresistibly cute and elegant gift. Available in pastel pink, red, and blush tones, perfect for Valentine's Day, anniversaries, and surprises.",
-        details: {
-          "Flower Type": "Mini Rose",
-          "Color": "Pink / Red / Blush",
-          "Stems": "50 mini stems",
-          "Freshness": "6–8 days",
-          "Occasion": "Valentine, Anniversary, Surprise",
-          "Fragrance": "Sweet floral",
-        }
-      },
-
-      daffodil: {
-        title: "Golden Daffodil Bouquet",
-        category: "Seasonal",
-        badge: "Spring",
-        price: "$78",
-        oldPrice: "$100.00",
-        discount: "22% Off",
-        image: "assets/img/product-10-1.jpg",
-        images: ["assets/img/product-10-1.jpg", "assets/img/product-10-2.jpg"],
-        description: "Bright daffodils herald the arrival of spring with their cheerful golden trumpets. A symbol of hope and renewal, this bouquet makes a perfect gift for new beginnings and springtime celebrations.",
-        details: {
-          "Flower Type": "Daffodil",
-          "Color": "Yellow & White",
-          "Stems": "20 stems",
-          "Freshness": "5–7 days",
-          "Occasion": "Spring, New Beginnings, Easter",
-          "Fragrance": "Light & fresh",
-        }
-      },
-
-      women: {
-        title: "Women's Special Bouquet",
-        category: "Gift Collection",
-        badge: "For Her",
-        price: "$145",
-        oldPrice: "$185.00",
-        discount: "22% Off",
-        image: "assets/img/product-11-1.jpg",
-        images: ["assets/img/product-11-1.jpg", "assets/img/product-11-2.jpg"],
-        description: "A curated collection of feminine blooms — roses, peonies, and lavender — arranged in a signature Liora pink box. The perfect gift to celebrate the women in your life on any occasion.",
-        details: {
-          "Flower Type": "Mixed (Roses, Peonies, Lavender)",
-          "Color": "Pink / Purple / White",
-          "Stems": "25 stems",
-          "Freshness": "7–10 days",
-          "Occasion": "Women's Day, Birthday, Mother's Day",
-          "Fragrance": "Rich & floral",
-        }
-      },
-
-      men: {
-        title: "Men's Bold Arrangement",
-        category: "Gift Collection",
-        badge: "For Him",
-        price: "$135",
-        oldPrice: "$170.00",
-        discount: "21% Off",
-        image: "assets/img/product-12-1.jpg",
-        images: ["assets/img/product-12-1.jpg", "assets/img/product-12-2.jpg"],
-        description: "A strong, bold arrangement of deep-toned flowers — dark red roses, tropical foliage, and black-wrap styling — designed to make a lasting impression. A sophisticated gift for the modern man.",
-        details: {
-          "Flower Type": "Mixed (Dark Rose, Tropical)",
-          "Color": "Deep Red / Black / Green",
-          "Stems": "20 stems",
-          "Freshness": "7–9 days",
-          "Occasion": "Birthday, Congratulations, Groomsmen",
-          "Fragrance": "Deep & earthy",
-        }
-      }
-
-    };
-
-    // ============================================================
-    // ALL PRODUCTS for Related section (shown on every page)
-    // ============================================================
-    const allProducts = [
-      { id: "rose",      title: "Romantic Rose Bouquet",    price: "$116", oldPrice: "$200.00", image: "assets/img/product-8-1.jpg",  image2: "assets/img/product-8-2.jpg",  badge: "Hot",        category: "Bouquets" },
-      { id: "tulip",     title: "Fresh Tulip Delight",      price: "$95",  oldPrice: "$130.00", image: "assets/img/product-1-1.jpg",  image2: "assets/img/product-1-2.jpg",  badge: "Hot",        category: "Bouquets" },
-      { id: "lily",      title: "Elegant Lily Arrangement", price: "$130", oldPrice: "$160.00", image: "assets/img/product-2-1.jpg",  image2: "assets/img/product-2-2.jpg",  badge: "New",        category: "Bouquets" },
-      { id: "orchid",    title: "Exotic Orchid Basket",     price: "$150", oldPrice: "$195.00", image: "assets/img/product-4-1.jpg",  image2: "assets/img/product-4-2.jpg",  badge: "VIP",        category: "Premium"  },
-      { id: "sunflower", title: "Golden Sunflower Bouquet", price: "$88",  oldPrice: "$115.00", image: "assets/img/product-6-1.jpg",  image2: "assets/img/product-6-2.jpg",  badge: "Happy",      category: "Bouquets" },
-      { id: "mixed",     title: "Vibrant Mixed Bouquet",    price: "$120", oldPrice: "$155.00", image: "assets/img/product-3-1.jpg",  image2: "assets/img/product-3-2.jpg",  badge: "-22%",       category: "Bouquets" },
-      { id: "buttercup", title: "Sunny Buttercup Bunch",    price: "$72",  oldPrice: "$95.00",  image: "assets/img/product-5-1.jpg",  image2: "assets/img/product-5-2.jpg",  badge: "Spring",     category: "Seasonal" },
-      { id: "daisy",     title: "Classic Daisy Bouquet",    price: "$65",  oldPrice: "$85.00",  image: "assets/img/product-7-1.jpg",  image2: "assets/img/product-7-2.jpg",  badge: "Fresh",      category: "Bouquets" },
-      { id: "minirose",  title: "Mini Rose Gift Box",       price: "$99",  oldPrice: "$125.00", image: "assets/img/product-9-1.jpg",  image2: "assets/img/product-9-2.jpg",  badge: "Bestseller", category: "Gift Box" },
-      { id: "daffodil",  title: "Golden Daffodil Bouquet",  price: "$78",  oldPrice: "$100.00", image: "assets/img/product-10-1.jpg", image2: "assets/img/product-10-2.jpg", badge: "Spring",     category: "Seasonal" },
-      { id: "women",     title: "Women's Special Bouquet",  price: "$145", oldPrice: "$185.00", image: "assets/img/product-11-1.jpg", image2: "assets/img/product-11-2.jpg", badge: "For Her",    category: "Gift Collection" },
-      { id: "men",       title: "Men's Bold Arrangement",   price: "$135", oldPrice: "$170.00", image: "assets/img/product-12-1.jpg", image2: "assets/img/product-12-2.jpg", badge: "For Him",    category: "Gift Collection" },
-    ];
-
-    // ============================================================
-    // INIT — read ?id= from URL and render page
-    // ============================================================
-    const params = new URLSearchParams(window.location.search);
-    const currentId = params.get("id") || "rose"; // default to rose
-    const flower = flowerData[currentId] || flowerData["rose"];
-
-    // --- Update breadcrumb ---
-    document.getElementById("breadcrumb-name").textContent = flower.title;
-
-    // --- Update page title ---
-    document.title = flower.title + " — Liora";
-
-    // --- Update main product area ---
-    document.getElementById("detail-title").textContent       = flower.title;
-    document.getElementById("detail-price").textContent       = flower.price;
-    document.getElementById("detail-old-price").textContent   = flower.oldPrice;
-    document.getElementById("detail-discount").textContent    = flower.discount;
-    document.getElementById("detail-description").textContent = flower.description;
-    document.getElementById("detail-badge").textContent       = flower.badge;
-
-    // --- Update main image ---
-    const mainImg = document.getElementById("detail-img-main");
-    mainImg.src = flower.images[0];
-    mainImg.alt = flower.title;
-
-    // --- Render thumbnails ---
-    const thumbContainer = document.getElementById("detail-thumbnails");
-    flower.images.forEach((src, i) => {
-      const thumb = document.createElement("img");
-      thumb.src = src;
-      thumb.alt = flower.title + " view " + (i + 1);
-      thumb.className = "details__thumb" + (i === 0 ? " active-thumb" : "");
-      thumb.addEventListener("click", () => {
-        mainImg.src = src;
-        document.querySelectorAll(".details__thumb").forEach(t => t.classList.remove("active-thumb"));
-        thumb.classList.add("active-thumb");
-      });
-      thumbContainer.appendChild(thumb);
-    });
-
-    // --- Render info table ---
-    const infoTable = document.getElementById("detail-info-table");
-    let tableHTML = '<table class="flower-info-table"><tbody>';
-    for (const [key, val] of Object.entries(flower.details)) {
-      tableHTML += `<tr><td class="info-key">${key}</td><td class="info-val">${val}</td></tr>`;
-    }
-    tableHTML += '</tbody></table>';
-    infoTable.innerHTML = tableHTML;
-
-    // --- Render related products (exclude current) ---
-    const relatedContainer = document.getElementById("related-products");
-    const related = allProducts.filter(p => p.id !== currentId).slice(0, 4);
-
-    related.forEach(p => {
-      const badgeClasses = ["light-pink", "light-green", "light-orange", "light-blue"];
-      const randomBadge  = badgeClasses[Math.floor(Math.random() * badgeClasses.length)];
-      relatedContainer.innerHTML += `
-        <div class="product__item">
-          <div class="product__banner">
-            <a href="details.html?id=${p.id}" class="product__images">
-              <img src="${p.image}"  alt="${p.title}" class="product__img default" />
-              <img src="${p.image2}" alt="${p.title}" class="product__img hover" />
-            </a>
-            <div class="product__actions">
-              <a href="details.html?id=${p.id}" class="action__btn" aria-label="Quick View">
-                <i class="fi fi-rs-eye"></i>
-              </a>
-              <a href="#" class="action__btn" aria-label="Add to Wishlist">
-                <i class="fi fi-rs-heart"></i>
-              </a>
-              <a href="#" class="action__btn" aria-label="Compare">
-                <i class="fi fi-rs-shuffle"></i>
-              </a>
-            </div>
-            <div class="product__badge ${randomBadge}">${p.badge}</div>
-          </div>
-          <div class="product__content">
-            <span class="product__category">${p.category}</span>
-            <a href="details.html?id=${p.id}">
-              <h3 class="product__title">${p.title}</h3>
-            </a>
-            <div class="product__rating">
-              <i class="fi fi-rs-star"></i><i class="fi fi-rs-star"></i><i class="fi fi-rs-star"></i>
-              <i class="fi fi-rs-star"></i><i class="fi fi-rs-star"></i>
-            </div>
-            <div class="product__price flex">
-              <span class="new__price">${p.price}</span>
-              <span class="old__price">${p.oldPrice}</span>
-            </div>
-            <a href="#" class="action__btn cart__btn" aria-label="Add To Cart">
-              <i class="fi fi-rs-shopping-bag-add"></i>
-            </a>
-          </div>
-        </div>
-      `;
-    });
+      const script = document.createElement("script");
+      script.src = "assets/js/" + scriptName;
+      document.body.appendChild(script);
+    })();
   </script>
 
+
+  <!--=============== REMOVE COMPARE & QUICK VIEW ICONS FROM RELATED PRODUCTS ===============-->
+  <script>
+    (function() {
+      // Function to remove compare and quick view icons
+      function removeUnwantedIcons() {
+        // Common compare icon classes/patterns
+        const compareSelectors = [
+          '.fi-rs-shuffle',
+          '.fi-rs-exchange',
+          '.fi-rs-random',
+          '[aria-label="Compare"]',
+          '[title="Compare"]',
+          '.action__btn[aria-label="Compare"]',
+          'a[href="#"]:has(.fi-rs-shuffle)',
+          'a:has(.fi-rs-shuffle)',
+          '.compare-btn',
+          '.action__btn:nth-child(2)' // Often compare is the 2nd action button
+        ];
+
+        // Quick view icon classes/patterns
+        const quickViewSelectors = [
+          '.fi-rs-eye',
+          '.fi-rs-preview',
+          '.fi-rs-view',
+          '[aria-label="Quick view"]',
+          '[title="Quick view"]',
+          '[aria-label="Quick View"]',
+          '[title="Quick View"]',
+          '.action__btn[aria-label="Quick view"]',
+          '.action__btn[aria-label="Quick View"]',
+          'a:has(.fi-rs-eye)',
+          '.quickview-btn',
+          '.quick-view-btn',
+          '.action__btn:nth-child(1)' // Often quick view is the 1st action button
+        ];
+
+        // Remove compare icons
+        compareSelectors.forEach(selector => {
+          try {
+            const elements = document.querySelectorAll(selector);
+            elements.forEach(el => {
+              const parent = el.closest('.action__btn, a, button');
+              if (parent && parent !== el) {
+                parent.remove();
+              } else {
+                el.remove();
+              }
+            });
+          } catch(e) {
+            // Invalid selector, skip
+          }
+        });
+
+        // Remove quick view icons
+        quickViewSelectors.forEach(selector => {
+          try {
+            const elements = document.querySelectorAll(selector);
+            elements.forEach(el => {
+              const parent = el.closest('.action__btn, a, button');
+              if (parent && parent !== el) {
+                parent.remove();
+              } else {
+                el.remove();
+              }
+            });
+          } catch(e) {
+            // Invalid selector, skip
+          }
+        });
+
+        // Also look for any element containing compare or quick view text
+        document.querySelectorAll('.action__btn, .product__actions a, .product__actions button').forEach(btn => {
+          const ariaLabel = btn.getAttribute('aria-label') || '';
+          const title = btn.getAttribute('title') || '';
+          const text = btn.textContent || '';
+
+          if (ariaLabel.toLowerCase().includes('compare') || 
+              title.toLowerCase().includes('compare') ||
+              ariaLabel.toLowerCase().includes('quick view') || 
+              title.toLowerCase().includes('quick view') ||
+              ariaLabel.toLowerCase().includes('quickview') || 
+              title.toLowerCase().includes('quickview') ||
+              text.toLowerCase().includes('quick view') ||
+              text.toLowerCase().includes('quickview')) {
+            btn.remove();
+          }
+        });
+      }
+
+      // Run immediately
+      removeUnwantedIcons();
+
+      // Also run after short delays in case JS loads products dynamically
+      setTimeout(removeUnwantedIcons, 500);
+      setTimeout(removeUnwantedIcons, 1500);
+      setTimeout(removeUnwantedIcons, 3000);
+
+      // Use MutationObserver to catch dynamically added products
+      const observer = new MutationObserver(function(mutations) {
+        let shouldRemove = false;
+        mutations.forEach(function(mutation) {
+          if (mutation.addedNodes.length > 0) {
+            shouldRemove = true;
+          }
+        });
+        if (shouldRemove) {
+          removeUnwantedIcons();
+        }
+      });
+
+      observer.observe(document.body, {
+        childList: true,
+        subtree: true
+      });
+    })();
+  </script>
+ <!--=============== search ===============-->
+    <script src="assets/js/search.js"></script>
 </body>
+
 </html>

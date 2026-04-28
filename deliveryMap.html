@@ -13,71 +13,517 @@
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
 
   <!--=============== SWIPER CSS ===============-->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+  <link rel="stylesheet" href="assets/css/swiper.css">
 
+  <!--=============== SEARCH CSS ===============-->
+  <link rel="stylesheet" href="assets/css/search.css">
   <!--=============== CSS ===============-->
   <link rel="stylesheet" href="./assets/css/styles.css" />
 
+  
   <title>Liora — Track Your Delivery</title>
 
   <style>
-    #map {
-      height: 450px;
-      border-radius: 12px;
+    /* ===== DELIVERY PAGE UNIQUE STYLES ===== */
+    .delivery-page {
+      background: linear-gradient(180deg, #fff5f9 0%, #ffffff 100%);
+      min-height: 100vh;
     }
 
+    /* Header Box */
+    .delivery__header-box {
+      background: linear-gradient(135deg, #fff0f7, #ffeef6);
+      border: 2px solid #f7c9dd;
+      border-radius: 24px;
+      padding: 2rem 2.5rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 8px 30px rgba(193, 78, 143, 0.12);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .delivery__header-box::before {
+      content: "🌸";
+      position: absolute;
+      top: -10px;
+      left: 20px;
+      font-size: 3rem;
+      opacity: 0.15;
+      transform: rotate(-15deg);
+    }
+
+    .delivery__header-box::after {
+      content: "🌷";
+      position: absolute;
+      bottom: -10px;
+      right: 20px;
+      font-size: 3rem;
+      opacity: 0.15;
+      transform: rotate(15deg);
+    }
+
+    .delivery__order {
+      color: #9c6f81;
+      font-size: 0.95rem;
+      margin-top: 0.5rem;
+      font-weight: 500;
+    }
+
+    /* ETA Card */
+    .eta-card {
+      background: linear-gradient(135deg, #ffffff 0%, #fff8fb 100%);
+      border: 2px solid #f8d6e4;
+      border-radius: 24px;
+      padding: 2rem 2.5rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 10px 40px rgba(216, 111, 154, 0.15);
+      text-align: center;
+      position: relative;
+    }
+
+    .eta-header {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: #c14e8f;
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+    }
+
+    .truck-emoji {
+      font-size: 2rem;
+      animation: truckBounce 2s ease infinite;
+    }
+
+    @keyframes truckBounce {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      25% { transform: translateY(-8px) rotate(-5deg); }
+      50% { transform: translateY(0) rotate(0deg); }
+      75% { transform: translateY(-4px) rotate(3deg); }
+    }
+
+    /* Countdown */
+    .eta-countdown {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .countdown-item {
+      background: linear-gradient(135deg, #ffeef6, #fff0f7);
+      border-radius: 20px;
+      padding: 1.2rem 1.5rem;
+      min-width: 90px;
+      box-shadow: 0 6px 20px rgba(216, 111, 154, 0.12);
+      border: 2px solid #f8d6e4;
+      transition: transform 0.3s ease;
+    }
+
+    .countdown-item:hover {
+      transform: translateY(-5px);
+    }
+
+    .countdown-number {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: #e83e7c;
+      display: block;
+      line-height: 1;
+      font-family: 'League Spartan', sans-serif;
+    }
+
+    .countdown-label {
+      font-size: 0.8rem;
+      color: #9c6f81;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-top: 0.5rem;
+      display: block;
+      font-weight: 600;
+    }
+
+    .eta-text {
+      font-size: 1.1rem;
+      color: #6d4a57;
+      font-weight: 500;
+      background: #fff0f7;
+      display: inline-block;
+      padding: 0.75rem 1.5rem;
+      border-radius: 50px;
+      border: 1px solid #f8d6e4;
+    }
+
+    /* Progress Bar */
     .progress-bar {
-      height: 12px;
-      background: #eee;
+      height: 16px;
+      background: #f8d6e4;
       border-radius: 9999px;
       overflow: hidden;
+      box-shadow: inset 0 2px 4px rgba(0,0,0,0.06);
+      margin-bottom: 2rem;
     }
 
     .progress-fill {
       height: 100%;
+      background: linear-gradient(90deg, #e89bc2, #c14e8f, #e83e7c);
+      background-size: 200% 100%;
+      animation: progressShine 3s ease infinite;
+      border-radius: 9999px;
+      transition: width 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: 0 0 20px rgba(232, 62, 124, 0.3);
+    }
+
+    @keyframes progressShine {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+
+    /* Progress Steps */
+    .progress-steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .step {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.75rem;
+      position: relative;
+    }
+
+    .step:not(:last-child)::after {
+      content: "";
+      position: absolute;
+      top: 24px;
+      right: -50%;
+      width: 100%;
+      height: 3px;
+      background: #f8d6e4;
+      z-index: 0;
+    }
+
+    .step.active:not(:last-child)::after {
       background: linear-gradient(90deg, #e89bc2, #c14e8f);
-      transition: width 1s ease;
+    }
+
+    .step-circle {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: #f8d6e4;
+      color: #9c6f81;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1.1rem;
+      border: 3px solid #fff;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      z-index: 1;
+      transition: all 0.4s ease;
+    }
+
+    .step.active .step-circle {
+      background: linear-gradient(135deg, #e89bc2, #c14e8f);
+      color: white;
+      box-shadow: 0 6px 20px rgba(193, 78, 143, 0.3);
+      transform: scale(1.1);
+    }
+
+    .step.completed .step-circle {
+      background: linear-gradient(135deg, #81c784, #4caf50);
+      color: white;
+    }
+
+    .step span {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #9c6f81;
+      transition: color 0.3s ease;
+    }
+
+    .step.active span {
+      color: #c14e8f;
+    }
+
+    .step.completed span {
+      color: #4caf50;
+    }
+
+    /* Map */
+    #map {
+      height: 500px;
+      border-radius: 24px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.12);
+      margin-bottom: 2rem;
+      border: 3px solid #f8d6e4;
+    }
+
+    /* Delivery Info Cards */
+    .delivery__info {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+
+    .delivery-info-card {
+      background: linear-gradient(135deg, #ffffff, #fff8fb);
+      padding: 1.8rem;
+      border-radius: 20px;
+      box-shadow: 0 8px 25px rgba(216, 111, 154, 0.1);
+      border: 2px solid #f8d6e4;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .delivery-info-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 35px rgba(216, 111, 154, 0.18);
+    }
+
+    .delivery-info-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: linear-gradient(90deg, #e89bc2, #c14e8f);
+    }
+
+    .delivery-info-card h4 {
+      color: #c14e8f;
+      margin-bottom: 1rem;
+      font-size: 1.1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .delivery-info-card p {
+      color: #6d4a57;
+      font-size: 1rem;
+      line-height: 1.6;
+    }
+
+    .delivery-info-card strong {
+      color: #4a1f2d;
+      font-size: 1.1rem;
+    }
+
+    /* Custom Leaflet Popup Styles */
+    .custom-popup .leaflet-popup-content-wrapper {
+      background: linear-gradient(135deg, #fff0f7, #ffeef6);
+      border-radius: 16px;
+      border: 2px solid #f8d6e4;
+      box-shadow: 0 10px 30px rgba(216, 111, 154, 0.2);
+    }
+
+    .custom-popup .leaflet-popup-tip {
+      background: #f8d6e4;
+    }
+
+    /* Truck Icon Animation on Map */
+    .custom-truck-icon {
+      filter: drop-shadow(0 4px 8px rgba(193, 78, 143, 0.3));
+    }
+
+    .truck-container {
+      animation: truckIdle 1.5s ease infinite;
+    }
+
+    @keyframes truckIdle {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-3px); }
+    }
+
+    .truck-pulse {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 60px;
+      height: 60px;
+      background: rgba(232, 62, 124, 0.2);
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      animation: pulse 2s ease infinite;
+    }
+
+    @keyframes pulse {
+      0% { transform: translate(-50%, -50%) scale(1); opacity: 0.6; }
+      100% { transform: translate(-50%, -50%) scale(2); opacity: 0; }
+    }
+
+    /* Location Pulse */
+    .current-ring {
+      position: absolute;
+      border: 2px solid #e83e7c;
+      border-radius: 50%;
+      animation: ringPulse 2s ease infinite;
+    }
+
+    .ring-1 {
+      width: 40px;
+      height: 40px;
+      top: 10px;
+      left: 10px;
+      animation-delay: 0s;
+    }
+
+    .ring-2 {
+      width: 60px;
+      height: 60px;
+      top: 0;
+      left: 0;
+      animation-delay: 1s;
+    }
+
+    @keyframes ringPulse {
+      0% { transform: scale(0.8); opacity: 1; }
+      100% { transform: scale(1.5); opacity: 0; }
+    }
+
+    .current-dot {
+      width: 16px;
+      height: 16px;
+      background: #e83e7c;
+      border-radius: 50%;
+      position: absolute;
+      top: 22px;
+      left: 22px;
+      box-shadow: 0 0 10px rgba(232, 62, 124, 0.5);
+    }
+
+    /* Notification */
+    .delivery-notification {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background: white;
+      border-radius: 16px;
+      padding: 1.2rem 1.8rem;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+      border-left: 4px solid #c14e8f;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      transform: translateX(400px);
+      transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      z-index: 9999;
+    }
+
+    .delivery-notification.show {
+      transform: translateX(0);
+    }
+
+    .delivery-notification.success {
+      border-left-color: #4caf50;
+    }
+
+    /* Refresh Button */
+    .map-controls {
+      display: flex;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+      justify-content: center;
+    }
+
+    .map-btn {
+      background: linear-gradient(135deg, #fff0f7, #ffeef6);
+      border: 2px solid #f8d6e4;
+      color: #c14e8f;
+      padding: 0.75rem 1.5rem;
+      border-radius: 50px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .map-btn:hover {
+      background: linear-gradient(135deg, #e89bc2, #c14e8f);
+      color: white;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(193, 78, 143, 0.3);
+    }
+
+    .map-btn.spinning img {
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    /* Responsive */
+    @media screen and (max-width: 768px) {
+      .delivery__info {
+        grid-template-columns: 1fr;
+      }
+
+      .progress-steps {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem;
+      }
+
+      .eta-countdown {
+        gap: 0.5rem;
+      }
+
+      .countdown-item {
+        min-width: 70px;
+        padding: 0.8rem;
+      }
+
+      .countdown-number {
+        font-size: 1.6rem;
+      }
+
+      #map {
+        height: 350px;
+      }
     }
   </style>
 </head>
 
-<body>
+<body class="delivery-page">
   <header class="header">
     <div class="header__top">
       <div class="header__container container">
         <div class="header__contact">
           <span>Fresh flowers for every special moment 🌷</span>
         </div>
-
-        <a href="login-register.html" class="header__top-action">
-          Log In / Sign Up
-        </a>
+        <a href="login-register.html" class="header__top-action">Log In / Sign Up</a>
       </div>
     </div>
 
     <nav class="nav container">
       <div class="nav__menu" id="nav-menu">
-
         <ul class="nav__list custom-nav">
-
           <li class="nav__item brand-item">
             <a href="index.html" class="nav__link brand-logo">LIORA</a>
           </li>
-
           <li class="nav__item">
             <a href="flower.html" class="nav__link active-link">Flowers</a>
           </li>
-
-
-
           <li class="nav__item">
-            <a href="mother.html" class="nav__link">Mother’s Day</a>
+            <a href="mother.html" class="nav__link">Mother's Day</a>
           </li>
           <li class="nav__item">
             <a href="birthday.html" class="nav__link">Birthday</a>
           </li>
-
-
           <li class="nav__item search-center">
             <div class="header__search custom-search">
               <input type="text" placeholder="Search flowers..." class="form__input search-input" />
@@ -86,13 +532,9 @@
               </button>
             </div>
           </li>
-
-
-
           <li class="nav__item">
             <a href="birthday.html" class="nav__link">New Year</a>
           </li>
-
           <li class="nav__item">
             <a href="valentine.html" class="nav__link">Valentine</a>
           </li>
@@ -103,26 +545,19 @@
       </div>
 
       <div class="header__user-actions">
-
         <a href="wishlist.html" class="header__action-btn" title="Wishlist">
           <img src="assets/img/heart-pink.svg" alt="Wishlist" />
         </a>
-
         <a href="cart.html" class="header__action-btn" title="Cart">
           <img src="assets/img/cart-pink.svg" alt="Cart" />
         </a>
-
         <a href="chatbot.html" class="header__action-btn" title="AI Assistant">
           <img src="assets/img/robot-pink.svg" alt="AI Assistant" class="robot-icon" />
         </a>
-
-              <!-- Cute Menu Dropdown -->
         <div class="user-menu-container">
           <a href="#" class="header__action-btn user-menu-btn" title="My Liora Menu">
             <img src="assets/img/menu-pink.svg" alt="Menu" />
           </a>
-
-          <!-- Beautiful dropdown list -->
           <div class="user-dropdown">
             <ul>
               <li><a href="login-register.html">🌸 Log In / Sign Up</a></li>
@@ -138,76 +573,120 @@
             </ul>
           </div>
         </div>
-
       </div>
     </nav>
   </header>
 
   <!--=============== MAIN ===============-->
   <main class="main">
-  
-
     <!--=============== DELIVERY TRACKING ===============-->
-<section class="delivery section container" style="padding-top: 2rem;">
-  <div class="delivery__header delivery__header-box">
-  <h2 class="section__title" style="margin-bottom: .5rem;">
-    <span>Track</span> Your Order
-  </h2>
-  <p class="delivery__order">Order #LIO-784392 • Placed on March 27, 2026</p>
-</div>
+    <section class="delivery section container" style="padding-top: 2rem;">
 
-      <div class="delivery__progress">
-        <div class="progress-bar">
-          <div class="progress-fill" id="progressFill" style="width: 70%"></div>
+      <!-- Header -->
+      <div class="delivery__header delivery__header-box">
+        <h2 class="section__title" style="margin-bottom: .5rem; font-size: 2.2rem;">
+          <span style="color: #e83e7c;">Track</span> Your Order
+        </h2>
+        <p class="delivery__order">Order #LIO-784392 • Placed on March 27, 2026</p>
+      </div>
+
+      <!-- ETA Countdown Card -->
+      <div class="eta-card">
+        <div class="eta-header">
+          <span class="truck-emoji">🚚</span>
+          Your Order is On The Way!
+          <span class="truck-emoji">💐</span>
         </div>
 
+        <div id="deliveryCountdown" class="eta-countdown">
+          <div class="countdown-item">
+            <span class="countdown-number" id="countdown-hours">00</span>
+            <span class="countdown-label">Hours</span>
+          </div>
+          <div class="countdown-item">
+            <span class="countdown-number" id="countdown-minutes">00</span>
+            <span class="countdown-label">Minutes</span>
+          </div>
+          <div class="countdown-item">
+            <span class="countdown-number" id="countdown-seconds">00</span>
+            <span class="countdown-label">Seconds</span>
+          </div>
+        </div>
+
+        <p id="etaText" class="eta-text">🌸 Arriving in just a few moments! 🌸</p>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="delivery__progress">
+        <div class="progress-bar">
+          <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+        </div>
+
+        <!-- Progress Steps -->
         <div class="progress-steps">
-          <div class="step active">
-            <div class="step-circle">1</div>
+          <div class="step active completed" data-step="0">
+            <div class="step-circle">✓</div>
             <span>Pending</span>
           </div>
-
-          <div class="step active">
-            <div class="step-circle">2</div>
+          <div class="step active completed" data-step="1">
+            <div class="step-circle">✓</div>
             <span>Preparing</span>
           </div>
-
-          <div class="step active">
+          <div class="step active" data-step="2">
             <div class="step-circle">3</div>
             <span>In Transit</span>
           </div>
-
-          <div class="step">
+          <div class="step" data-step="3">
             <div class="step-circle">4</div>
             <span>Delivered</span>
           </div>
         </div>
+      </div>
 
-        <div id="map"></div>
+      <!-- Map Controls -->
+      <div class="map-controls">
+        <button class="map-btn" id="refreshTracking">
+          🔄 Refresh Tracking
+        </button>
+        <button class="map-btn" id="recenterMap">
+          📍 Center Map
+        </button>
+      </div>
 
-        <div class="delivery__info grid" style="margin-top: 2rem;">
-          <div>
-            <h4>Current Location</h4>
-            <p><strong>Truck is near Sulaymaniyah</strong></p>
-            <p>Estimated delivery: Tomorrow by 2:00 PM</p>
-          </div>
-          <div>
-            <h4>Your Bouquet</h4>
-            <p>Romantic Rose Bouquet × 2</p>
-            <p>Total: $232</p>
-          </div>
+      <!-- Map -->
+      <div id="map"></div>
+
+      <!-- Delivery Info Cards -->
+      <div class="delivery__info grid">
+        <div class="delivery-info-card">
+          <h4>📍 Current Location</h4>
+          <p><strong id="current-location">Loading...</strong></p>
+          <p id="estimated-time" style="margin-top: 0.5rem; color: #9c6f81;">Calculating arrival time...</p>
         </div>
+
+        <div class="delivery-info-card">
+          <h4>🌸 Your Bouquet</h4>
+          <p id="bouquet-info">Loading...</p>
+          <p id="order-total" style="margin-top: 0.5rem; font-weight: 700; color: #c14e8f;"></p>
+        </div>
+      </div>
+
     </section>
-    </main>
-    <!--=============== LEAFLET JS ===============-->
-    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  </main>
 
-    <!--=============== SWIPER JS ===============-->
-    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <!--=============== LEAFLET JS ===============-->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
-    <!--=============== MAIN JS ===============-->
-    <script src="assets/js/main.js"></script>
+  <!--=============== SWIPER JS ===============-->
+  <script src="assets/js/swiper.js"></script>
+
+  <!--=============== MAIN JS ===============-->
+  <script src="assets/js/main.js"></script>
+
+  <!--=============== DELIVERY MAP JS ===============-->
+  <script src="assets/js/deliveryMap.js"></script>
+   <!--=============== search ===============-->
+    <script src="assets/js/search.js"></script>
 
 </body>
-
 </html>

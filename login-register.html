@@ -13,11 +13,16 @@
     <!--=============== SWIPER CSS ===============-->
     <link
       rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"
+      href="assets/css/swiper.css"
     />
 
+    <!--=============== SEARCH CSS ===============-->
+    <link rel="stylesheet" href="assets/css/search.css" />
     <!--=============== CSS ===============-->
     <link rel="stylesheet" href="./assets/css/styles.css" />
+
+
+    
 
     <title>Liora — Login / Register</title>
   </head>
@@ -129,63 +134,51 @@
 
       <!--=============== LOGIN-REGISTER ===============-->
       <section class="login-register section--lg">
-        <div class="login-register__container container grid">
-          <div class="login">
-            <h3 class="section__title">Login</h3>
-            <form class="form grid">
-              <input
-                type="email"
-                placeholder="Your Email"
-                class="form__input"
-              />
-              <input
-                type="password"
-                placeholder="Your Password"
-                class="form__input"
-              />
-              <div class="form__btn">
-                <button class="btn">Login</button>
-              </div>
-            </form>
-          </div>
+  <div class="auth-container">
+    
+    <!-- LEFT SIDE -->
+    <div class="auth-box">
+      <h2>Welcome Back 🌸</h2>
+      <p class="auth-subtitle">Log in to continue your flower journey</p>
 
-          <div class="register">
-            <h3 class="section__title">Create an Account</h3>
-            <form class="form grid">
-              <input
-                type="text"
-                placeholder="Username"
-                class="form__input"
-              />
-              <input
-                type="email"
-                placeholder="Your Email"
-                class="form__input"
-              />
-              <input
-                type="password"
-                placeholder="Your Password"
-                class="form__input"
-              />
-              <input
-                type="password"
-                placeholder="Confirm Password"
-                class="form__input"
-              />
-              <div class="form__btn">
-                <button class="btn">Submit & Register</button>
-              </div>
-            </form>
-          </div>
-        </div>
-      </section>
+      <form class="form">
+        <input type="email" placeholder="Email address" class="auth-input" />
+        <input type="password" placeholder="Password" class="auth-input" />
+
+        <button class="auth-btn">Login 💖</button>
+      </form>
+    </div>
+
+    <!-- RIGHT SIDE -->
+    <div class="auth-box">
+      <h2>Create Account ✨</h2>
+      <p class="auth-subtitle">Join Liora and spread love 🌷</p>
+
+      <form class="form">
+        <input type="text" placeholder="Username" class="auth-input" />
+        <input type="email" placeholder="Email address" class="auth-input" />
+        <input type="password" placeholder="Password" class="auth-input" />
+        <input type="password" placeholder="Confirm Password" class="auth-input" />
+
+        <button class="auth-btn">Register 🌼</button>
+      </form>
+    </div>
+
+  </div>
+</section>
+
     </main>
 
 
     <!--=============== SWIPER JS ===============-->
-    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="assets/js/swiper.js"></script>
 
+    <!--=============== SEARCH JS ===============-->
+    <script src="assets/js/search.js"></script>
     <!--=============== MAIN JS ===============-->
     <script src="assets/js/main.js"></script>
+    <script src="assets/js/login-register.js"></script>
+     <!--=============== search ===============-->
+    <script src="assets/js/search.js"></script>
   </body>
 </html>

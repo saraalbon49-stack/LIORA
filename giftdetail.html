@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!--=============== FLATICON ===============-->
+  <link rel="stylesheet"
+    href="https://cdn-uicons.flaticon.com/2.0.0/uicons-regular-straight/css/uicons-regular-straight.css" />
+
+  <!--=============== SWIPER CSS ===============-->
+  <link rel="stylesheet" href="assets/css/swiper.css">
+
+  <!--=============== SEARCH CSS ===============-->
+  <link rel="stylesheet" href="assets/css/search.css">
+  <!--=============== CSS ===============-->
+  <link rel="stylesheet" href="./assets/css/styles.css" />
+
+  <!-- ✅ ADD THIS: details-extra.css  (paste contents into your styles.css or link separately) -->
+  <link rel="stylesheet" href="./assets/css/details-extra.css" />
+
+  
+  <title>Liora — Gifts Detail</title>
+</head>
+
+<body>
+  <header class="header">
+    <div class="header__top">
+      <div class="header__container container">
+        <div class="header__contact">
+          <span>Fresh flowers for every special moment 🌷</span>
+        </div>
+
+        <a href="login-register.html" class="header__top-action">
+          Log In / Sign Up
+        </a>
+      </div>
+    </div>
+
+    <nav class="nav container">
+      <div class="nav__menu" id="nav-menu">
+
+        <ul class="nav__list custom-nav">
+
+          <li class="nav__item brand-item">
+            <a href="index.html" class="nav__link brand-logo">LIORA</a>
+          </li>
+
+          <li class="nav__item">
+            <a href="flower.html" class="nav__link active-link">Flowers</a>
+          </li>
+
+          <li class="nav__item">
+            <a href="mother.html" class="nav__link">Mother's Day</a>
+          </li>
+          <li class="nav__item">
+            <a href="birthday.html" class="nav__link">Birthday</a>
+          </li>
+
+          <li class="nav__item search-center">
+            <div class="header__search custom-search">
+              <input type="text" placeholder="Search flowers..." class="form__input search-input" />
+              <button class="search__btn">
+                <img src="assets/img/search.png" alt="search icon" />
+              </button>
+            </div>
+          </li>
+
+          <li class="nav__item">
+            <a href="birthday.html" class="nav__link">New Year</a>
+          </li>
+
+          <li class="nav__item">
+            <a href="valentine.html" class="nav__link">Valentine</a>
+          </li>
+          <li class="nav__item">
+            <a href="valentine.html" class="nav__link">Occasions</a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="header__user-actions">
+
+        <a href="wishlist.html" class="header__action-btn" title="Wishlist">
+          <img src="assets/img/heart-pink.svg" alt="Wishlist" />
+        </a>
+
+        <a href="cart.html" class="header__action-btn" title="Cart">
+          <img src="assets/img/cart-pink.svg" alt="Cart" />
+        </a>
+
+        <a href="chatbot.html" class="header__action-btn" title="AI Assistant">
+          <img src="assets/img/robot-pink.svg" alt="AI Assistant" class="robot-icon" />
+        </a>
+
+        <!-- Cute Menu Dropdown -->
+        <div class="user-menu-container">
+          <a href="#" class="header__action-btn user-menu-btn" title="My Liora Menu">
+            <img src="assets/img/menu-pink.svg" alt="Menu" />
+          </a>
+
+          <!-- Beautiful dropdown list -->
+          <div class="user-dropdown">
+            <ul>
+              <li><a href="login-register.html">🌸 Log In / Sign Up</a></li>
+              <li><a href="accounts.html">👤 My Account</a></li>
+              <li><a href="calendar.html">📅 Calendar & Schedule Delivery</a></li>
+              <li><a href="deliveryMap.html">📍 Locate My Delivery</a></li>
+              <li><a href="accounts.html">🎁 Flower Points & Rewards</a></li>
+              <li><a href="wishlist.html">❤️ My Wishlist</a></li>
+              <li><a href="cart.html">🛒 My Cart</a></li>
+              <li class="divider"></li>
+              <li><a href="flower.html">🌷 Browse All Flowers</a></li>
+              <li><a href="occasions.html">🎉 Special Occasions</a></li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </nav>
+  </header>
+  <!--=============== BREADCRUMB ===============-->
+  <div class="details__breadcrumb container cart__header cart__header-box container">
+    <span id="breadcrumb-name">Product Detail</span>
+  </div>
+
+  <!--=============== MAIN ===============-->
+  <main class="main">
+
+    <!--=============== DETAILS ===============-->
+    <section class="details section--lg">
+      <div class="details__container container grid">
+
+        <!-- LEFT: Images -->
+        <div class="details__group">
+          <img id="detail-img-main" src="./assets/img/product-8-1.jpg" alt="Flower"
+            class="details__img details__img--main" />
+          <div class="details__thumbnails" id="detail-thumbnails">
+            <!-- Thumbnails injected by JS -->
+          </div>
+        </div>
+
+        <!-- RIGHT: Info -->
+        <div class="details__group">
+          <div class="details__badge" id="detail-badge">Hot</div>
+          <h3 class="details__title" id="detail-title">Romantic Rose Bouquet</h3>
+          <p class="details__brand">Brand: <span>Liora Flowers</span></p>
+
+          <div class="details__price flex">
+            <span class="new__price" id="detail-price">$116</span>
+            <span class="old__price" id="detail-old-price">$200.00</span>
+            <span class="save__price" id="detail-discount">25% Off</span>
+          </div>
+
+          <p class="short__description" id="detail-description">
+            Fresh handpicked roses arranged in a beautiful bouquet, perfect for
+            birthdays, anniversaries, and heartfelt surprises.
+          </p>
+
+          <!-- Flower Details Table -->
+          <div class="details__info-table" id="detail-info-table">
+            <!-- Injected by JS -->
+          </div>
+
+          <div class="details__customization">
+            <h4 class="details__subtitle">Customize Your Gift 🎁</h4>
+
+            <div class="custom__option">
+              <label for="message">Gift Message 💌</label>
+              <textarea id="message" class="form__input textarea gift__message-box"
+                placeholder="Write your special message..."></textarea>
+            </div>
+
+            <div class="custom__option">
+              <label for="delivery">Delivery Date 🚚</label>
+              <input type="date" id="delivery" class="form__input" />
+            </div>
+          </div>
+
+          <ul class="products__list">
+            <li class="list__item flex">
+              <i class="fi fi-rs-crown"></i> 7 Days Freshness Guarantee
+            </li>
+            <li class="list__item flex">
+              <i class="fi fi-rs-refresh"></i> Easy order update before delivery
+            </li>
+            <li class="list__item flex">
+              <i class="fi fi-rs-credit-card"></i> Visa and PayPal payment demo
+            </li>
+          </ul>
+
+          <div class="details__action">
+            <input type="number" class="quantity" value="1" min="1" />
+            <a href="#" class="btn btn--sm">Add To Cart</a>
+            <a href="#" class="details__action-btn">
+              <i class="fi fi-rs-heart"></i>
+            </a>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!--=============== RELATED PRODUCTS ===============-->
+    <section class="products container section--lg">
+      <h3 class="section__title"><span>Related</span> Products</h3>
+      <div class="products__container grid" id="related-products">
+        <!-- Injected dynamically by JS -->
+      </div>
+    </section>
+
+  </main>
+
+  <!--=============== SWIPER JS ===============-->
+  <script src="assets/js/swiper.js"></script>
+  <!--=============== SEARCH JS ===============-->
+  <script src="assets/js/search.js"></script>
+  <!--=============== MAIN JS ===============-->
+  <script src="assets/js/main.js"></script>
+
+  <!-- ✅ AUTO-LOAD CORRECT COLLECTION SCRIPT — ALL 12 FLOWER TYPES READY -->
+  <!-- ✅ UPDATED AUTO-LOAD SCRIPT (fix for bear_ and chocolate_) -->
+<script>
+  (function () {
+    const id = new URLSearchParams(window.location.search).get("id") || "";
+
+    // Improved collection detection (handles both "rose-ruby-red" and "bear_1")
+    let collection;
+    if (id.includes("_")) {
+      collection = id.split("_")[0];        // bear_1 → bear, chocolate_1 → chocolate
+    } else {
+      collection = id.split("-")[0];        // rose-ruby-red → rose
+    }
+
+    // ALL COLLECTIONS MAPPED
+    const collectionMap = {
+      "buttercup": "buttercup.js",
+      "daffodil": "daffodils.js",
+      "daisy": "daisy.js",
+      "rose": "rose.js",
+      "tulip": "tulip.js",
+      "lily": "lily.js",
+      "orchid": "orchids.js",
+      "sunflower": "sunflower.js",
+      "mixed": "mixed_flower.js",
+      "minirose": "minirose.js",
+      "vip": "vip.js",
+      "gift": "gifts.js",
+      "bear": "bearchocolate.js",
+      "chocolate": "bearchocolate.js"
+    };
+
+    const scriptName = collectionMap[collection] || "buttercup.js";
+
+    const script = document.createElement("script");
+    script.src = "assets/js/" + scriptName;
+    document.body.appendChild(script);
+  })();
+</script>
+
+
+  <!--=============== REMOVE COMPARE & QUICK VIEW ICONS FROM RELATED PRODUCTS ===============-->
+  <script>
+    (function() {
+      function removeUnwantedIcons() {
+        const compareSelectors = [
+          '.fi-rs-shuffle', '.fi-rs-exchange', '.fi-rs-random',
+          '[aria-label="Compare"]', '[title="Compare"]',
+          '.compare-btn', '.action__btn:nth-child(2)'
+        ];
+        const quickViewSelectors = [
+          '.fi-rs-eye', '.fi-rs-preview', '.fi-rs-view',
+          '[aria-label="Quick view"]', '[title="Quick view"]',
+          '[aria-label="Quick View"]', '[title="Quick View"]',
+          '.quickview-btn', '.quick-view-btn', '.action__btn:nth-child(1)'
+        ];
+
+        [...compareSelectors, ...quickViewSelectors].forEach(selector => {
+          try {
+            document.querySelectorAll(selector).forEach(el => {
+              const parent = el.closest('.action__btn, a, button');
+              parent && parent !== el ? parent.remove() : el.remove();
+            });
+          } catch(e) {}
+        });
+
+        document.querySelectorAll('.action__btn, .product__actions a, .product__actions button').forEach(btn => {
+          const label = (btn.getAttribute('aria-label') || '').toLowerCase();
+          const title = (btn.getAttribute('title') || '').toLowerCase();
+          const text = (btn.textContent || '').toLowerCase();
+          if (label.includes('compare') || title.includes('compare') ||
+              label.includes('quick view') || title.includes('quick view') ||
+              label.includes('quickview') || title.includes('quickview') ||
+              text.includes('quick view') || text.includes('quickview')) {
+            btn.remove();
+          }
+        });
+      }
+
+      removeUnwantedIcons();
+      [500, 1500, 3000].forEach(t => setTimeout(removeUnwantedIcons, t));
+
+      new MutationObserver(muts => {
+        if (muts.some(m => m.addedNodes.length)) removeUnwantedIcons();
+      }).observe(document.body, { childList: true, subtree: true });
+    })();
+  </script>
+ <!--=============== search ===============-->
+    <script src="assets/js/search.js"></script>
+</body>
+
+</html>

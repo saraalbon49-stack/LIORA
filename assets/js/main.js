@@ -303,4 +303,16 @@ document.addEventListener("click", function (e) {
     }, 600);
   });
 });
+function addToWishlist(product) {
+  let wishlist = JSON.parse(localStorage.getItem("liora_wishlist")) || [];
 
+  const exists = wishlist.some(item => item.id === product.id);
+
+  if (!exists) {
+    wishlist.push(product);
+    localStorage.setItem("liora_wishlist", JSON.stringify(wishlist));
+    alert("Added to wishlist 💖");
+  } else {
+    alert("Already in wishlist!");
+  }
+}

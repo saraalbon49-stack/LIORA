@@ -8,10 +8,14 @@
   <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/2.0.0/uicons-regular-straight/css/uicons-regular-straight.css" />
 
   <!--=============== SWIPER CSS ===============-->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+  <link rel="stylesheet" href="assets/css/swiper.css">
 
+  <!--=============== SEARCH CSS ===============-->
+  <link rel="stylesheet" href="assets/css/search.css">
   <!--=============== CSS ===============-->
   <link rel="stylesheet" href="./assets/css/styles.css" />
+    <script src="assets/js/search.js"></script>
+
 
   <title>Liora — Sunflowers Collection</title>
 </head>
@@ -43,15 +47,12 @@
             <a href="flower.html" class="nav__link active-link">Flowers</a>
           </li>
 
-
-
           <li class="nav__item">
             <a href="mother.html" class="nav__link">Mother’s Day</a>
           </li>
           <li class="nav__item">
             <a href="birthday.html" class="nav__link">Birthday</a>
           </li>
-
 
           <li class="nav__item search-center">
             <div class="header__search custom-search">
@@ -61,8 +62,6 @@
               </button>
             </div>
           </li>
-
-
 
           <li class="nav__item">
             <a href="birthday.html" class="nav__link">New Year</a>
@@ -91,13 +90,11 @@
           <img src="assets/img/robot-pink.svg" alt="AI Assistant" class="robot-icon" />
         </a>
 
-              <!-- Cute Menu Dropdown -->
         <div class="user-menu-container">
           <a href="#" class="header__action-btn user-menu-btn" title="My Liora Menu">
             <img src="assets/img/menu-pink.svg" alt="Menu" />
           </a>
 
-          <!-- Beautiful dropdown list -->
           <div class="user-dropdown">
             <ul>
               <li><a href="login-register.html">🌸 Log In / Sign Up</a></li>
@@ -117,6 +114,7 @@
       </div>
     </nav>
   </header>
+
   <!--=============== MAIN ===============-->
   <main class="main">
     <!--=============== FLOWER TABS BAR ===============-->
@@ -132,38 +130,34 @@
         <a href="daisies.html" class="tab__btn">Daisies</a>
         <a href="minirose.html" class="tab__btn">Mini Rose</a>
         <a href="daffodils.html" class="tab__btn">Daffodils</a>
-        <a href="women.html" class="tab__btn">Women</a>
-        <a href="men.html" class="tab__btn">Men</a>
+       
       </div>
     </div>
 
     <!--=============== SUNFLOWERS COLLECTION ===============-->
-        <!--=============== SUNFLOWERS COLLECTION ===============-->
     <section class="products container section--lg" style="padding-top: 1.5rem;">
       <div class="section__header">
         <h2 class="section__title"><span>Sunflowers</span> Collection</h2>
       </div>
 
       <div class="products__container grid">
+
         <!-- Product 1 -->
         <div class="product__item">
           <div class="product__banner">
-            <a href="details.html" class="product__images">
-              <img src="assets/img/items/sunflowers/sunflower_1.jpg" alt="Classic Yellow Sunflower Bouquet" class="product__img default" />
-              <img src="assets/img/items/sunflowers/sunflower_1.jpg" alt="Classic Yellow Sunflower Bouquet hover" class="product__img hover" />
+            <a href="details.html?id=sunflower-classic" class="product__images">
+              <img src="assets/img/items/sunflowers/sunflower_2.jpg" alt="Classic Yellow Sunflower Bouquet" class="product__img default" />
+              <img src="assets/img/items/sunflowers/sunflower_2.jpg" alt="Classic Yellow Sunflower Bouquet hover" class="product__img hover" />
             </a>
             <div class="product__actions">
               <a href="#" class="action__btn" aria-label="Add to Wishlist"><i class="fi fi-rs-heart"></i></a>
-              <a href="#" class="action__btn" aria-label="Quick View"><i class="fi fi-rs-eye"></i></a>
+              <a href="details.html?id=sunflower-classic" class="action__btn" aria-label="Quick View"><i class="fi fi-rs-eye"></i></a>
             </div>
             <div class="product__badge light-pink">Hot</div>
           </div>
           <div class="product__content">
             <span class="product__category">Sunflowers</span>
-            <a href="details.html"><h3 class="product__title">Classic Yellow Sunflower Bouquet</h3></a>
-            <div class="product__rating">
-              <i class="fi fi-rs-star"></i><i class="fi fi-rs-star"></i><i class="fi fi-rs-star"></i><i class="fi fi-rs-star"></i><i class="fi fi-rs-star"></i>
-            </div>
+            <a href="details.html?id=sunflower-classic"><h3 class="product__title">Classic Yellow Sunflower Bouquet</h3></a>
             <div class="product__price flex">
               <span class="new__price">$28</span>
               <span class="old__price">$35</span>
@@ -175,22 +169,19 @@
         <!-- Product 2 -->
         <div class="product__item">
           <div class="product__banner">
-            <a href="details.html" class="product__images">
-              <img src="assets/img/items/sunflowers/sunflower_2.jpg" alt="Sunny Day Basket" class="product__img default" />
-              <img src="assets/img/items/sunflowers/sunflower_2.jpg" alt="Sunny Day Basket hover" class="product__img hover" />
+            <a href="details.html?id=sunflower-sunny-basket" class="product__images">
+              <img src="assets/img/items/sunflowers/sunflower_3.jpg" alt="Sunny Day Basket" class="product__img default" />
+              <img src="assets/img/items/sunflowers/sunflower_3.jpg" alt="Sunny Day Basket hover" class="product__img hover" />
             </a>
             <div class="product__actions">
               <a href="#" class="action__btn" aria-label="Add to Wishlist"><i class="fi fi-rs-heart"></i></a>
-              <a href="#" class="action__btn" aria-label="Quick View"><i class="fi fi-rs-eye"></i></a>
+              <a href="details.html?id=sunflower-sunny-basket" class="action__btn" aria-label="Quick View"><i class="fi fi-rs-eye"></i></a>
             </div>
             <div class="product__badge light-orange">New</div>
           </div>
           <div class="product__content">
             <span class="product__category">Sunflowers</span>
-            <a href="details.html"><h3 class="product__title">Sunny Day Basket</h3></a>
-            <div class="product__rating">
-              <i class="fi fi-rs-star"></i><i class="fi fi-rs-star"></i><i class="fi fi-rs-star"></i><i class="fi fi-rs-star"></i><i class="fi fi-rs-star"></i>
-            </div>
+            <a href="details.html?id=sunflower-sunny-basket"><h3 class="product__title">Sunny Day Basket</h3></a>
             <div class="product__price flex">
               <span class="new__price">$32</span>
               <span class="old__price">$40</span>
@@ -202,22 +193,19 @@
         <!-- Product 3 -->
         <div class="product__item">
           <div class="product__banner">
-            <a href="details.html" class="product__images">
-              <img src="assets/img/items/sunflowers/sunflower_3.jpg" alt="Golden Vase Arrangement" class="product__img default" />
-              <img src="assets/img/items/sunflowers/sunflower_3.jpg" alt="Golden Vase Arrangement hover" class="product__img hover" />
+            <a href="details.html?id=sunflower-golden-vase" class="product__images">
+              <img src="assets/img/items/sunflowers/sunflower_4.jpg" alt="Golden Vase Arrangement" class="product__img default" />
+              <img src="assets/img/items/sunflowers/sunflower_4.jpg" alt="Golden Vase Arrangement hover" class="product__img hover" />
             </a>
             <div class="product__actions">
               <a href="#" class="action__btn" aria-label="Add to Wishlist"><i class="fi fi-rs-heart"></i></a>
-              <a href="#" class="action__btn" aria-label="Quick View"><i class="fi fi-rs-eye"></i></a>
+              <a href="details.html?id=sunflower-golden-vase" class="action__btn" aria-label="Quick View"><i class="fi fi-rs-eye"></i></a>
             </div>
             <div class="product__badge light-pink">Premium</div>
           </div>
           <div class="product__content">
             <span class="product__category">Sunflowers</span>
-            <a href="details.html"><h3 class="product__title">Golden Vase Arrangement</h3></a>
-            <div class="product__rating">
-              <i class="fi fi-rs-star"></i><i class="fi fi-rs-star"></i><i class="fi fi-rs-star"></i><i class="fi fi-rs-star"></i><i class="fi fi-rs-star"></i>
-            </div>
+            <a href="details.html?id=sunflower-golden-vase"><h3 class="product__title">Golden Vase Arrangement</h3></a>
             <div class="product__price flex">
               <span class="new__price">$38</span>
               <span class="old__price">$48</span>
@@ -229,22 +217,19 @@
         <!-- Product 4 -->
         <div class="product__item">
           <div class="product__banner">
-            <a href="details.html" class="product__images">
-              <img src="assets/img/items/sunflowers/sunflower_4.jpg" alt="Giant Sunflower Heart" class="product__img default" />
-              <img src="assets/img/items/sunflowers/sunflower_4.jpg" alt="Giant Sunflower Heart hover" class="product__img hover" />
+            <a href="details.html?id=sunflower-giant-heart" class="product__images">
+              <img src="assets/img/items/sunflowers/sunflower_6.jpg" alt="Giant Sunflower Heart" class="product__img default" />
+              <img src="assets/img/items/sunflowers/sunflower_6.jpg" alt="Giant Sunflower Heart hover" class="product__img hover" />
             </a>
             <div class="product__actions">
               <a href="#" class="action__btn" aria-label="Add to Wishlist"><i class="fi fi-rs-heart"></i></a>
-              <a href="#" class="action__btn" aria-label="Quick View"><i class="fi fi-rs-eye"></i></a>
+              <a href="details.html?id=sunflower-giant-heart" class="action__btn" aria-label="Quick View"><i class="fi fi-rs-eye"></i></a>
             </div>
             <div class="product__badge light-pink">Hot</div>
           </div>
           <div class="product__content">
             <span class="product__category">Sunflowers</span>
-            <a href="details.html"><h3 class="product__title">Giant Sunflower Heart</h3></a>
-            <div class="product__rating">
-              <i class="fi fi-rs-star"></i><i class="fi fi-rs-star"></i><i class="fi fi-rs-star"></i><i class="fi fi-rs-star"></i><i class="fi fi-rs-star"></i>
-            </div>
+            <a href="details.html?id=sunflower-giant-heart"><h3 class="product__title">Giant Sunflower Heart</h3></a>
             <div class="product__price flex">
               <span class="new__price">$45</span>
               <span class="old__price">$55</span>
@@ -256,157 +241,19 @@
         <!-- Product 5 -->
         <div class="product__item">
           <div class="product__banner">
-            <a href="details.html" class="product__images">
-              <img src="assets/img/items/sunflowers/sunflower_5.jpg" alt="White Box Sunflowers" class="product__img default" />
-              <img src="assets/img/items/sunflowers/sunflower_5.jpg" alt="White Box Sunflowers hover" class="product__img hover" />
-            </a>
-            <div class="product__actions">
-              <a href="#" class="action__btn" aria-label="Add to Wishlist"><i class="fi fi-rs-heart"></i></a>
-              <a href="#" class="action__btn" aria-label="Quick View"><i class="fi fi-rs-eye"></i></a>
-            </div>
-            <div class="product__badge light-green">-15%</div>
-          </div>
-          <div class="product__content">
-            <span class="product__category">Sunflowers</span>
-            <a href="details.html"><h3 class="product__title">White Box Sunflowers</h3></a>
-            <div class="product__rating">
-              <i class="fi fi-rs-star"></i><i class="fi fi-rs-star"></i><i class="fi fi-rs-star"></i><i class="fi fi-rs-star"></i><i class="fi fi-rs-star"></i>
-            </div>
-            <div class="product__price flex">
-              <span class="new__price">$35</span>
-              <span class="old__price">$42</span>
-            </div>
-            <a href="#" class="action__btn cart__btn" aria-label="Add To Cart"><i class="fi fi-rs-shopping-bag-add"></i></a>
-          </div>
-        </div>
-
-        <!-- Product 6 -->
-        <div class="product__item">
-          <div class="product__banner">
-            <a href="details.html" class="product__images">
-              <img src="assets/img/items/sunflowers/sunflower_6.jpg" alt="Rustic Basket Sunflowers" class="product__img default" />
-              <img src="assets/img/items/sunflowers/sunflower_6.jpg" alt="Rustic Basket Sunflowers hover" class="product__img hover" />
-            </a>
-            <div class="product__actions">
-              <a href="#" class="action__btn" aria-label="Add to Wishlist"><i class="fi fi-rs-heart"></i></a>
-              <a href="#" class="action__btn" aria-label="Quick View"><i class="fi fi-rs-eye"></i></a>
-            </div>
-            <div class="product__badge light-orange">New</div>
-          </div>
-          <div class="product__content">
-            <span class="product__category">Sunflowers</span>
-            <a href="details.html"><h3 class="product__title">Rustic Basket Sunflowers</h3></a>
-            <div class="product__rating">
-              <i class="fi fi-rs-star"></i><i class="fi fi-rs-star"></i><i class="fi fi-rs-star"></i><i class="fi fi-rs-star"></i><i class="fi fi-rs-star"></i>
-            </div>
-            <div class="product__price flex">
-              <span class="new__price">$30</span>
-              <span class="old__price">$38</span>
-            </div>
-            <a href="#" class="action__btn cart__btn" aria-label="Add To Cart"><i class="fi fi-rs-shopping-bag-add"></i></a>
-          </div>
-        </div>
-
-        <!-- Product 7 -->
-        <div class="product__item">
-          <div class="product__banner">
-            <a href="details.html" class="product__images">
-              <img src="assets/img/items/sunflowers/sunflower_7.jpg" alt="Burlap Wrapped Sunflowers" class="product__img default" />
-              <img src="assets/img/items/sunflowers/sunflower_7.jpg" alt="Burlap Wrapped Sunflowers hover" class="product__img hover" />
-            </a>
-            <div class="product__actions">
-              <a href="#" class="action__btn" aria-label="Add to Wishlist"><i class="fi fi-rs-heart"></i></a>
-              <a href="#" class="action__btn" aria-label="Quick View"><i class="fi fi-rs-eye"></i></a>
-            </div>
-            <div class="product__badge light-green">-20%</div>
-          </div>
-          <div class="product__content">
-            <span class="product__category">Sunflowers</span>
-            <a href="details.html"><h3 class="product__title">Burlap Wrapped Sunflowers</h3></a>
-            <div class="product__rating">
-              <i class="fi fi-rs-star"></i><i class="fi fi-rs-star"></i><i class="fi fi-rs-star"></i><i class="fi fi-rs-star"></i><i class="fi fi-rs-star"></i>
-            </div>
-            <div class="product__price flex">
-              <span class="new__price">$26</span>
-              <span class="old__price">$33</span>
-            </div>
-            <a href="#" class="action__btn cart__btn" aria-label="Add To Cart"><i class="fi fi-rs-shopping-bag-add"></i></a>
-          </div>
-        </div>
-
-        <!-- Product 8 -->
-        <div class="product__item">
-          <div class="product__banner">
-            <a href="details.html" class="product__images">
-              <img src="assets/img/items/sunflowers/sunflower_8.jpg" alt="Wooden Box Sunflowers" class="product__img default" />
-              <img src="assets/img/items/sunflowers/sunflower_8.jpg" alt="Wooden Box Sunflowers hover" class="product__img hover" />
-            </a>
-            <div class="product__actions">
-              <a href="#" class="action__btn" aria-label="Add to Wishlist"><i class="fi fi-rs-heart"></i></a>
-              <a href="#" class="action__btn" aria-label="Quick View"><i class="fi fi-rs-eye"></i></a>
-            </div>
-            <div class="product__badge light-pink">Premium</div>
-          </div>
-          <div class="product__content">
-            <span class="product__category">Sunflowers</span>
-            <a href="details.html"><h3 class="product__title">Wooden Box Sunflowers</h3></a>
-            <div class="product__rating">
-              <i class="fi fi-rs-star"></i><i class="fi fi-rs-star"></i><i class="fi fi-rs-star"></i><i class="fi fi-rs-star"></i><i class="fi fi-rs-star"></i>
-            </div>
-            <div class="product__price flex">
-              <span class="new__price">$40</span>
-              <span class="old__price">$50</span>
-            </div>
-            <a href="#" class="action__btn cart__btn" aria-label="Add To Cart"><i class="fi fi-rs-shopping-bag-add"></i></a>
-          </div>
-        </div>
-
-        <!-- Product 9 -->
-        <div class="product__item">
-          <div class="product__banner">
-            <a href="details.html" class="product__images">
-              <img src="assets/img/items/sunflowers/sunflower_9.jpg" alt="Double Bouquet Sunflowers" class="product__img default" />
-              <img src="assets/img/items/sunflowers/sunflower_9.jpg" alt="Double Bouquet Sunflowers hover" class="product__img hover" />
-            </a>
-            <div class="product__actions">
-              <a href="#" class="action__btn" aria-label="Add to Wishlist"><i class="fi fi-rs-heart"></i></a>
-              <a href="#" class="action__btn" aria-label="Quick View"><i class="fi fi-rs-eye"></i></a>
-            </div>
-            <div class="product__badge light-pink">Hot</div>
-          </div>
-          <div class="product__content">
-            <span class="product__category">Sunflowers</span>
-            <a href="details.html"><h3 class="product__title">Double Bouquet Sunflowers</h3></a>
-            <div class="product__rating">
-              <i class="fi fi-rs-star"></i><i class="fi fi-rs-star"></i><i class="fi fi-rs-star"></i><i class="fi fi-rs-star"></i><i class="fi fi-rs-star"></i>
-            </div>
-            <div class="product__price flex">
-              <span class="new__price">$42</span>
-              <span class="old__price">$52</span>
-            </div>
-            <a href="#" class="action__btn cart__btn" aria-label="Add To Cart"><i class="fi fi-rs-shopping-bag-add"></i></a>
-          </div>
-        </div>
-
-        <!-- Product 10 -->
-        <div class="product__item">
-          <div class="product__banner">
-            <a href="details.html" class="product__images">
+            <a href="details.html?id=sunflower-elegant" class="product__images">
               <img src="assets/img/items/sunflowers/sunflower_10.jpg" alt="Elegant Wrapped Sunflowers" class="product__img default" />
               <img src="assets/img/items/sunflowers/sunflower_10.jpg" alt="Elegant Wrapped Sunflowers hover" class="product__img hover" />
             </a>
             <div class="product__actions">
               <a href="#" class="action__btn" aria-label="Add to Wishlist"><i class="fi fi-rs-heart"></i></a>
-              <a href="#" class="action__btn" aria-label="Quick View"><i class="fi fi-rs-eye"></i></a>
+              <a href="details.html?id=sunflower-elegant" class="action__btn" aria-label="Quick View"><i class="fi fi-rs-eye"></i></a>
             </div>
             <div class="product__badge light-orange">New</div>
           </div>
           <div class="product__content">
             <span class="product__category">Sunflowers</span>
-            <a href="details.html"><h3 class="product__title">Elegant Wrapped Sunflowers</h3></a>
-            <div class="product__rating">
-              <i class="fi fi-rs-star"></i><i class="fi fi-rs-star"></i><i class="fi fi-rs-star"></i><i class="fi fi-rs-star"></i><i class="fi fi-rs-star"></i>
-            </div>
+            <a href="details.html?id=sunflower-elegant"><h3 class="product__title">Elegant Wrapped Sunflowers</h3></a>
             <div class="product__price flex">
               <span class="new__price">$36</span>
               <span class="old__price">$45</span>
@@ -420,8 +267,12 @@
   </main>
 
   <!--=============== SWIPER JS ===============-->
-  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <script src="assets/js/swiper.js"></script>
+  <!--=============== SEARCH JS ===============-->
+  <script src="assets/js/search.js"></script>
   <!--=============== MAIN JS ===============-->
   <script src="assets/js/main.js"></script>
 </body>
 </html>
+  
+

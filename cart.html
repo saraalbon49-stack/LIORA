@@ -10,23 +10,26 @@
     href="https://cdn-uicons.flaticon.com/2.0.0/uicons-regular-straight/css/uicons-regular-straight.css" />
 
   <!--=============== SWIPER CSS ===============-->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+  <link rel="stylesheet" href="assets/css/swiper.css">
 
+  <!--=============== SEARCH CSS ===============-->
+  <link rel="stylesheet" href="assets/css/search.css">
   <!--=============== CSS ===============-->
   <link rel="stylesheet" href="./assets/css/styles.css" />
 
-  <title>Liora — Shopping Cart</title>
+  
+
+  <title>Liora — Your Beautiful Cart 🌸</title>
 </head>
 
 <body>
   <!--=============== HEADER ===============-->
- <header class="header">
+  <header class="header">
     <div class="header__top">
       <div class="header__container container">
         <div class="header__contact">
           <span>Fresh flowers for every special moment 🌷</span>
         </div>
-
         <a href="login-register.html" class="header__top-action">
           Log In / Sign Up
         </a>
@@ -35,27 +38,19 @@
 
     <nav class="nav container">
       <div class="nav__menu" id="nav-menu">
-
         <ul class="nav__list custom-nav">
-
           <li class="nav__item brand-item">
             <a href="index.html" class="nav__link brand-logo">LIORA</a>
           </li>
-
           <li class="nav__item">
             <a href="flower.html" class="nav__link active-link">Flowers</a>
           </li>
-
-
-
           <li class="nav__item">
-            <a href="mother.html" class="nav__link">Mother’s Day</a>
+            <a href="mother.html" class="nav__link">Mother's Day</a>
           </li>
           <li class="nav__item">
             <a href="birthday.html" class="nav__link">Birthday</a>
           </li>
-
-
           <li class="nav__item search-center">
             <div class="header__search custom-search">
               <input type="text" placeholder="Search flowers..." class="form__input search-input" />
@@ -64,43 +59,33 @@
               </button>
             </div>
           </li>
-
-
-
           <li class="nav__item">
-            <a href="birthday.html" class="nav__link">New Year</a>
+            <a href="newyear.html" class="nav__link">New Year</a>
           </li>
-
           <li class="nav__item">
             <a href="valentine.html" class="nav__link">Valentine</a>
           </li>
           <li class="nav__item">
-            <a href="valentine.html" class="nav__link">Occasions</a>
+            <a href="occasions.html" class="nav__link">Occasions</a>
           </li>
         </ul>
       </div>
 
       <div class="header__user-actions">
-
         <a href="wishlist.html" class="header__action-btn" title="Wishlist">
           <img src="assets/img/heart-pink.svg" alt="Wishlist" />
         </a>
-
         <a href="cart.html" class="header__action-btn" title="Cart">
           <img src="assets/img/cart-pink.svg" alt="Cart" />
+          <span class="count" id="cart-count" style="display: none;">0</span>
         </a>
-
         <a href="chatbot.html" class="header__action-btn" title="AI Assistant">
           <img src="assets/img/robot-pink.svg" alt="AI Assistant" class="robot-icon" />
         </a>
-
-              <!-- Cute Menu Dropdown -->
         <div class="user-menu-container">
           <a href="#" class="header__action-btn user-menu-btn" title="My Liora Menu">
             <img src="assets/img/menu-pink.svg" alt="Menu" />
           </a>
-
-          <!-- Beautiful dropdown list -->
           <div class="user-dropdown">
             <ul>
               <li><a href="login-register.html">🌸 Log In / Sign Up</a></li>
@@ -116,191 +101,167 @@
             </ul>
           </div>
         </div>
-
       </div>
     </nav>
   </header>
+
   <!--=============== MAIN ===============-->
   <main class="main">
 
+    <!-- Cart Header -->
     <div class="cart__header cart__header-box container">
       <h2 class="section__title">
-        <span>Your</span> Shopping Cart
+        <span>Your</span> Shopping Cart 🌸
       </h2>
       <p class="delivery__order">Review your bouquets before checkout 🌷</p>
     </div>
-    <!--=============== CART ===============-->
-    <section class="cart section--lg container">
-      <div class="table__container">
-        <table class="table">
-          <thead>
-            <tr>
-              <th>Image</th>
-              <th>Name</th>
-              <th>Price</th>
-              <th>Quantity</th>
-              <th>Subtotal</th>
-              <th>Remove</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>
-                <img src="./assets/img/product-1-2.jpg" alt="Romantic Rose Bouquet" class="table__img" />
-              </td>
-              <td>
-                <h3 class="table__title">Romantic Rose Bouquet</h3>
-                <p class="table__description">
-                  Fresh handpicked roses in elegant wrapping.
-                </p>
-              </td>
-              <td><span class="table__price">$110</span></td>
-              <td><input type="number" value="3" class="quantity" /></td>
-              <td><span class="subtotal">$330</span></td>
-              <td><i class="fi fi-rs-trash table__trash"></i></td>
-            </tr>
 
-            <tr>
-              <td>
-                <img src="./assets/img/product-7-1.jpg" alt="Fresh Tulip Delight" class="table__img" />
-              </td>
-              <td>
-                <h3 class="table__title">Fresh Tulip Delight</h3>
-                <p class="table__description">
-                  Vibrant tulips perfect for any occasion.
-                </p>
-              </td>
-              <td><span class="table__price">$95</span></td>
-              <td><input type="number" value="2" class="quantity" /></td>
-              <td><span class="subtotal">$190</span></td>
-              <td><i class="fi fi-rs-trash table__trash"></i></td>
-            </tr>
-
-            <tr>
-              <td>
-                <img src="./assets/img/product-2-1.jpg" alt="Elegant Lily Arrangement" class="table__img" />
-              </td>
-              <td>
-                <h3 class="table__title">Elegant Lily Arrangement</h3>
-                <p class="table__description">
-                  Pure white lilies with soft greenery.
-                </p>
-              </td>
-              <td><span class="table__price">$130</span></td>
-              <td><input type="number" value="1" class="quantity" /></td>
-              <td><span class="subtotal">$130</span></td>
-              <td><i class="fi fi-rs-trash table__trash"></i></td>
-            </tr>
-          </tbody>
-        </table>
+    <!-- Empty Cart State -->
+    <div id="empty-cart-message" class="empty-cart-container container" style="display: none;">
+      <div class="empty-cart-illustration">
+        <div class="empty-cart-icon">🛒</div>
       </div>
+      <h3>Your cart is blooming empty!</h3>
+      <p>Add some beautiful flowers to make someone's day special 💐</p>
+      <a href="flower.html" class="btn btn--lg">
+        <i class="fi-rs-shopping-bag"></i> Browse Flowers
+      </a>
+    </div>
 
-      <!--=============== OFFER ===============-->
-      <div class="cart__offer" style="
-            background: #f8e8f0;
-            padding: 20px;
-            border-radius: 12px;
-            text-align: center;
-            margin: 30px 0;
-            border: 2px dashed #e89bc2;
-          ">
-        <h3 style="color: #c14e8f; margin-bottom: 8px;">🌸 Special Flower Offer 🌸</h3>
-        <p style="font-size: 18px; margin: 0;">
-          <strong>Spend $50 or more</strong> → get <strong>10% OFF</strong>
-        </p>
-        <p style="font-size: 18px; margin: 8px 0 0 0;">
-          <strong>Spend $75 or more</strong> → enjoy <strong>FREE delivery</strong>
-        </p>
-        <small style="color: #666;">Use code <strong>LOVE10</strong></small>
-      </div>
+    <!-- Cart Content -->
+    <section class="cart section--lg container" id="cart-content">
+      <div class="cart-layout">
 
-      <div class="cart__actions">
-        <a href="#" class="btn flex btn__md">
-          <i class="fi-rs-shuffle"></i> Update Cart
-        </a>
+        <!-- Left: Cart Items -->
+        <div class="cart-items-section">
+          <div class="table__container">
 
-        <a href="flower.html" class="btn flex btn__md">
-          <i class="fi-rs-shopping-bag"></i> Continue Shopping
-        </a>
-      </div>
-
-      <div class="divider">
-        <i class="fi fi-rs-fingerprint"></i>
-      </div>
-
-      <div class="cart__group grid">
-        <div>
-          <div class="cart__shippinp">
-            <h3 class="section__title">Calculate Shipping</h3>
-            <form action="" class="form grid">
-              <input type="text" class="form__input" placeholder="State / Country" />
-
-              <div class="form__group grid">
-                <input type="text" class="form__input" placeholder="City" />
-                <input type="text" class="form__input" placeholder="PostCode" />
-              </div>
-
-              <div class="form__btn">
-                <button class="btn flex btn--sm" type="button">
-                  <i class="fi-rs-shuffle"></i> Update
-                </button>
-              </div>
-            </form>
+            <div class="products__container grid" id="cart-items-container">
+              <!-- JS will render items -->
+            </div>
           </div>
 
-          <div class="cart__coupon">
-            <h3 class="section__title">Apply Coupon</h3>
-            <form action="" class="coupon__form form grid">
-              <div class="form__group grid">
-                <input type="text" class="form__input" placeholder="Enter Your Coupon" />
-                <div class="form__btn">
-                  <button class="btn flex btn--sm" type="button">
-                    <i class="fi-rs-label"></i> Apply
-                  </button>
-                </div>
-              </div>
-            </form>
+          <!-- Cart Actions -->
+          <div class="cart__actions">
+            <button class="btn flex btn__md" onclick="updateCartQuantities()">
+              <i class="fi-rs-shuffle"></i> Update Cart
+            </button>
+            <button class="btn flex btn__md btn--outline" onclick="clearCart()">
+              <i class="fi-rs-trash"></i> Clear Cart
+            </button>
+            <a href="flower.html" class="btn flex btn__md btn--secondary">
+              <i class="fi-rs-shopping-bag"></i> Continue Shopping
+            </a>
           </div>
         </div>
 
-        <div class="cart__total">
-          <h3 class="section__title">Cart Totals</h3>
-          <table class="cart__total-table">
-            
-            <tr>
-              <td><span class="cart__total-title">Cart Subtotal</span></td>
-              <td><span class="cart__total-price">$650.00</span></td>
-            </tr>
-            <tr>
-              <td><span class="cart__summary-label">Reward Points</span></td>
-              <td><span class="cart__summary-value">- $25.00</span></td>
-            </tr>
+        <!-- Right: Summary & Offers -->
+        <div class="cart-sidebar">
 
-            <tr>
-              <td><span class="cart__total-title">Shipping</span></td>
-              <td><span class="cart__total-price">$10.00</span></td>
-            </tr>
-            <tr>
-              <td><span class="cart__total-title">Total</span></td>
-              <td><span class="cart__total-price">$660.00</span></td>
-            </tr>
-          </table>
+          <!-- Special Offer Banner -->
+          <div class="cart__offer">
+            <div class="offer-header">
+              <span class="offer-icon">🌸</span>
+              <h3>Special Flower Offers</h3>
+            </div>
+            <div class="offer-item">
+              <span class="offer-badge">10% OFF</span>
+              <p>Spend <strong>$50+</strong> and save 10%</p>
+            </div>
+            <div class="offer-item">
+              <span class="offer-badge free">FREE</span>
+              <p>Spend <strong>$75+</strong> for free delivery</p>
+            </div>
+            <div class="coupon-code">
+              <span>Use code: <strong>LOVE10</strong></span>
+            </div>
+          </div>
 
-          <a href="checkout.html" class="btn flex btn--md">
-            <i class="fi fi-rs-box-alt"></i> Proceed To Checkout
-          </a>
+          <!-- Coupon Section -->
+          <div class="cart__coupon sidebar-coupon">
+            <h3 class="section__title">🎁 Apply Coupon</h3>
+            <div class="coupon__form form">
+              <div class="form__group">
+                <input type="text" class="form__input" id="coupon-input" placeholder="Enter coupon code" />
+                <button class="btn btn--sm" type="button" onclick="applyCoupon()">
+                  <i class="fi-rs-label"></i> Apply
+                </button>
+              </div>
+              <p id="coupon-message" class="coupon-message"></p>
+            </div>
+          </div>
+
+          <!-- Cart Totals -->
+          <div class="cart__total sidebar-total">
+            <h3 class="section__title">💐 Cart Summary</h3>
+            <table class="cart__total-table">
+              <tr>
+                <td><span class="cart__total-title">Subtotal</span></td>
+                <td><span class="cart__total-price" id="summary-subtotal">$0.00</span></td>
+              </tr>
+              <tr id="discount-row" style="display: none;">
+                <td><span class="cart__total-title discount">Discount</span></td>
+                <td><span class="cart__total-price discount" id="summary-discount">-$0.00</span></td>
+              </tr>
+              <tr>
+                <td><span class="cart__total-title">Shipping</span></td>
+                <td><span class="cart__total-price" id="summary-shipping">$0.00</span></td>
+              </tr>
+              <tr>
+                <td><span class="cart__total-title">Reward Points</span></td>
+                <td><span class="cart__summary-value" id="summary-rewards">-$0.00</span></td>
+              </tr>
+              <tr class="total-row">
+                <td><span class="cart__total-title">Total</span></td>
+                <td><span class="cart__total-price grand-total" id="summary-total">$0.00</span></td>
+              </tr>
+            </table>
+
+            <!-- Progress Bar for Free Shipping -->
+            <div class="shipping-progress" id="shipping-progress">
+              <p class="progress-text" id="progress-text">Add $75 more for FREE shipping! 🚚</p>
+              <div class="progress-bar">
+                <div class="progress-fill" id="progress-fill" style="width: 0%"></div>
+              </div>
+            </div>
+
+            <a href="checkout.html" class="btn flex btn--md btn--checkout" onclick="return proceedToCheckout(event)">
+              <i class="fi fi-rs-box-alt"></i> Proceed To Checkout
+            </a>
+
+            <div class="secure-checkout">
+              <span>🔒 Secure Checkout</span>
+              <small>SSL Encrypted & Protected</small>
+            </div>
+          </div>
+
+          <!-- Need Help -->
+          <div class="cart-help">
+            <h4>Need Help? 💬</h4>
+            <p>Our florists are here to assist you</p>
+            <a href="chatbot.html" class="help-link">
+              <i class="fi-rs-comment"></i> Chat with AI Assistant
+            </a>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
-
+  <!-- Toast Notifications -->
+  <div id="toast-container" class="toast-container"></div>
 
   <!--=============== SWIPER JS ===============-->
-  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <script src="assets/js/swiper.js"></script>
+
+
+  <!--=============== CART JS ===============-->
+  <script src="assets/js/cart.js"></script>
 
   <!--=============== MAIN JS ===============-->
   <script src="assets/js/main.js"></script>
+   <!--=============== search ===============-->
+    <script src="assets/js/search.js"></script>
 </body>
 
 </html>

@@ -8,22 +8,26 @@
   <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/2.0.0/uicons-regular-straight/css/uicons-regular-straight.css" />
 
   <!--=============== SWIPER CSS ===============-->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+  <link rel="stylesheet" href="assets/css/swiper.css">
 
+    <!--=============== SEARCH CSS ===============-->
+    <link rel="stylesheet" href="assets/css/search.css">
+    <!--=============== CSS ===============-->
+    <link rel="stylesheet" href="assets/css/styles.css" />
   <!--=============== CSS ===============-->
   <link rel="stylesheet" href="./assets/css/styles.css" />
+  
 
   <title>Liora — Orchids Collection</title>
 </head>
 <body>
   <!--=============== HEADER ===============-->
- <header class="header">
+  <header class="header">
     <div class="header__top">
       <div class="header__container container">
         <div class="header__contact">
           <span>Fresh flowers for every special moment 🌷</span>
         </div>
-
         <a href="login-register.html" class="header__top-action">
           Log In / Sign Up
         </a>
@@ -32,27 +36,19 @@
 
     <nav class="nav container">
       <div class="nav__menu" id="nav-menu">
-
         <ul class="nav__list custom-nav">
-
           <li class="nav__item brand-item">
             <a href="index.html" class="nav__link brand-logo">LIORA</a>
           </li>
-
           <li class="nav__item">
             <a href="flower.html" class="nav__link active-link">Flowers</a>
           </li>
-
-
-
           <li class="nav__item">
-            <a href="mother.html" class="nav__link">Mother’s Day</a>
+            <a href="mother.html" class="nav__link">Mother's Day</a>
           </li>
           <li class="nav__item">
             <a href="birthday.html" class="nav__link">Birthday</a>
           </li>
-
-
           <li class="nav__item search-center">
             <div class="header__search custom-search">
               <input type="text" placeholder="Search flowers..." class="form__input search-input" />
@@ -61,13 +57,9 @@
               </button>
             </div>
           </li>
-
-
-
           <li class="nav__item">
             <a href="birthday.html" class="nav__link">New Year</a>
           </li>
-
           <li class="nav__item">
             <a href="valentine.html" class="nav__link">Valentine</a>
           </li>
@@ -78,26 +70,20 @@
       </div>
 
       <div class="header__user-actions">
-
         <a href="wishlist.html" class="header__action-btn" title="Wishlist">
           <img src="assets/img/heart-pink.svg" alt="Wishlist" />
         </a>
-
         <a href="cart.html" class="header__action-btn" title="Cart">
           <img src="assets/img/cart-pink.svg" alt="Cart" />
         </a>
-
         <a href="chatbot.html" class="header__action-btn" title="AI Assistant">
           <img src="assets/img/robot-pink.svg" alt="AI Assistant" class="robot-icon" />
         </a>
 
-              <!-- Cute Menu Dropdown -->
         <div class="user-menu-container">
           <a href="#" class="header__action-btn user-menu-btn" title="My Liora Menu">
             <img src="assets/img/menu-pink.svg" alt="Menu" />
           </a>
-
-          <!-- Beautiful dropdown list -->
           <div class="user-dropdown">
             <ul>
               <li><a href="login-register.html">🌸 Log In / Sign Up</a></li>
@@ -113,7 +99,6 @@
             </ul>
           </div>
         </div>
-
       </div>
     </nav>
   </header>
@@ -133,38 +118,34 @@
         <a href="daisies.html" class="tab__btn">Daisies</a>
         <a href="minirose.html" class="tab__btn">Mini Rose</a>
         <a href="daffodils.html" class="tab__btn">Daffodils</a>
-        <a href="women.html" class="tab__btn">Women</a>
-        <a href="men.html" class="tab__btn">Men</a>
+       
       </div>
     </div>
 
     <!--=============== ORCHIDS COLLECTION ===============-->
-       <!--=============== ORCHIDS COLLECTION ===============-->
     <section class="products container section--lg" style="padding-top: 1.5rem;">
       <div class="section__header">
         <h2 class="section__title"><span>Orchids</span> Collection</h2>
       </div>
 
       <div class="products__container grid">
+
         <!-- Product 1 -->
         <div class="product__item">
           <div class="product__banner">
-            <a href="details.html" class="product__images">
+            <a href="details.html?id=orchid-purple-majesty" class="product__images">
               <img src="assets/img/items/orchids/orchid_1.jpg" alt="Purple Majesty Orchids" class="product__img default" />
               <img src="assets/img/items/orchids/orchid_1.jpg" alt="Purple Majesty Orchids hover" class="product__img hover" />
             </a>
             <div class="product__actions">
               <a href="#" class="action__btn" aria-label="Add to Wishlist"><i class="fi fi-rs-heart"></i></a>
-              <a href="#" class="action__btn" aria-label="Quick View"><i class="fi fi-rs-eye"></i></a>
+              <a href="details.html?id=orchid-purple-majesty" class="action__btn" aria-label="Quick View"><i class="fi fi-rs-eye"></i></a>
             </div>
             <div class="product__badge light-pink">Premium</div>
           </div>
           <div class="product__content">
             <span class="product__category">Orchids</span>
-            <a href="details.html"><h3 class="product__title">Purple Majesty Orchids</h3></a>
-            <div class="product__rating">
-              <i class="fi fi-rs-star"></i><i class="fi fi-rs-star"></i><i class="fi fi-rs-star"></i><i class="fi fi-rs-star"></i><i class="fi fi-rs-star"></i>
-            </div>
+            <a href="details.html?id=orchid-purple-majesty"><h3 class="product__title">Purple Majesty Orchids</h3></a>
             <div class="product__price flex">
               <span class="new__price">$58</span>
               <span class="old__price">$72</span>
@@ -176,25 +157,22 @@
         <!-- Product 2 -->
         <div class="product__item">
           <div class="product__banner">
-            <a href="details.html" class="product__images">
-              <img src="assets/img/items/orchids/orchid_2.jpg" alt="Sky Blue Phalaenopsis" class="product__img default" />
-              <img src="assets/img/items/orchids/orchid_2.jpg" alt="Sky Blue Phalaenopsis hover" class="product__img hover" />
+            <a href="details.html?id=orchid-pink-champagne" class="product__images">
+              <img src="assets/img/items/orchids/orchid_5.jpg" alt="Pink Champagne Orchids" class="product__img default" />
+              <img src="assets/img/items/orchids/orchid_5.jpg" alt="Pink Champagne Orchids hover" class="product__img hover" />
             </a>
             <div class="product__actions">
               <a href="#" class="action__btn" aria-label="Add to Wishlist"><i class="fi fi-rs-heart"></i></a>
-              <a href="#" class="action__btn" aria-label="Quick View"><i class="fi fi-rs-eye"></i></a>
+              <a href="details.html?id=orchid-pink-champagne" class="action__btn" aria-label="Quick View"><i class="fi fi-rs-eye"></i></a>
             </div>
-            <div class="product__badge light-blue">Hot</div>
+            <div class="product__badge light-pink">Premium</div>
           </div>
           <div class="product__content">
             <span class="product__category">Orchids</span>
-            <a href="details.html"><h3 class="product__title">Sky Blue Phalaenopsis</h3></a>
-            <div class="product__rating">
-              <i class="fi fi-rs-star"></i><i class="fi fi-rs-star"></i><i class="fi fi-rs-star"></i><i class="fi fi-rs-star"></i><i class="fi fi-rs-star"></i>
-            </div>
+            <a href="details.html?id=orchid-pink-champagne"><h3 class="product__title">Pink Champagne Orchids</h3></a>
             <div class="product__price flex">
-              <span class="new__price">$65</span>
-              <span class="old__price">$80</span>
+              <span class="new__price">$70</span>
+              <span class="old__price">$85</span>
             </div>
             <a href="#" class="action__btn cart__btn" aria-label="Add To Cart"><i class="fi fi-rs-shopping-bag-add"></i></a>
           </div>
@@ -203,24 +181,21 @@
         <!-- Product 3 -->
         <div class="product__item">
           <div class="product__banner">
-            <a href="details.html" class="product__images">
-              <img src="assets/img/items/orchids/orchid_3.jpg" alt="Royal Purple Bouquet" class="product__img default" />
-              <img src="assets/img/items/orchids/orchid_3.jpg" alt="Royal Purple Bouquet hover" class="product__img hover" />
+            <a href="details.html?id=orchid-sunset-coral" class="product__images">
+              <img src="assets/img/items/orchids/orchid_6.jpg" alt="Sunset Coral Orchids" class="product__img default" />
+              <img src="assets/img/items/orchids/orchid_6.jpg" alt="Sunset Coral Orchids hover" class="product__img hover" />
             </a>
             <div class="product__actions">
               <a href="#" class="action__btn" aria-label="Add to Wishlist"><i class="fi fi-rs-heart"></i></a>
-              <a href="#" class="action__btn" aria-label="Quick View"><i class="fi fi-rs-eye"></i></a>
+              <a href="details.html?id=orchid-sunset-coral" class="action__btn" aria-label="Quick View"><i class="fi fi-rs-eye"></i></a>
             </div>
-            <div class="product__badge light-pink">New</div>
+            <div class="product__badge light-orange">Hot</div>
           </div>
           <div class="product__content">
             <span class="product__category">Orchids</span>
-            <a href="details.html"><h3 class="product__title">Royal Purple Bouquet</h3></a>
-            <div class="product__rating">
-              <i class="fi fi-rs-star"></i><i class="fi fi-rs-star"></i><i class="fi fi-rs-star"></i><i class="fi fi-rs-star"></i><i class="fi fi-rs-star"></i>
-            </div>
+            <a href="details.html?id=orchid-sunset-coral"><h3 class="product__title">Sunset Coral Orchids</h3></a>
             <div class="product__price flex">
-              <span class="new__price">$62</span>
+              <span class="new__price">$60</span>
               <span class="old__price">$75</span>
             </div>
             <a href="#" class="action__btn cart__btn" aria-label="Add To Cart"><i class="fi fi-rs-shopping-bag-add"></i></a>
@@ -230,103 +205,19 @@
         <!-- Product 4 -->
         <div class="product__item">
           <div class="product__banner">
-            <a href="details.html" class="product__images">
-              <img src="assets/img/items/orchids/orchid_4.jpg" alt="White Butterfly Orchids" class="product__img default" />
-              <img src="assets/img/items/orchids/orchid_4.jpg" alt="White Butterfly Orchids hover" class="product__img hover" />
-            </a>
-            <div class="product__actions">
-              <a href="#" class="action__btn" aria-label="Add to Wishlist"><i class="fi fi-rs-heart"></i></a>
-              <a href="#" class="action__btn" aria-label="Quick View"><i class="fi fi-rs-eye"></i></a>
-            </div>
-            <div class="product__badge light-green">-18%</div>
-          </div>
-          <div class="product__content">
-            <span class="product__category">Orchids</span>
-            <a href="details.html"><h3 class="product__title">White Butterfly Orchids</h3></a>
-            <div class="product__rating">
-              <i class="fi fi-rs-star"></i><i class="fi fi-rs-star"></i><i class="fi fi-rs-star"></i><i class="fi fi-rs-star"></i><i class="fi fi-rs-star"></i>
-            </div>
-            <div class="product__price flex">
-              <span class="new__price">$55</span>
-              <span class="old__price">$68</span>
-            </div>
-            <a href="#" class="action__btn cart__btn" aria-label="Add To Cart"><i class="fi fi-rs-shopping-bag-add"></i></a>
-          </div>
-        </div>
-
-        <!-- Product 5 -->
-        <div class="product__item">
-          <div class="product__banner">
-            <a href="details.html" class="product__images">
-              <img src="assets/img/items/orchids/orchid_5.jpg" alt="Pink Champagne Orchids" class="product__img default" />
-              <img src="assets/img/items/orchids/orchid_5.jpg" alt="Pink Champagne Orchids hover" class="product__img hover" />
-            </a>
-            <div class="product__actions">
-              <a href="#" class="action__btn" aria-label="Add to Wishlist"><i class="fi fi-rs-heart"></i></a>
-              <a href="#" class="action__btn" aria-label="Quick View"><i class="fi fi-rs-eye"></i></a>
-            </div>
-            <div class="product__badge light-pink">Premium</div>
-          </div>
-          <div class="product__content">
-            <span class="product__category">Orchids</span>
-            <a href="details.html"><h3 class="product__title">Pink Champagne Orchids</h3></a>
-            <div class="product__rating">
-              <i class="fi fi-rs-star"></i><i class="fi fi-rs-star"></i><i class="fi fi-rs-star"></i><i class="fi fi-rs-star"></i><i class="fi fi-rs-star"></i>
-            </div>
-            <div class="product__price flex">
-              <span class="new__price">$70</span>
-              <span class="old__price">$85</span>
-            </div>
-            <a href="#" class="action__btn cart__btn" aria-label="Add To Cart"><i class="fi fi-rs-shopping-bag-add"></i></a>
-          </div>
-        </div>
-
-        <!-- Product 6 -->
-        <div class="product__item">
-          <div class="product__banner">
-            <a href="details.html" class="product__images">
-              <img src="assets/img/items/orchids/orchid_6.jpg" alt="Sunset Coral Orchids" class="product__img default" />
-              <img src="assets/img/items/orchids/orchid_6.jpg" alt="Sunset Coral Orchids hover" class="product__img hover" />
-            </a>
-            <div class="product__actions">
-              <a href="#" class="action__btn" aria-label="Add to Wishlist"><i class="fi fi-rs-heart"></i></a>
-              <a href="#" class="action__btn" aria-label="Quick View"><i class="fi fi-rs-eye"></i></a>
-            </div>
-            <div class="product__badge light-orange">Hot</div>
-          </div>
-          <div class="product__content">
-            <span class="product__category">Orchids</span>
-            <a href="details.html"><h3 class="product__title">Sunset Coral Orchids</h3></a>
-            <div class="product__rating">
-              <i class="fi fi-rs-star"></i><i class="fi fi-rs-star"></i><i class="fi fi-rs-star"></i><i class="fi fi-rs-star"></i><i class="fi fi-rs-star"></i>
-            </div>
-            <div class="product__price flex">
-              <span class="new__price">$60</span>
-              <span class="old__price">$75</span>
-            </div>
-            <a href="#" class="action__btn cart__btn" aria-label="Add To Cart"><i class="fi fi-rs-shopping-bag-add"></i></a>
-          </div>
-        </div>
-
-        <!-- Product 7 -->
-        <div class="product__item">
-          <div class="product__banner">
-            <a href="details.html" class="product__images">
+            <a href="details.html?id=orchid-pink-cascade" class="product__images">
               <img src="assets/img/items/orchids/orchid_7.jpg" alt="Pink Cascade Orchids" class="product__img default" />
               <img src="assets/img/items/orchids/orchid_7.jpg" alt="Pink Cascade Orchids hover" class="product__img hover" />
             </a>
             <div class="product__actions">
               <a href="#" class="action__btn" aria-label="Add to Wishlist"><i class="fi fi-rs-heart"></i></a>
-              <a href="#" class="action__btn" aria-label="Quick View"><i class="fi fi-rs-eye"></i></a>
+              <a href="details.html?id=orchid-pink-cascade" class="action__btn" aria-label="Quick View"><i class="fi fi-rs-eye"></i></a>
             </div>
             <div class="product__badge light-green">New</div>
           </div>
           <div class="product__content">
             <span class="product__category">Orchids</span>
-            <a href="details.html"><h3 class="product__title">Pink Cascade Orchids</h3></a>
-            <div class="product__rating">
-              <i class="fi fi-rs-star"></i><i class="fi fi-rs-star"></i><i class="fi fi-rs-star"></i><i class="fi fi-rs-star"></i><i class="fi fi-rs-star"></i>
-            </div>
+            <a href="details.html?id=orchid-pink-cascade"><h3 class="product__title">Pink Cascade Orchids</h3></a>
             <div class="product__price flex">
               <span class="new__price">$52</span>
               <span class="old__price">$65</span>
@@ -335,52 +226,22 @@
           </div>
         </div>
 
-        <!-- Product 8 -->
+        <!-- Product 5 -->
         <div class="product__item">
           <div class="product__banner">
-            <a href="details.html" class="product__images">
-              <img src="assets/img/items/orchids/orchid_8.jpg" alt="Pure White Elegance Orchids" class="product__img default" />
-              <img src="assets/img/items/orchids/orchid_8.jpg" alt="Pure White Elegance Orchids hover" class="product__img hover" />
-            </a>
-            <div class="product__actions">
-              <a href="#" class="action__btn" aria-label="Add to Wishlist"><i class="fi fi-rs-heart"></i></a>
-              <a href="#" class="action__btn" aria-label="Quick View"><i class="fi fi-rs-eye"></i></a>
-            </div>
-            <div class="product__badge light-pink">Premium</div>
-          </div>
-          <div class="product__content">
-            <span class="product__category">Orchids</span>
-            <a href="details.html"><h3 class="product__title">Pure White Elegance Orchids</h3></a>
-            <div class="product__rating">
-              <i class="fi fi-rs-star"></i><i class="fi fi-rs-star"></i><i class="fi fi-rs-star"></i><i class="fi fi-rs-star"></i><i class="fi fi-rs-star"></i>
-            </div>
-            <div class="product__price flex">
-              <span class="new__price">$68</span>
-              <span class="old__price">$82</span>
-            </div>
-            <a href="#" class="action__btn cart__btn" aria-label="Add To Cart"><i class="fi fi-rs-shopping-bag-add"></i></a>
-          </div>
-        </div>
-
-        <!-- Product 9 -->
-        <div class="product__item">
-          <div class="product__banner">
-            <a href="details.html" class="product__images">
+            <a href="details.html?id=orchid-golden-sunrise" class="product__images">
               <img src="assets/img/items/orchids/orchid_9.jpg" alt="Golden Sunrise Orchids" class="product__img default" />
               <img src="assets/img/items/orchids/orchid_9.jpg" alt="Golden Sunrise Orchids hover" class="product__img hover" />
             </a>
             <div class="product__actions">
               <a href="#" class="action__btn" aria-label="Add to Wishlist"><i class="fi fi-rs-heart"></i></a>
-              <a href="#" class="action__btn" aria-label="Quick View"><i class="fi fi-rs-eye"></i></a>
+              <a href="details.html?id=orchid-golden-sunrise" class="action__btn" aria-label="Quick View"><i class="fi fi-rs-eye"></i></a>
             </div>
             <div class="product__badge light-orange">-15%</div>
           </div>
           <div class="product__content">
             <span class="product__category">Orchids</span>
-            <a href="details.html"><h3 class="product__title">Golden Sunrise Orchids</h3></a>
-            <div class="product__rating">
-              <i class="fi fi-rs-star"></i><i class="fi fi-rs-star"></i><i class="fi fi-rs-star"></i><i class="fi fi-rs-star"></i><i class="fi fi-rs-star"></i>
-            </div>
+            <a href="details.html?id=orchid-golden-sunrise"><h3 class="product__title">Golden Sunrise Orchids</h3></a>
             <div class="product__price flex">
               <span class="new__price">$48</span>
               <span class="old__price">$58</span>
@@ -389,25 +250,22 @@
           </div>
         </div>
 
-        <!-- Product 10 -->
+        <!-- Product 6 -->
         <div class="product__item">
           <div class="product__banner">
-            <a href="details.html" class="product__images">
+            <a href="details.html?id=orchid-ocean-breeze" class="product__images">
               <img src="assets/img/items/orchids/orchid_10.jpg" alt="Ocean Breeze Blue Orchids" class="product__img default" />
               <img src="assets/img/items/orchids/orchid_10.jpg" alt="Ocean Breeze Blue Orchids hover" class="product__img hover" />
             </a>
             <div class="product__actions">
               <a href="#" class="action__btn" aria-label="Add to Wishlist"><i class="fi fi-rs-heart"></i></a>
-              <a href="#" class="action__btn" aria-label="Quick View"><i class="fi fi-rs-eye"></i></a>
+              <a href="details.html?id=orchid-ocean-breeze" class="action__btn" aria-label="Quick View"><i class="fi fi-rs-eye"></i></a>
             </div>
             <div class="product__badge light-blue">Hot</div>
           </div>
           <div class="product__content">
             <span class="product__category">Orchids</span>
-            <a href="details.html"><h3 class="product__title">Ocean Breeze Blue Orchids</h3></a>
-            <div class="product__rating">
-              <i class="fi fi-rs-star"></i><i class="fi fi-rs-star"></i><i class="fi fi-rs-star"></i><i class="fi fi-rs-star"></i><i class="fi fi-rs-star"></i>
-            </div>
+            <a href="details.html?id=orchid-ocean-breeze"><h3 class="product__title">Ocean Breeze Blue Orchids</h3></a>
             <div class="product__price flex">
               <span class="new__price">$72</span>
               <span class="old__price">$88</span>
@@ -421,8 +279,14 @@
   </main>
 
   <!--=============== SWIPER JS ===============-->
-  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <script src="assets/js/swiper.js"></script>
+  <!--=============== SEARCH JS ===============-->
+  <script src="assets/js/search.js"></script>
   <!--=============== MAIN JS ===============-->
   <script src="assets/js/main.js"></script>
+  <script src="assets/js/orchids.js"></script>
+   
+
 </body>
 </html>
+

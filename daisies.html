@@ -10,11 +10,14 @@
     href="https://cdn-uicons.flaticon.com/2.0.0/uicons-regular-straight/css/uicons-regular-straight.css" />
 
   <!--=============== SWIPER CSS ===============-->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+  <link rel="stylesheet" href="assets/css/swiper.css">
 
+  <!--=============== SEARCH CSS ===============-->
+  <link rel="stylesheet" href="assets/css/search.css">
   <!--=============== CSS ===============-->
   <link rel="stylesheet" href="./assets/css/styles.css" />
 
+  
   <title>Liora — Daisies Collection</title>
 </head>
 
@@ -46,15 +49,12 @@
             <a href="flower.html" class="nav__link active-link">Flowers</a>
           </li>
 
-
-
           <li class="nav__item">
             <a href="mother.html" class="nav__link">Mother’s Day</a>
           </li>
           <li class="nav__item">
             <a href="birthday.html" class="nav__link">Birthday</a>
           </li>
-
 
           <li class="nav__item search-center">
             <div class="header__search custom-search">
@@ -64,8 +64,6 @@
               </button>
             </div>
           </li>
-
-
 
           <li class="nav__item">
             <a href="birthday.html" class="nav__link">New Year</a>
@@ -136,13 +134,10 @@
         <a href="daisies.html" class="tab__btn active-tab">Daisies</a>
         <a href="minirose.html" class="tab__btn">Mini Rose</a>
         <a href="daffodils.html" class="tab__btn">Daffodils</a>
-        <a href="women.html" class="tab__btn">Women</a>
-        <a href="men.html" class="tab__btn">Men</a>
+      
       </div>
     </div>
 
-    <!--=============== DAISIES COLLECTION ===============-->
-    <!--=============== DAISIES COLLECTION ===============-->
     <!--=============== DAISIES COLLECTION ===============-->
     <section class="products container section--lg" style="padding-top: 1.5rem;">
       <div class="section__header">
@@ -154,7 +149,7 @@
         <!-- Product 1 -->
         <div class="product__item">
           <div class="product__banner">
-            <a href="details.html" class="product__images">
+            <a href="details.html?id=daisy-golden" class="product__images">
               <img src="assets/img/items/daisies/beautifuldaisy.jpg" alt="Golden Daisy Sunshine"
                 class="product__img default" />
               <img src="assets/img/items/daisies/beautifuldaisy.jpg" alt="Golden Daisy Sunshine hover"
@@ -168,13 +163,9 @@
           </div>
           <div class="product__content">
             <span class="product__category">Daisies</span>
-            <a href="details.html">
+            <a href="details.html?id=daisy-golden">
               <h3 class="product__title">Golden Daisy Sunshine</h3>
             </a>
-            <div class="product__rating">
-              <i class="fi fi-rs-star"></i><i class="fi fi-rs-star"></i><i class="fi fi-rs-star"></i><i
-                class="fi fi-rs-star"></i><i class="fi fi-rs-star"></i>
-            </div>
             <div class="product__price flex">
               <span class="new__price">$34</span>
               <span class="old__price">$42</span>
@@ -187,7 +178,7 @@
         <!-- Product 2 -->
         <div class="product__item">
           <div class="product__banner">
-            <a href="details.html" class="product__images">
+            <a href="details.html?id=daisy-pure-white" class="product__images">
               <img src="assets/img/items/daisies/daisies.jpg" alt="Pure White Daisy Bloom"
                 class="product__img default" />
               <img src="assets/img/items/daisies/daisies.jpg" alt="Pure White Daisy Bloom hover"
@@ -201,13 +192,9 @@
           </div>
           <div class="product__content">
             <span class="product__category">Daisies</span>
-            <a href="details.html">
+            <a href="details.html?id=daisy-pure-white">
               <h3 class="product__title">Pure White Daisy Bloom</h3>
             </a>
-            <div class="product__rating">
-              <i class="fi fi-rs-star"></i><i class="fi fi-rs-star"></i><i class="fi fi-rs-star"></i><i
-                class="fi fi-rs-star"></i><i class="fi fi-rs-star"></i>
-            </div>
             <div class="product__price flex">
               <span class="new__price">$36</span>
               <span class="old__price">$45</span>
@@ -220,7 +207,7 @@
         <!-- Product 3 -->
         <div class="product__item">
           <div class="product__banner">
-            <a href="details.html" class="product__images">
+            <a href="details.html?id=daisy-soft-charm" class="product__images">
               <img src="assets/img/items/daisies/daisy.jpg" alt="Soft Daisy Charm" class="product__img default" />
               <img src="assets/img/items/daisies/daisy.jpg" alt="Soft Daisy Charm hover" class="product__img hover" />
             </a>
@@ -232,13 +219,9 @@
           </div>
           <div class="product__content">
             <span class="product__category">Daisies</span>
-            <a href="details.html">
+            <a href="details.html?id=daisy-soft-charm">
               <h3 class="product__title">Soft Daisy Charm</h3>
             </a>
-            <div class="product__rating">
-              <i class="fi fi-rs-star"></i><i class="fi fi-rs-star"></i><i class="fi fi-rs-star"></i><i
-                class="fi fi-rs-star"></i><i class="fi fi-rs-star"></i>
-            </div>
             <div class="product__price flex">
               <span class="new__price">$38</span>
               <span class="old__price">$48</span>
@@ -251,40 +234,7 @@
         <!-- Product 4 -->
         <div class="product__item">
           <div class="product__banner">
-            <a href="details.html" class="product__images">
-              <img src="assets/img/items/daisies/pinkyliliesdaisy.jpg" alt="Pink Lily Daisy Mix"
-                class="product__img default" />
-              <img src="assets/img/items/daisies/pinkyliliesdaisy.jpg" alt="Pink Lily Daisy Mix hover"
-                class="product__img hover" />
-            </a>
-            <div class="product__actions">
-              <a href="#" class="action__btn" aria-label="Add to Wishlist"><i class="fi fi-rs-heart"></i></a>
-              <a href="#" class="action__btn" aria-label="Quick View"><i class="fi fi-rs-eye"></i></a>
-            </div>
-            <div class="product__badge light-pink">Hot</div>
-          </div>
-          <div class="product__content">
-            <span class="product__category">Daisies</span>
-            <a href="details.html">
-              <h3 class="product__title">Pink Lily Daisy Mix</h3>
-            </a>
-            <div class="product__rating">
-              <i class="fi fi-rs-star"></i><i class="fi fi-rs-star"></i><i class="fi fi-rs-star"></i><i
-                class="fi fi-rs-star"></i><i class="fi fi-rs-star"></i>
-            </div>
-            <div class="product__price flex">
-              <span class="new__price">$42</span>
-              <span class="old__price">$52</span>
-            </div>
-            <a href="#" class="action__btn cart__btn" aria-label="Add To Cart"><i
-                class="fi fi-rs-shopping-bag-add"></i></a>
-          </div>
-        </div>
-
-        <!-- Product 5 -->
-        <div class="product__item">
-          <div class="product__banner">
-            <a href="details.html" class="product__images">
+            <a href="details.html?id=daisy-blue-magic" class="product__images">
               <img src="assets/img/items/daisies/prettybluedaisy.jpg" alt="Blue Daisy Magic"
                 class="product__img default" />
               <img src="assets/img/items/daisies/prettybluedaisy.jpg" alt="Blue Daisy Magic hover"
@@ -298,13 +248,9 @@
           </div>
           <div class="product__content">
             <span class="product__category">Daisies</span>
-            <a href="details.html">
+            <a href="details.html?id=daisy-blue-magic">
               <h3 class="product__title">Blue Daisy Magic</h3>
             </a>
-            <div class="product__rating">
-              <i class="fi fi-rs-star"></i><i class="fi fi-rs-star"></i><i class="fi fi-rs-star"></i><i
-                class="fi fi-rs-star"></i><i class="fi fi-rs-star"></i>
-            </div>
             <div class="product__price flex">
               <span class="new__price">$40</span>
               <span class="old__price">$49</span>
@@ -314,10 +260,10 @@
           </div>
         </div>
 
-        <!-- Product 6 -->
+        <!-- Product 5 -->
         <div class="product__item">
           <div class="product__banner">
-            <a href="details.html" class="product__images">
+            <a href="details.html?id=daisy-rosy-garden" class="product__images">
               <img src="assets/img/items/daisies/rosiedaisie.jpg" alt="Rosy Daisy Garden"
                 class="product__img default" />
               <img src="assets/img/items/daisies/rosiedaisie.jpg" alt="Rosy Daisy Garden hover"
@@ -331,13 +277,9 @@
           </div>
           <div class="product__content">
             <span class="product__category">Daisies</span>
-            <a href="details.html">
+            <a href="details.html?id=daisy-rosy-garden">
               <h3 class="product__title">Rosy Daisy Garden</h3>
             </a>
-            <div class="product__rating">
-              <i class="fi fi-rs-star"></i><i class="fi fi-rs-star"></i><i class="fi fi-rs-star"></i><i
-                class="fi fi-rs-star"></i><i class="fi fi-rs-star"></i>
-            </div>
             <div class="product__price flex">
               <span class="new__price">$37</span>
               <span class="old__price">$46</span>
@@ -347,58 +289,47 @@
           </div>
         </div>
 
-        <!-- Product 7 -->
+        <!-- Product 6 -->
         <div class="product__item">
           <div class="product__banner">
-            <a href="details.html" class="product__images">
-              <img src="assets/img/items/daisies/simpledaisy.jpg" alt="Simple White Daisy Wrap"
+            <a href="details.html?id=daisy-simple-white" class="product__images">
+              <img src="assets/img/items/daisies/whitedaisy.jpg" alt="Simple White Daisy Wrap"
                 class="product__img default" />
-              <img src="assets/img/items/daisies/simpledaisy.jpg" alt="Simple White Daisy Wrap hover"
+              <img src="assets/img/items/daisies/whitedaisy.jpg" alt="Simple White Daisy Wrap hover"
                 class="product__img hover" />
             </a>
-
             <div class="product__actions">
-              <a href="#" class="action__btn" aria-label="Add to Wishlist">
-                <i class="fi fi-rs-heart"></i>
-              </a>
-              <a href="#" class="action__btn" aria-label="Quick View">
-                <i class="fi fi-rs-eye"></i>
-              </a>
+              <a href="#" class="action__btn" aria-label="Add to Wishlist"><i class="fi fi-rs-heart"></i></a>
+              <a href="#" class="action__btn" aria-label="Quick View"><i class="fi fi-rs-eye"></i></a>
             </div>
-
             <div class="product__badge light-pink">Hot</div>
           </div>
-
           <div class="product__content">
             <span class="product__category">Daisies</span>
-            <a href="details.html">
+            <a href="details.html?id=daisy-simple-white">
               <h3 class="product__title">Simple White Daisy Wrap</h3>
             </a>
-
-            <div class="product__rating">
-              <i class="fi fi-rs-star"></i>
-              <i class="fi fi-rs-star"></i>
-              <i class="fi fi-rs-star"></i>
-              <i class="fi fi-rs-star"></i>
-              <i class="fi fi-rs-star"></i>
-            </div>
-
             <div class="product__price flex">
               <span class="new__price">$32</span>
               <span class="old__price">$40</span>
             </div>
-
-            <a href="#" class="action__btn cart__btn" aria-label="Add To Cart">
-              <i class="fi fi-rs-shopping-bag-add"></i>
-            </a>
+            <a href="#" class="action__btn cart__btn" aria-label="Add To Cart"><i
+                class="fi fi-rs-shopping-bag-add"></i></a>
           </div>
         </div>
+
+      </div>
+    </section>
   </main>
 
   <!--=============== SWIPER JS ===============-->
-  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <script src="assets/js/swiper.js"></script>
+  <!--=============== SEARCH JS ===============-->
+  <script src="assets/js/search.js"></script>
   <!--=============== MAIN JS ===============-->
   <script src="assets/js/main.js"></script>
+  
 </body>
 
 </html>
+
