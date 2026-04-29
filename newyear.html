@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="assets/css/search.css">
   <link rel="stylesheet" href="./assets/css/styles.css" />
 
-  
+
   <title>Mother's Day Gifts — Liora</title>
 </head>
 
@@ -41,12 +41,15 @@
           <li class="nav__item">
             <a href="birthday.html" class="nav__link">Birthday</a>
           </li>
+
           <li class="nav__item search-center">
             <div class="header__search custom-search">
-              <input type="text" placeholder="Search gifts..." class="form__input search-input" />
+              <input type="text" placeholder="Search flowers..." class="form__input search-input" />
               <button class="search__btn">
-                <img src="assets/img/search.png" alt="search icon" />
+                <img src="assets/img/search.svg" alt="search icon" />
               </button>
+
+              <div id="search-history" class="search-history-box"></div> <!-- ✅ ADD THIS -->
             </div>
           </li>
           <li class="nav__item">
@@ -103,206 +106,206 @@
       <div class="section__header">
         <h2 class="section__title"><span>NewYear</span> Collections</h2>
       </div>
-      
+
 
       <div class="products__container grid">
 
-  <!-- 🌸 FLOWERS (5) -->
+        <!-- 🌸 FLOWERS (5) -->
 
-  <!-- 1 -->
-  <div class="product__item">
-    <div class="product__banner">
-      <a href="details.html?id=rose-soft-pink" class="product__images">
-        <img src="assets/img/items/roses/rose_10.jpg" class="product__img default">
-        <img src="assets/img/items/roses/rose_10.jpg" class="product__img hover">
-      </a>
-      <div class="product__badge light-pink">Best Seller</div>
-    </div>
-    <div class="product__content">
-      <span class="product__category">Roses</span>
-      <a href="details.html?id=rose-soft-pink">
-        <h3 class="product__title">Soft Pink Roses</h3>
-      </a>
-      <div class="product__price flex"><span class="new__price">$55</span></div>
-    </div>
-  </div>
+        <!-- 1 -->
+        <div class="product__item">
+          <div class="product__banner">
+            <a href="details.html?id=rose-soft-pink" class="product__images">
+              <img src="assets/img/items/roses/rose_10.jpg" class="product__img default">
+              <img src="assets/img/items/roses/rose_10.jpg" class="product__img hover">
+            </a>
+            <div class="product__badge light-pink">Best Seller</div>
+          </div>
+          <div class="product__content">
+            <span class="product__category">Roses</span>
+            <a href="details.html?id=rose-soft-pink">
+              <h3 class="product__title">Soft Pink Roses</h3>
+            </a>
+            <div class="product__price flex"><span class="new__price">$55</span></div>
+          </div>
+        </div>
 
-  <!-- 2 -->
-  <div class="product__item">
-    <div class="product__banner">
-      <a href="details.html?id=tulip-pure-white" class="product__images">
-        <img src="assets/img/items/tulips/tulip_3.jpg" class="product__img default">
-        <img src="assets/img/items/tulips/tulip_3.jpg" class="product__img hover">
-      </a>
-      <div class="product__badge light-green">Fresh</div>
-    </div>
-    <div class="product__content">
-      <span class="product__category">Tulips</span>
-      <a href="details.html?id=tulip-pure-white">
-        <h3 class="product__title">White Tulips</h3>
-      </a>
-      <div class="product__price flex"><span class="new__price">$45</span></div>
-    </div>
-  </div>
-
-
-<div class="product__item">
-  <div class="product__banner">
-    <a href="giftdetail.html?id=chocolate_3" class="product__images">
-      <img src="assets/img/items/chocolate/chocolate_3.jpg" class="product__img default">
-      <img src="assets/img/items/chocolate/chocolate_3.jpg" class="product__img hover">
-    </a>
-    <div class="product__badge light-orange">Love</div>
-  </div>
-  <div class="product__content">
-    <span class="product__category">Chocolates</span>
-    <h3 class="product__title">Strawberry Chocolate Set</h3>
-    <div class="product__price flex"><span class="new__price">$60</span></div>
-  </div>
-</div>
-
-  <!-- 3 -->
-  <div class="product__item">
-    <div class="product__banner">
-      <a href="details.html?id=lily-pink-galaxy" class="product__images">
-        <img src="assets/img/items/lilys/lily_4.jpg" class="product__img default">
-        <img src="assets/img/items/lilys/lily_4.jpg" class="product__img hover">
-      </a>
-      <div class="product__badge light-orange">Elegant</div>
-    </div>
-    <div class="product__content">
-      <span class="product__category">Lilies</span>
-      <a href="details.html?id=lily-pink-galaxy">
-        <h3 class="product__title">Pink Lily Bouquet</h3>
-      </a>
-      <div class="product__price flex"><span class="new__price">$52</span></div>
-    </div>
-  </div>
-
-  <!-- 4 -->
-  <div class="product__item">
-    <div class="product__banner">
-      <a href="details.html?id=orchid-pink-champagne" class="product__images">
-        <img src="assets/img/items/orchids/orchid_5.jpg" class="product__img default">
-        <img src="assets/img/items/orchids/orchid_5.jpg" class="product__img hover">
-      </a>
-      <div class="product__badge light-blue">Premium</div>
-    </div>
-    <div class="product__content">
-      <span class="product__category">Orchids</span>
-      <a href="details.html?id=orchid-pink-champagne">
-        <h3 class="product__title">Pink Orchid</h3>
-      </a>
-      <div class="product__price flex"><span class="new__price">$70</span></div>
-    </div>
-  </div>
-
-  <!-- 5 -->
-  <div class="product__item">
-    <div class="product__banner">
-      <a href="details.html?id=mixed-blush-blossom" class="product__images">
-        <img src="assets/img/items/mixed/mixed_9.jpg" class="product__img default">
-        <img src="assets/img/items/mixed/mixed_9.jpg" class="product__img hover">
-      </a>
-      <div class="product__badge light-orange">Festive</div>
-    </div>
-    <div class="product__content">
-      <span class="product__category">Mixed</span>
-      <a href="details.html?id=mixed-blush-blossom">
-        <h3 class="product__title">New Year Mixed Bouquet</h3>
-      </a>
-      <div class="product__price flex"><span class="new__price">$60</span></div>
-    </div>
-  </div>
+        <!-- 2 -->
+        <div class="product__item">
+          <div class="product__banner">
+            <a href="details.html?id=tulip-pure-white" class="product__images">
+              <img src="assets/img/items/tulips/tulip_3.jpg" class="product__img default">
+              <img src="assets/img/items/tulips/tulip_3.jpg" class="product__img hover">
+            </a>
+            <div class="product__badge light-green">Fresh</div>
+          </div>
+          <div class="product__content">
+            <span class="product__category">Tulips</span>
+            <a href="details.html?id=tulip-pure-white">
+              <h3 class="product__title">White Tulips</h3>
+            </a>
+            <div class="product__price flex"><span class="new__price">$45</span></div>
+          </div>
+        </div>
 
 
-  <!-- 🎁 GIFTS FROM OCCASIONS (3) -->
+        <div class="product__item">
+          <div class="product__banner">
+            <a href="giftdetail.html?id=chocolate_3" class="product__images">
+              <img src="assets/img/items/chocolate/chocolate_3.jpg" class="product__img default">
+              <img src="assets/img/items/chocolate/chocolate_3.jpg" class="product__img hover">
+            </a>
+            <div class="product__badge light-orange">Love</div>
+          </div>
+          <div class="product__content">
+            <span class="product__category">Chocolates</span>
+            <h3 class="product__title">Strawberry Chocolate Set</h3>
+            <div class="product__price flex"><span class="new__price">$60</span></div>
+          </div>
+        </div>
 
-  <!-- 6 -->
- <div class="product__item">
-  <div class="product__banner">
-    <a href="giftdetail.html?id=bear_6" class="product__images">
-      <img src="assets/img/items/bear/bear_6.jpg" class="product__img default">
-      <img src="assets/img/items/bear/bear_6.jpg" class="product__img hover">
-    </a>
-    <div class="product__badge light-pink">Sweet</div>
-  </div>
-  <div class="product__content">
-    <span class="product__category">Gifts</span>
-    <h3 class="product__title">Pink Love Bear</h3>
-    <div class="product__price flex"><span class="new__price">$55</span></div>
-  </div>
-</div>
+        <!-- 3 -->
+        <div class="product__item">
+          <div class="product__banner">
+            <a href="details.html?id=lily-pink-galaxy" class="product__images">
+              <img src="assets/img/items/lilys/lily_4.jpg" class="product__img default">
+              <img src="assets/img/items/lilys/lily_4.jpg" class="product__img hover">
+            </a>
+            <div class="product__badge light-orange">Elegant</div>
+          </div>
+          <div class="product__content">
+            <span class="product__category">Lilies</span>
+            <a href="details.html?id=lily-pink-galaxy">
+              <h3 class="product__title">Pink Lily Bouquet</h3>
+            </a>
+            <div class="product__price flex"><span class="new__price">$52</span></div>
+          </div>
+        </div>
 
-  <!-- 7 -->
-  <div class="product__item">
-    <div class="product__banner">
-      <a href="details.html?id=gift-romantic-box" class="product__images">
-        <img src="assets/img/items/other/s2.jpg" class="product__img default">
-        <img src="assets/img/items/other/s2.jpg" class="product__img hover">
-      </a>
-      <div class="product__badge light-green">New</div>
-    </div>
-    <div class="product__content">
-      <span class="product__category">Gift Box</span>
-      <h3 class="product__title">Romantic Gift Box</h3>
-      <div class="product__price flex"><span class="new__price">$59</span></div>
-    </div>
-  </div>
+        <!-- 4 -->
+        <div class="product__item">
+          <div class="product__banner">
+            <a href="details.html?id=orchid-pink-champagne" class="product__images">
+              <img src="assets/img/items/orchids/orchid_5.jpg" class="product__img default">
+              <img src="assets/img/items/orchids/orchid_5.jpg" class="product__img hover">
+            </a>
+            <div class="product__badge light-blue">Premium</div>
+          </div>
+          <div class="product__content">
+            <span class="product__category">Orchids</span>
+            <a href="details.html?id=orchid-pink-champagne">
+              <h3 class="product__title">Pink Orchid</h3>
+            </a>
+            <div class="product__price flex"><span class="new__price">$70</span></div>
+          </div>
+        </div>
 
-  <!-- 8 -->
-  <div class="product__item">
-    <div class="product__banner">
-      <a href="details.html?id=gift-tea-basket" class="product__images">
-        <img src="assets/img/items/other/s3.jpg" class="product__img default">
-        <img src="assets/img/items/other/s3.jpg" class="product__img hover">
-      </a>
-      <div class="product__badge light-orange">Popular</div>
-    </div>
-    <div class="product__content">
-      <span class="product__category">Gifts</span>
-      <h3 class="product__title">Tea Time Basket</h3>
-      <div class="product__price flex"><span class="new__price">$63</span></div>
-    </div>
-  </div>
-
-
-  <!-- 🧸 BEARS (2) -->
-
-
-
-<div class="product__item">
-  <div class="product__banner">
-    <a href="giftdetail.html?id=bear_7" class="product__images">
-      <img src="assets/img/items/bear/bear_7.jpg" class="product__img default">
-      <img src="assets/img/items/bear/bear_7.jpg" class="product__img hover">
-    </a>
-    <div class="product__badge light-pink">Classic</div>
-  </div>
-  <div class="product__content">
-    <span class="product__category">Gifts</span>
-    <h3 class="product__title">Classic Brown Bear</h3>
-    <div class="product__price flex"><span class="new__price">$49</span></div>
-  </div>
-</div>
+        <!-- 5 -->
+        <div class="product__item">
+          <div class="product__banner">
+            <a href="details.html?id=mixed-blush-blossom" class="product__images">
+              <img src="assets/img/items/mixed/mixed_9.jpg" class="product__img default">
+              <img src="assets/img/items/mixed/mixed_9.jpg" class="product__img hover">
+            </a>
+            <div class="product__badge light-orange">Festive</div>
+          </div>
+          <div class="product__content">
+            <span class="product__category">Mixed</span>
+            <a href="details.html?id=mixed-blush-blossom">
+              <h3 class="product__title">New Year Mixed Bouquet</h3>
+            </a>
+            <div class="product__price flex"><span class="new__price">$60</span></div>
+          </div>
+        </div>
 
 
-<div class="product__item">
-  <div class="product__banner">
-    <a href="giftdetail.html?id=chocolate_4" class="product__images">
-      <img src="assets/img/items/chocolate/chocolate_4.jpg" class="product__img default">
-      <img src="assets/img/items/chocolate/chocolate_4.jpg" class="product__img hover">
-    </a>
-    <div class="product__badge light-orange">Sweet Box</div>
-  </div>
-  <div class="product__content">
-    <span class="product__category">Chocolates</span>
-    <h3 class="product__title">Premium Chocolate Collection</h3>
-    <div class="product__price flex"><span class="new__price">$55</span></div>
-  </div>
-</div>
+        <!-- 🎁 GIFTS FROM OCCASIONS (3) -->
 
-</div>
+        <!-- 6 -->
+        <div class="product__item">
+          <div class="product__banner">
+            <a href="giftdetail.html?id=bear_6" class="product__images">
+              <img src="assets/img/items/bear/bear_6.jpg" class="product__img default">
+              <img src="assets/img/items/bear/bear_6.jpg" class="product__img hover">
+            </a>
+            <div class="product__badge light-pink">Sweet</div>
+          </div>
+          <div class="product__content">
+            <span class="product__category">Gifts</span>
+            <h3 class="product__title">Pink Love Bear</h3>
+            <div class="product__price flex"><span class="new__price">$55</span></div>
+          </div>
+        </div>
+
+        <!-- 7 -->
+        <div class="product__item">
+          <div class="product__banner">
+            <a href="details.html?id=gift-romantic-box" class="product__images">
+              <img src="assets/img/items/other/s2.jpg" class="product__img default">
+              <img src="assets/img/items/other/s2.jpg" class="product__img hover">
+            </a>
+            <div class="product__badge light-green">New</div>
+          </div>
+          <div class="product__content">
+            <span class="product__category">Gift Box</span>
+            <h3 class="product__title">Romantic Gift Box</h3>
+            <div class="product__price flex"><span class="new__price">$59</span></div>
+          </div>
+        </div>
+
+        <!-- 8 -->
+        <div class="product__item">
+          <div class="product__banner">
+            <a href="details.html?id=gift-tea-basket" class="product__images">
+              <img src="assets/img/items/other/s3.jpg" class="product__img default">
+              <img src="assets/img/items/other/s3.jpg" class="product__img hover">
+            </a>
+            <div class="product__badge light-orange">Popular</div>
+          </div>
+          <div class="product__content">
+            <span class="product__category">Gifts</span>
+            <h3 class="product__title">Tea Time Basket</h3>
+            <div class="product__price flex"><span class="new__price">$63</span></div>
+          </div>
+        </div>
+
+
+        <!-- 🧸 BEARS (2) -->
+
+
+
+        <div class="product__item">
+          <div class="product__banner">
+            <a href="giftdetail.html?id=bear_7" class="product__images">
+              <img src="assets/img/items/bear/bear_7.jpg" class="product__img default">
+              <img src="assets/img/items/bear/bear_7.jpg" class="product__img hover">
+            </a>
+            <div class="product__badge light-pink">Classic</div>
+          </div>
+          <div class="product__content">
+            <span class="product__category">Gifts</span>
+            <h3 class="product__title">Classic Brown Bear</h3>
+            <div class="product__price flex"><span class="new__price">$49</span></div>
+          </div>
+        </div>
+
+
+        <div class="product__item">
+          <div class="product__banner">
+            <a href="giftdetail.html?id=chocolate_4" class="product__images">
+              <img src="assets/img/items/chocolate/chocolate_4.jpg" class="product__img default">
+              <img src="assets/img/items/chocolate/chocolate_4.jpg" class="product__img hover">
+            </a>
+            <div class="product__badge light-orange">Sweet Box</div>
+          </div>
+          <div class="product__content">
+            <span class="product__category">Chocolates</span>
+            <h3 class="product__title">Premium Chocolate Collection</h3>
+            <div class="product__price flex"><span class="new__price">$55</span></div>
+          </div>
+        </div>
+
+      </div>
 
 
     </section>
@@ -311,8 +314,8 @@
 
   <script src="assets/js/swiper.js"></script>
   <script src="assets/js/main.js"></script>
-   <!--=============== search ===============-->
-    <script src="assets/js/search.js"></script>
+  <!--=============== search ===============-->
+  <script src="assets/js/search.js"></script>
 </body>
 
 </html>

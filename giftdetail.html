@@ -58,14 +58,16 @@
             <a href="birthday.html" class="nav__link">Birthday</a>
           </li>
 
-          <li class="nav__item search-center">
-            <div class="header__search custom-search">
-              <input type="text" placeholder="Search flowers..." class="form__input search-input" />
-              <button class="search__btn">
-                <img src="assets/img/search.png" alt="search icon" />
-              </button>
-            </div>
-          </li>
+         <li class="nav__item search-center">
+  <div class="header__search custom-search">
+    <input type="text" placeholder="Search flowers..." class="form__input search-input" />
+    <button class="search__btn">
+      <img src="assets/img/search.svg" alt="search icon" />
+    </button>
+
+    <div id="search-history" class="search-history-box"></div>  <!-- ✅ ADD THIS -->
+  </div>
+</li>
 
           <li class="nav__item">
             <a href="birthday.html" class="nav__link">New Year</a>
@@ -260,7 +262,7 @@
 </script>
 
 
-  <!--=============== REMOVE COMPARE & QUICK VIEW ICONS FROM RELATED PRODUCTS ===============-->
+  <!--=============== REMOVE COMPARE & SHARE ICONS FROM RELATED PRODUCTS ===============-->
   <script>
     (function() {
       function removeUnwantedIcons() {
@@ -269,14 +271,14 @@
           '[aria-label="Compare"]', '[title="Compare"]',
           '.compare-btn', '.action__btn:nth-child(2)'
         ];
-        const quickViewSelectors = [
+        const shareSelectors = [
           '.fi-rs-eye', '.fi-rs-preview', '.fi-rs-view',
-          '[aria-label="Quick view"]', '[title="Quick view"]',
-          '[aria-label="Quick View"]', '[title="Quick View"]',
-          '.quickview-btn', '.quick-view-btn', '.action__btn:nth-child(1)'
+          '[aria-label="Share"]', '[title="Share"]',
+          '[aria-label="Share"]', '[title="Share"]',
+          '.share-btn', '.share-btn', '.action__btn:nth-child(1)'
         ];
 
-        [...compareSelectors, ...quickViewSelectors].forEach(selector => {
+        [...compareSelectors, ...shareSelectors].forEach(selector => {
           try {
             document.querySelectorAll(selector).forEach(el => {
               const parent = el.closest('.action__btn, a, button');
@@ -290,9 +292,9 @@
           const title = (btn.getAttribute('title') || '').toLowerCase();
           const text = (btn.textContent || '').toLowerCase();
           if (label.includes('compare') || title.includes('compare') ||
-              label.includes('quick view') || title.includes('quick view') ||
-              label.includes('quickview') || title.includes('quickview') ||
-              text.includes('quick view') || text.includes('quickview')) {
+              label.includes('share') || title.includes('share') ||
+              label.includes('share') || title.includes('share') ||
+              text.includes('share') || text.includes('share')) {
             btn.remove();
           }
         });
@@ -311,3 +313,4 @@
 </body>
 
 </html>
+

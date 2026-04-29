@@ -9,7 +9,7 @@
   <link rel="stylesheet" href="assets/css/swiper.css">
   <link rel="stylesheet" href="assets/css/search.css">
   <link rel="stylesheet" href="./assets/css/styles.css" />
-  
+
   <title>Mother's Day Gifts — Liora</title>
 </head>
 
@@ -40,14 +40,16 @@
           <li class="nav__item">
             <a href="birthday.html" class="nav__link">Birthday</a>
           </li>
-          <li class="nav__item search-center">
-            <div class="header__search custom-search">
-              <input type="text" placeholder="Search gifts..." class="form__input search-input" />
-              <button class="search__btn">
-                <img src="assets/img/search.png" alt="search icon" />
-              </button>
-            </div>
-          </li>
+         <li class="nav__item search-center">
+  <div class="header__search custom-search">
+    <input type="text" placeholder="Search flowers..." class="form__input search-input" />
+    <button class="search__btn">
+      <img src="assets/img/search.svg" alt="search icon" />
+    </button>
+
+    <div id="search-history" class="search-history-box"></div>  <!-- ✅ ADD THIS -->
+  </div>
+</li>
           <li class="nav__item">
             <a href="newyear.html" class="nav__link">New Year</a>
           </li>
@@ -96,219 +98,225 @@
   <!--=============== MAIN ===============-->
 
   <main>
-<!--=============== aniverary flowers ===============-->
-<section class="new__arrivals container section">
-  <h3 class="section__title"><span> Anniversary</span> Flowers</h3>
-  <div class="new__container swiper">
-    <div class="swiper-wrapper">
+    <!--=============== Anniversary Flowers ===============-->
+    <section class="new__arrivals container section occ-section">
+      <h3 class="section__title"><span> Anniversary</span> Flowers</h3>
+      <div class="new__container swiper occ-swiper">
+        <div class="swiper-wrapper">
 
-      <div class="product__item swiper-slide">
-        <div class="product__banner">
-          <a href="details.html?id=orchid-pink-champagne" class="product__images">
-            <img src="assets/img/items/orchids/orchid_5.jpg" alt="Pink Champagne Orchids" class="product__img default" />
-            <img src="assets/img/items/orchids/orchid_5.jpg" alt="Pink Champagne Orchids hover" class="product__img hover" />
-          </a>
-          <div class="product__badge light-pink">Premium</div>
-        </div>
-        <div class="product__content">
-          <span class="product__category">Orchids</span>
-          <a href="details.html?id=orchid-pink-champagne">
-            <h3 class="product__title">Pink Champagne Orchids</h3>
-          </a>
-          <div class="product__price flex">
-            <span class="new__price">$70</span>
-            <span class="old__price">$85</span>
+          <div class="product__item swiper-slide occ-slide">
+            <div class="product__banner occ-banner">
+              <a href="details.html?id=orchid-pink-champagne" class="product__images occ-images">
+                <img src="assets/img/items/orchids/orchid_5.jpg" alt="Pink Champagne Orchids"
+                  class="product__img default occ-img" />
+                <img src="assets/img/items/orchids/orchid_5.jpg" alt="Pink Champagne Orchids hover"
+                  class="product__img hover occ-img" />
+              </a>
+              <div class="product__badge light-pink">Premium</div>
+            </div>
+            <div class="product__content occ-content">
+              <span class="product__category">Orchids</span>
+              <a href="details.html?id=orchid-pink-champagne">
+                <h3 class="product__title">Pink Champagne Orchids</h3>
+              </a>
+              <div class="product__price flex">
+                <span class="new__price">$70</span>
+                <span class="old__price">$85</span>
+              </div>
+              <a class="action__btn cart__btn" aria-label="Add To Cart"><i class="fi fi-rs-shopping-bag-add"></i></a>
+            </div>
           </div>
-          <a class="action__btn cart__btn" aria-label="Add To Cart"><i class="fi fi-rs-shopping-bag-add"></i></a>
+
+          <div class="product__item swiper-slide occ-slide">
+            <div class="product__banner occ-banner">
+              <a href="details.html?id=rose-peach-paradise" class="product__images occ-images">
+                <img src="assets/img/items/roses/rose_6.jpg" alt="Peach Paradise Roses"
+                  class="product__img default occ-img" />
+                <img src="assets/img/items/roses/rose_6.jpg" alt="Peach Paradise Roses hover"
+                  class="product__img hover occ-img" />
+              </a>
+              <div class="product__badge light-orange">Premium</div>
+            </div>
+            <div class="product__content occ-content">
+              <span class="product__category">Roses</span>
+              <a href="details.html?id=rose-peach-paradise">
+                <h3 class="product__title">Peach Paradise Roses</h3>
+              </a>
+              <div class="product__price flex">
+                <span class="new__price">$38</span>
+                <span class="old__price">$45</span>
+              </div>
+              <a class="action__btn cart__btn" aria-label="Add To Cart"><i class="fi fi-rs-shopping-bag-add"></i></a>
+            </div>
+          </div>
+
+          <div class="product__item swiper-slide occ-slide">
+            <div class="product__banner occ-banner">
+              <a href="details.html?id=tulip-pure-white" class="product__images occ-images">
+                <img src="assets/img/items/tulips/tulip_3.jpg" alt="Pure White Elegance Tulips"
+                  class="product__img default occ-img" />
+                <img src="assets/img/items/tulips/tulip_3.jpg" alt="Pure White Elegance Tulips hover"
+                  class="product__img hover occ-img" />
+              </a>
+              <div class="product__badge light-green">New</div>
+            </div>
+            <div class="product__content occ-content">
+              <span class="product__category">Tulips</span>
+              <a href="details.html?id=tulip-pure-white">
+                <h3 class="product__title">Pure White Elegance Tulips</h3>
+              </a>
+              <div class="product__price flex">
+                <span class="new__price">$35</span>
+                <span class="old__price">$42</span>
+              </div>
+              <a class="action__btn cart__btn" aria-label="Add To Cart"><i class="fi fi-rs-shopping-bag-add"></i></a>
+            </div>
+          </div>
+          <div class="product__item swiper-slide occ-slide">
+            <div class="product__banner occ-banner">
+              <a href="details.html?id=rose-pure-white" class="product__images occ-images">
+                <img src="assets/img/items/roses/rose_9.jpg" alt="Pure White Elegance"
+                  class="product__img default occ-img" />
+                <img src="assets/img/items/roses/rose_9.jpg" alt="Pure White Elegance hover"
+                  class="product__img hover occ-img" />
+              </a>
+              <div class="product__badge light-blue">Premium</div>
+            </div>
+            <div class="product__content occ-content">
+              <span class="product__category">Roses</span>
+              <a href="details.html?id=rose-pure-white">
+                <h3 class="product__title">Pure White Elegance</h3>
+              </a>
+              <div class="product__price flex">
+                <span class="new__price">$52</span>
+                <span class="old__price">$60</span>
+              </div>
+              <a href="#" class="action__btn cart__btn" aria-label="Add To Cart">
+                <i class="fi fi-rs-shopping-bag-add"></i>
+              </a>
+            </div>
+          </div>
+
+          <div class="product__item swiper-slide occ-slide">
+            <div class="product__banner occ-banner">
+              <a href="details.html?id=mixed-blush-blossom" class="product__images occ-images">
+                <img src="assets/img/items/mixed/mixed_9.jpg" alt="Blush Blossom Fantasy"
+                  class="product__img default occ-img" />
+                <img src="assets/img/items/mixed/mixed_9.jpg" alt="Blush Blossom Fantasy hover"
+                  class="product__img hover occ-img" />
+              </a>
+              <div class="product__badge light-blue">Hot</div>
+            </div>
+            <div class="product__content occ-content">
+              <span class="product__category">Mixed</span>
+              <a href="details.html?id=mixed-blush-blossom">
+                <h3 class="product__title">Blush Blossom Fantasy</h3>
+              </a>
+              <div class="product__price flex">
+                <span class="new__price">$50</span>
+                <span class="old__price">$62</span>
+              </div>
+              <a class="action__btn cart__btn" aria-label="Add To Cart"><i class="fi fi-rs-shopping-bag-add"></i></a>
+            </div>
+          </div>
+
+          <div class="product__item swiper-slide occ-slide">
+            <div class="product__banner occ-banner">
+              <a href="details.html?id=daisy-rosy-garden" class="product__images occ-images">
+                <img src="assets/img/items/daisies/rosiedaisie.jpg" alt="Rosy Daisy Garden"
+                  class="product__img default occ-img" />
+                <img src="assets/img/items/daisies/rosiedaisie.jpg" alt="Rosy Daisy Garden hover"
+                  class="product__img hover occ-img" />
+              </a>
+              <div class="product__badge light-green">New</div>
+            </div>
+            <div class="product__content occ-content">
+              <span class="product__category">Daisies</span>
+              <a href="details.html?id=daisy-rosy-garden">
+                <h3 class="product__title">Rosy Daisy Garden</h3>
+              </a>
+              <div class="product__price flex">
+                <span class="new__price">$37</span>
+                <span class="old__price">$46</span>
+              </div>
+              <a class="action__btn cart__btn" aria-label="Add To Cart"><i class="fi fi-rs-shopping-bag-add"></i></a>
+            </div>
+          </div>
+
+          <div class="product__item swiper-slide occ-slide">
+            <div class="product__banner occ-banner">
+              <a href="details.html?id=minirose-pretty-pink" class="product__images occ-images">
+                <img src="assets/img/items/minirose/prettypinkyrosie.jpg" alt="Pretty Pink Rosie Bunch"
+                  class="product__img default occ-img" />
+                <img src="assets/img/items/minirose/prettypinkyrosie.jpg" alt="Pretty Pink Rosie Bunch hover"
+                  class="product__img hover occ-img" />
+              </a>
+              <div class="product__badge light-pink">Premium</div>
+            </div>
+            <div class="product__content occ-content">
+              <span class="product__category">Mini Roses</span>
+              <a href="details.html?id=minirose-pretty-pink">
+                <h3 class="product__title">Pretty Pink Rosie Bunch</h3>
+              </a>
+              <div class="product__price flex">
+                <span class="new__price">$36</span>
+                <span class="old__price">$45</span>
+              </div>
+              <a class="action__btn cart__btn" aria-label="Add To Cart"><i class="fi fi-rs-shopping-bag-add"></i></a>
+            </div>
+          </div>
+
+          <div class="product__item swiper-slide occ-slide">
+            <div class="product__banner occ-banner">
+              <a href="details.html?id=sunflower-classic" class="product__images occ-images">
+                <img src="assets/img/items/sunflowers/sunflower_2.jpg" alt="Classic Yellow Sunflower Bouquet"
+                  class="product__img default occ-img" />
+                <img src="assets/img/items/sunflowers/sunflower_2.jpg" alt="Classic Yellow Sunflower Bouquet hover"
+                  class="product__img hover occ-img" />
+              </a>
+              <div class="product__badge light-pink">Hot</div>
+            </div>
+            <div class="product__content occ-content">
+              <span class="product__category">Sunflowers</span>
+              <a href="details.html?id=sunflower-classic">
+                <h3 class="product__title">Classic Yellow Sunflower Bouquet</h3>
+              </a>
+              <div class="product__price flex">
+                <span class="new__price">$28</span>
+                <span class="old__price">$35</span>
+              </div>
+              <a class="action__btn cart__btn" aria-label="Add To Cart"><i class="fi fi-rs-shopping-bag-add"></i></a>
+            </div>
+          </div>
+
+        </div>
+        <div class="swiper-button-prev">
+          <i class="fi fi-rs-angle-left"></i>
+        </div>
+        <div class="swiper-button-next">
+          <i class="fi fi-rs-angle-right"></i>
         </div>
       </div>
-
-      <div class="product__item swiper-slide">
-        <div class="product__banner">
-          <a href="details.html?id=rose-peach-paradise" class="product__images">
-            <img src="assets/img/items/roses/rose_6.jpg" alt="Peach Paradise Roses" class="product__img default" />
-            <img src="assets/img/items/roses/rose_6.jpg" alt="Peach Paradise Roses hover" class="product__img hover" />
-          </a>
-          <div class="product__badge light-orange">Premium</div>
-        </div>
-        <div class="product__content">
-          <span class="product__category">Roses</span>
-          <a href="details.html?id=rose-peach-paradise">
-            <h3 class="product__title">Peach Paradise Roses</h3>
-          </a>
-          <div class="product__price flex">
-            <span class="new__price">$38</span>
-            <span class="old__price">$45</span>
-          </div>
-          <a class="action__btn cart__btn" aria-label="Add To Cart"><i class="fi fi-rs-shopping-bag-add"></i></a>
-        </div>
-      </div>
-
-      <div class="product__item swiper-slide">
-        <div class="product__banner">
-          <a href="details.html?id=tulip-pure-white" class="product__images">
-            <img src="assets/img/items/tulips/tulip_3.jpg" alt="Pure White Elegance Tulips" class="product__img default" />
-            <img src="assets/img/items/tulips/tulip_3.jpg" alt="Pure White Elegance Tulips hover" class="product__img hover" />
-          </a>
-          <div class="product__badge light-green">New</div>
-        </div>
-        <div class="product__content">
-          <span class="product__category">Tulips</span>
-          <a href="details.html?id=tulip-pure-white">
-            <h3 class="product__title">Pure White Elegance Tulips</h3>
-          </a>
-          <div class="product__price flex">
-            <span class="new__price">$35</span>
-            <span class="old__price">$42</span>
-          </div>
-          <a class="action__btn cart__btn" aria-label="Add To Cart"><i class="fi fi-rs-shopping-bag-add"></i></a>
-        </div>
-      </div>
-<div class="product__item swiper-slide">
-  <div class="product__banner">
-    <a href="details.html?id=rose-pure-white" class="product__images">
-      <img src="assets/img/items/roses/rose_9.jpg" alt="Pure White Elegance" class="product__img default" />
-      <img src="assets/img/items/roses/rose_9.jpg" alt="Pure White Elegance hover" class="product__img hover" />
-    </a>
-
-    <div class="product__actions">
-      <a href="#" class="action__btn" aria-label="Add to Wishlist">
-        <i class="fi fi-rs-heart"></i>
-      </a>
-      <a href="details.html?id=rose-pure-white" class="action__btn" aria-label="Quick View">
-        <i class="fi fi-rs-eye"></i>
-      </a>
-    </div>
-
-    <div class="product__badge light-blue">Premium</div>
-  </div>
-
-  <div class="product__content">
-    <span class="product__category">Roses</span>
-    <a href="details.html?id=rose-pure-white">
-      <h3 class="product__title">Pure White Elegance</h3>
-    </a>
-
-    <div class="product__price flex">
-      <span class="new__price">$52</span>
-      <span class="old__price">$60</span>
-    </div>
-
-    <a href="#" class="action__btn cart__btn" aria-label="Add To Cart">
-      <i class="fi fi-rs-shopping-bag-add"></i>
-    </a>
-  </div>
-</div>
-      <div class="product__item swiper-slide">
-        <div class="product__banner">
-          <a href="details.html?id=mixed-blush-blossom" class="product__images">
-            <img src="assets/img/items/mixed/mixed_9.jpg" alt="Blush Blossom Fantasy" class="product__img default" />
-            <img src="assets/img/items/mixed/mixed_9.jpg" alt="Blush Blossom Fantasy hover" class="product__img hover" />
-          </a>
-          <div class="product__badge light-blue">Hot</div>
-        </div>
-        <div class="product__content">
-          <span class="product__category">Mixed</span>
-          <a href="details.html?id=mixed-blush-blossom">
-            <h3 class="product__title">Blush Blossom Fantasy</h3>
-          </a>
-          <div class="product__price flex">
-            <span class="new__price">$50</span>
-            <span class="old__price">$62</span>
-          </div>
-          <a class="action__btn cart__btn" aria-label="Add To Cart"><i class="fi fi-rs-shopping-bag-add"></i></a>
-        </div>
-      </div>
-
-      <div class="product__item swiper-slide">
-        <div class="product__banner">
-          <a href="details.html?id=daisy-rosy-garden" class="product__images">
-            <img src="assets/img/items/daisies/rosiedaisie.jpg" alt="Rosy Daisy Garden" class="product__img default" />
-            <img src="assets/img/items/daisies/rosiedaisie.jpg" alt="Rosy Daisy Garden hover" class="product__img hover" />
-          </a>
-          <div class="product__badge light-green">New</div>
-        </div>
-        <div class="product__content">
-          <span class="product__category">Daisies</span>
-          <a href="details.html?id=daisy-rosy-garden">
-            <h3 class="product__title">Rosy Daisy Garden</h3>
-          </a>
-          <div class="product__price flex">
-            <span class="new__price">$37</span>
-            <span class="old__price">$46</span>
-          </div>
-          <a class="action__btn cart__btn" aria-label="Add To Cart"><i class="fi fi-rs-shopping-bag-add"></i></a>
-        </div>
-      </div>
-
-      <div class="product__item swiper-slide">
-        <div class="product__banner">
-          <a href="details.html?id=minirose-pretty-pink" class="product__images">
-            <img src="assets/img/items/minirose/prettypinkyrosie.jpg" alt="Pretty Pink Rosie Bunch" class="product__img default" />
-            <img src="assets/img/items/minirose/prettypinkyrosie.jpg" alt="Pretty Pink Rosie Bunch hover" class="product__img hover" />
-          </a>
-          <div class="product__badge light-pink">Premium</div>
-        </div>
-        <div class="product__content">
-          <span class="product__category">Mini Roses</span>
-          <a href="details.html?id=minirose-pretty-pink">
-            <h3 class="product__title">Pretty Pink Rosie Bunch</h3>
-          </a>
-          <div class="product__price flex">
-            <span class="new__price">$36</span>
-            <span class="old__price">$45</span>
-          </div>
-          <a class="action__btn cart__btn" aria-label="Add To Cart"><i class="fi fi-rs-shopping-bag-add"></i></a>
-        </div>
-      </div>
-
-      <div class="product__item swiper-slide">
-        <div class="product__banner">
-          <a href="details.html?id=sunflower-classic" class="product__images">
-            <img src="assets/img/items/sunflowers/sunflower_2.jpg" alt="Classic Yellow Sunflower Bouquet" class="product__img default" />
-            <img src="assets/img/items/sunflowers/sunflower_2.jpg" alt="Classic Yellow Sunflower Bouquet hover" class="product__img hover" />
-          </a>
-          <div class="product__badge light-pink">Hot</div>
-        </div>
-        <div class="product__content">
-          <span class="product__category">Sunflowers</span>
-          <a href="details.html?id=sunflower-classic">
-            <h3 class="product__title">Classic Yellow Sunflower Bouquet</h3>
-          </a>
-          <div class="product__price flex">
-            <span class="new__price">$28</span>
-            <span class="old__price">$35</span>
-          </div>
-          <a class="action__btn cart__btn" aria-label="Add To Cart"><i class="fi fi-rs-shopping-bag-add"></i></a>
-        </div>
-      </div>
-
-    </div>
-    <div class="swiper-button-prev">
-      <i class="fi fi-rs-angle-left"></i>
-    </div>
-    <div class="swiper-button-next">
-      <i class="fi fi-rs-angle-right"></i>
-    </div>
-  </div>
-</section>
+    </section>
 
 
     <!--=============== Graduation ===============-->
-    <section class="new__arrivals container section">
+    <section class="new__arrivals container section occ-section">
       <h3 class="section__title"><span>Graduation</span> Flowers</h3>
-      <div class="new__container swiper">
+      <div class="new__container swiper occ-swiper">
         <div class="swiper-wrapper">
 
-          <div class="product__item swiper-slide">
-            <div class="product__banner">
-              <a href="details.html?id=daisy-simple-white" class="product__images">
-                <img src="assets/img/items/daisies/whitedaisy.jpg" alt="Simple White Daisy Wrap" class="product__img default" />
-                <img src="assets/img/items/daisies/whitedaisy.jpg" alt="Simple White Daisy Wrap hover" class="product__img hover" />
+          <div class="product__item swiper-slide occ-slide">
+            <div class="product__banner occ-banner">
+              <a href="details.html?id=daisy-simple-white" class="product__images occ-images">
+                <img src="assets/img/items/daisies/whitedaisy.jpg" alt="Simple White Daisy Wrap"
+                  class="product__img default occ-img" />
+                <img src="assets/img/items/daisies/whitedaisy.jpg" alt="Simple White Daisy Wrap hover"
+                  class="product__img hover occ-img" />
               </a>
               <div class="product__badge light-orange">Trending</div>
             </div>
-            <div class="product__content">
+            <div class="product__content occ-content">
               <span class="product__category">Daisies</span>
               <a href="details.html?id=daisy-simple-white">
                 <h3 class="product__title">Simple White Daisy Wrap</h3>
@@ -317,26 +325,28 @@
                 <span class="new__price">$32</span>
                 <span class="old__price">$40</span>
               </div>
-<!-- NEW: Cart + Wishlist buttons together -->
-    <div class="product__bottom-actions">
-      <a href="#" class="action__btn wishlist__btn" aria-label="Add to Wishlist">
-        <i class="fi fi-rs-heart"></i>
-      </a>
-      <a href="#" class="action__btn cart__btn" aria-label="Add To Cart">
-        <i class="fi fi-rs-shopping-bag-add"></i>
-      </a>
-    </div>            </div>
+              <div class="product__bottom-actions occ-bottom-actions">
+                <a href="#" class="action__btn wishlist__btn" aria-label="Add to Wishlist">
+                  <i class="fi fi-rs-heart"></i>
+                </a>
+                <a href="#" class="action__btn cart__btn" aria-label="Add To Cart">
+                  <i class="fi fi-rs-shopping-bag-add"></i>
+                </a>
+              </div>
+            </div>
           </div>
 
-          <div class="product__item swiper-slide">
-            <div class="product__banner">
-              <a href="details.html?id=rose-ruby-red" class="product__images">
-                <img src="assets/img/items/roses/rose_5.jpg" alt="Ruby Red Romance" class="product__img default" />
-                <img src="assets/img/items/roses/rose_5.jpg" alt="Ruby Red Romance hover" class="product__img hover" />
+          <div class="product__item swiper-slide occ-slide">
+            <div class="product__banner occ-banner">
+              <a href="details.html?id=rose-ruby-red" class="product__images occ-images">
+                <img src="assets/img/items/roses/rose_5.jpg" alt="Ruby Red Romance"
+                  class="product__img default occ-img" />
+                <img src="assets/img/items/roses/rose_5.jpg" alt="Ruby Red Romance hover"
+                  class="product__img hover occ-img" />
               </a>
               <div class="product__badge light-blue">New</div>
             </div>
-            <div class="product__content">
+            <div class="product__content occ-content">
               <span class="product__category">Roses</span>
               <a href="details.html?id=rose-ruby-red">
                 <h3 class="product__title">Ruby Red Romance</h3>
@@ -345,19 +355,22 @@
                 <span class="new__price">$45</span>
                 <span class="old__price">$55</span>
               </div>
-              <a href="#" class="action__btn cart__btn" aria-label="Add To Cart"><i class="fi fi-rs-shopping-bag-add"></i></a>
+              <a href="#" class="action__btn cart__btn" aria-label="Add To Cart"><i
+                  class="fi fi-rs-shopping-bag-add"></i></a>
             </div>
           </div>
 
-          <div class="product__item swiper-slide">
-            <div class="product__banner">
-              <a href="details.html?id=orchid-pink-cascade" class="product__images">
-                <img src="assets/img/items/orchids/orchid_7.jpg" alt="Pink Cascade Orchids" class="product__img default" />
-                <img src="assets/img/items/orchids/orchid_7.jpg" alt="Pink Cascade Orchids hover" class="product__img hover" />
+          <div class="product__item swiper-slide occ-slide">
+            <div class="product__banner occ-banner">
+              <a href="details.html?id=orchid-pink-cascade" class="product__images occ-images">
+                <img src="assets/img/items/orchids/orchid_7.jpg" alt="Pink Cascade Orchids"
+                  class="product__img default occ-img" />
+                <img src="assets/img/items/orchids/orchid_7.jpg" alt="Pink Cascade Orchids hover"
+                  class="product__img hover occ-img" />
               </a>
               <div class="product__badge light-orange">Classic</div>
             </div>
-            <div class="product__content">
+            <div class="product__content occ-content">
               <span class="product__category">Orchids</span>
               <a href="details.html?id=orchid-pink-cascade">
                 <h3 class="product__title">Pink Cascade Orchids</h3>
@@ -366,19 +379,22 @@
                 <span class="new__price">$52</span>
                 <span class="old__price">$65</span>
               </div>
-              <a href="#" class="action__btn cart__btn" aria-label="Add To Cart"><i class="fi fi-rs-shopping-bag-add"></i></a>
+              <a href="#" class="action__btn cart__btn" aria-label="Add To Cart"><i
+                  class="fi fi-rs-shopping-bag-add"></i></a>
             </div>
           </div>
 
-          <div class="product__item swiper-slide">
-            <div class="product__banner">
-              <a href="details.html?id=minirose-crimson" class="product__images">
-                <img src="assets/img/items/minirose/redminirose.jpg" alt="Crimson Mini Rose Bouquet" class="product__img default" />
-                <img src="assets/img/items/minirose/redminirose.jpg" alt="Crimson Mini Rose Bouquet hover" class="product__img hover" />
+          <div class="product__item swiper-slide occ-slide">
+            <div class="product__banner occ-banner">
+              <a href="details.html?id=minirose-crimson" class="product__images occ-images">
+                <img src="assets/img/items/minirose/redminirose.jpg" alt="Crimson Mini Rose Bouquet"
+                  class="product__img default occ-img" />
+                <img src="assets/img/items/minirose/redminirose.jpg" alt="Crimson Mini Rose Bouquet hover"
+                  class="product__img hover occ-img" />
               </a>
               <div class="product__badge light-purple">Best Choice</div>
             </div>
-            <div class="product__content">
+            <div class="product__content occ-content">
               <span class="product__category">Mini Roses</span>
               <a href="details.html?id=minirose-crimson">
                 <h3 class="product__title">Crimson Mini Rose Bouquet</h3>
@@ -387,19 +403,22 @@
                 <span class="new__price">$32</span>
                 <span class="old__price">$40</span>
               </div>
-              <a href="#" class="action__btn cart__btn" aria-label="Add To Cart"><i class="fi fi-rs-shopping-bag-add"></i></a>
+              <a href="#" class="action__btn cart__btn" aria-label="Add To Cart"><i
+                  class="fi fi-rs-shopping-bag-add"></i></a>
             </div>
           </div>
 
-          <div class="product__item swiper-slide">
-            <div class="product__banner">
-              <a href="details.html?id=sunflower-elegant" class="product__images">
-                <img src="assets/img/items/sunflowers/sunflower_10.jpg" alt="Elegant Wrapped Sunflowers" class="product__img default" />
-                <img src="assets/img/items/sunflowers/sunflower_10.jpg" alt="Elegant Wrapped Sunflowers hover" class="product__img hover" />
+          <div class="product__item swiper-slide occ-slide">
+            <div class="product__banner occ-banner">
+              <a href="details.html?id=sunflower-elegant" class="product__images occ-images">
+                <img src="assets/img/items/sunflowers/sunflower_10.jpg" alt="Elegant Wrapped Sunflowers"
+                  class="product__img default occ-img" />
+                <img src="assets/img/items/sunflowers/sunflower_10.jpg" alt="Elegant Wrapped Sunflowers hover"
+                  class="product__img hover occ-img" />
               </a>
               <div class="product__badge light-orange">Premium</div>
             </div>
-            <div class="product__content">
+            <div class="product__content occ-content">
               <span class="product__category">Sunflowers</span>
               <a href="details.html?id=sunflower-elegant">
                 <h3 class="product__title">Elegant Wrapped Sunflowers</h3>
@@ -408,19 +427,22 @@
                 <span class="new__price">$36</span>
                 <span class="old__price">$45</span>
               </div>
-              <a href="#" class="action__btn cart__btn" aria-label="Add To Cart"><i class="fi fi-rs-shopping-bag-add"></i></a>
+              <a href="#" class="action__btn cart__btn" aria-label="Add To Cart"><i
+                  class="fi fi-rs-shopping-bag-add"></i></a>
             </div>
           </div>
 
-          <div class="product__item swiper-slide">
-            <div class="product__banner">
-              <a href="details.html?id=tulip-rainbow" class="product__images">
-                <img src="assets/img/items/tulips/tulip_1.jpg" alt="Rainbow Mixed Tulips" class="product__img default" />
-                <img src="assets/img/items/tulips/tulip_1.jpg" alt="Rainbow Mixed Tulips hover" class="product__img hover" />
+          <div class="product__item swiper-slide occ-slide">
+            <div class="product__banner occ-banner">
+              <a href="details.html?id=tulip-rainbow" class="product__images occ-images">
+                <img src="assets/img/items/tulips/tulip_1.jpg" alt="Rainbow Mixed Tulips"
+                  class="product__img default occ-img" />
+                <img src="assets/img/items/tulips/tulip_1.jpg" alt="Rainbow Mixed Tulips hover"
+                  class="product__img hover occ-img" />
               </a>
               <div class="product__badge light-pink">Classic</div>
             </div>
-            <div class="product__content">
+            <div class="product__content occ-content">
               <span class="product__category">Tulips</span>
               <a href="details.html?id=tulip-rainbow">
                 <h3 class="product__title">Rainbow Mixed Tulips</h3>
@@ -429,19 +451,22 @@
                 <span class="new__price">$32</span>
                 <span class="old__price">$40</span>
               </div>
-              <a href="#" class="action__btn cart__btn" aria-label="Add To Cart"><i class="fi fi-rs-shopping-bag-add"></i></a>
+              <a href="#" class="action__btn cart__btn" aria-label="Add To Cart"><i
+                  class="fi fi-rs-shopping-bag-add"></i></a>
             </div>
           </div>
 
-          <div class="product__item swiper-slide">
-            <div class="product__banner">
-              <a href="details.html?id=daffodil-baby" class="product__images">
-                <img src="assets/img/items/daffodils/babydaffoldis.jpg" alt="Baby Spring Daffodils" class="product__img default" />
-                <img src="assets/img/items/daffodils/babydaffoldis.jpg" alt="Baby Spring Daffodils hover" class="product__img hover" />
+          <div class="product__item swiper-slide occ-slide">
+            <div class="product__banner occ-banner">
+              <a href="details.html?id=daffodil-baby" class="product__images occ-images">
+                <img src="assets/img/items/daffodils/babydaffoldis.jpg" alt="Baby Spring Daffodils"
+                  class="product__img default occ-img" />
+                <img src="assets/img/items/daffodils/babydaffoldis.jpg" alt="Baby Spring Daffodils hover"
+                  class="product__img hover occ-img" />
               </a>
               <div class="product__badge light-green">Trending</div>
             </div>
-            <div class="product__content">
+            <div class="product__content occ-content">
               <span class="product__category">Daffodils</span>
               <a href="details.html?id=daffodil-baby">
                 <h3 class="product__title">Baby Spring Daffodils</h3>
@@ -450,19 +475,22 @@
                 <span class="new__price">$29</span>
                 <span class="old__price">$36</span>
               </div>
-              <a href="#" class="action__btn cart__btn" aria-label="Add To Cart"><i class="fi fi-rs-shopping-bag-add"></i></a>
+              <a href="#" class="action__btn cart__btn" aria-label="Add To Cart"><i
+                  class="fi fi-rs-shopping-bag-add"></i></a>
             </div>
           </div>
 
-          <div class="product__item swiper-slide">
-            <div class="product__banner">
-              <a href="details.html?id=buttercup-golden" class="product__images">
-                <img src="assets/img/items/buttercup/buttercup.jpg" alt="Golden Buttercup Bouquet" class="product__img default" />
-                <img src="assets/img/items/buttercup/buttercup.jpg" alt="Golden Buttercup Bouquet hover" class="product__img hover" />
+          <div class="product__item swiper-slide occ-slide">
+            <div class="product__banner occ-banner">
+              <a href="details.html?id=buttercup-golden" class="product__images occ-images">
+                <img src="assets/img/items/buttercup/buttercup.jpg" alt="Golden Buttercup Bouquet"
+                  class="product__img default occ-img" />
+                <img src="assets/img/items/buttercup/buttercup.jpg" alt="Golden Buttercup Bouquet hover"
+                  class="product__img hover occ-img" />
               </a>
               <div class="product__badge light-pink">Popular</div>
             </div>
-            <div class="product__content">
+            <div class="product__content occ-content">
               <span class="product__category">Buttercup</span>
               <a href="details.html?id=buttercup-golden">
                 <h3 class="product__title">Golden Buttercup Bouquet</h3>
@@ -471,7 +499,8 @@
                 <span class="new__price">$25</span>
                 <span class="old__price">$32</span>
               </div>
-              <a href="#" class="action__btn cart__btn" aria-label="Add To Cart"><i class="fi fi-rs-shopping-bag-add"></i></a>
+              <a href="#" class="action__btn cart__btn" aria-label="Add To Cart"><i
+                  class="fi fi-rs-shopping-bag-add"></i></a>
             </div>
           </div>
 
@@ -486,20 +515,22 @@
     </section>
 
     <!--=============== Best Selling Flowers===============-->
-    <section class="new__arrivals container section">
+    <section class="new__arrivals container section occ-section">
       <h3 class="section__title"><span>Best Selling </span> Flowers</h3>
-      <div class="new__container swiper">
+      <div class="new__container swiper occ-swiper">
         <div class="swiper-wrapper">
 
-          <div class="product__item swiper-slide">
-            <div class="product__banner">
-              <a href="details.html?id=minirose-golden-sunset" class="product__images">
-                <img src="assets/img/items/minirose/goldenrosie.jpg" alt="Golden Sunset Rosie" class="product__img default" />
-                <img src="assets/img/items/minirose/goldenrosie.jpg" alt="Golden Sunset Rosie hover" class="product__img hover" />
+          <div class="product__item swiper-slide occ-slide">
+            <div class="product__banner occ-banner">
+              <a href="details.html?id=minirose-golden-sunset" class="product__images occ-images">
+                <img src="assets/img/items/minirose/goldenrosie.jpg" alt="Golden Sunset Rosie"
+                  class="product__img default occ-img" />
+                <img src="assets/img/items/minirose/goldenrosie.jpg" alt="Golden Sunset Rosie hover"
+                  class="product__img hover occ-img" />
               </a>
               <div class="product__badge light-orange">Fan Favorite</div>
             </div>
-            <div class="product__content">
+            <div class="product__content occ-content">
               <span class="product__category">Mini Roses</span>
               <a href="details.html?id=minirose-golden-sunset">
                 <h3 class="product__title">Golden Sunset Rosie</h3>
@@ -508,19 +539,22 @@
                 <span class="new__price">$38</span>
                 <span class="old__price">$48</span>
               </div>
-              <a href="#" class="action__btn cart__btn" aria-label="Add To Cart"><i class="fi fi-rs-shopping-bag-add"></i></a>
+              <a href="#" class="action__btn cart__btn" aria-label="Add To Cart"><i
+                  class="fi fi-rs-shopping-bag-add"></i></a>
             </div>
           </div>
 
-          <div class="product__item swiper-slide">
-            <div class="product__banner">
-              <a href="details.html?id=daisy-soft-charm" class="product__images">
-                <img src="assets/img/items/daisies/daisy.jpg" alt="Soft Daisy Charm" class="product__img default" />
-                <img src="assets/img/items/daisies/daisy.jpg" alt="Soft Daisy Charm hover" class="product__img hover" />
+          <div class="product__item swiper-slide occ-slide">
+            <div class="product__banner occ-banner">
+              <a href="details.html?id=daisy-soft-charm" class="product__images occ-images">
+                <img src="assets/img/items/daisies/daisy.jpg" alt="Soft Daisy Charm"
+                  class="product__img default occ-img" />
+                <img src="assets/img/items/daisies/daisy.jpg" alt="Soft Daisy Charm hover"
+                  class="product__img hover occ-img" />
               </a>
               <div class="product__badge light-pink">Hot</div>
             </div>
-            <div class="product__content">
+            <div class="product__content occ-content">
               <span class="product__category">Daisies</span>
               <a href="details.html?id=daisy-soft-charm">
                 <h3 class="product__title">Soft Daisy Charm</h3>
@@ -529,19 +563,22 @@
                 <span class="new__price">$38</span>
                 <span class="old__price">$48</span>
               </div>
-              <a href="#" class="action__btn cart__btn" aria-label="Add To Cart"><i class="fi fi-rs-shopping-bag-add"></i></a>
+              <a href="#" class="action__btn cart__btn" aria-label="Add To Cart"><i
+                  class="fi fi-rs-shopping-bag-add"></i></a>
             </div>
           </div>
 
-          <div class="product__item swiper-slide">
-            <div class="product__banner">
-              <a href="details.html?id=lily-pink-galaxy" class="product__images">
-                <img src="assets/img/items/lilys/lily_4.jpg" alt="Pink Galaxy Stargazer Lilies" class="product__img default" />
-                <img src="assets/img/items/lilys/lily_4.jpg" alt="Pink Galaxy Stargazer Lilies hover" class="product__img hover" />
+          <div class="product__item swiper-slide occ-slide">
+            <div class="product__banner occ-banner">
+              <a href="details.html?id=lily-pink-galaxy" class="product__images occ-images">
+                <img src="assets/img/items/lilys/lily_4.jpg" alt="Pink Galaxy Stargazer Lilies"
+                  class="product__img default occ-img" />
+                <img src="assets/img/items/lilys/lily_4.jpg" alt="Pink Galaxy Stargazer Lilies hover"
+                  class="product__img hover occ-img" />
               </a>
               <div class="product__badge light-pink">Best Seller</div>
             </div>
-            <div class="product__content">
+            <div class="product__content occ-content">
               <span class="product__category">Lilies</span>
               <a href="details.html?id=lily-pink-galaxy">
                 <h3 class="product__title">Pink Galaxy Stargazer Lilies</h3>
@@ -550,19 +587,22 @@
                 <span class="new__price">$40</span>
                 <span class="old__price">$50</span>
               </div>
-              <a href="#" class="action__btn cart__btn" aria-label="Add To Cart"><i class="fi fi-rs-shopping-bag-add"></i></a>
+              <a href="#" class="action__btn cart__btn" aria-label="Add To Cart"><i
+                  class="fi fi-rs-shopping-bag-add"></i></a>
             </div>
           </div>
 
-          <div class="product__item swiper-slide">
-            <div class="product__banner">
-              <a href="details.html?id=rose-peach-paradise" class="product__images">
-                <img src="assets/img/items/roses/rose_6.jpg" alt="Peach Paradise Roses" class="product__img default" />
-                <img src="assets/img/items/roses/rose_6.jpg" alt="Peach Paradise Roses hover" class="product__img hover" />
+          <div class="product__item swiper-slide occ-slide">
+            <div class="product__banner occ-banner">
+              <a href="details.html?id=rose-peach-paradise" class="product__images occ-images">
+                <img src="assets/img/items/roses/rose_6.jpg" alt="Peach Paradise Roses"
+                  class="product__img default occ-img" />
+                <img src="assets/img/items/roses/rose_6.jpg" alt="Peach Paradise Roses hover"
+                  class="product__img hover occ-img" />
               </a>
               <div class="product__badge light-orange">Top Rated</div>
             </div>
-            <div class="product__content">
+            <div class="product__content occ-content">
               <span class="product__category">Roses</span>
               <a href="details.html?id=rose-peach-paradise">
                 <h3 class="product__title">Peach Paradise Roses</h3>
@@ -571,19 +611,22 @@
                 <span class="new__price">$38</span>
                 <span class="old__price">$45</span>
               </div>
-              <a href="#" class="action__btn cart__btn" aria-label="Add To Cart"><i class="fi fi-rs-shopping-bag-add"></i></a>
+              <a href="#" class="action__btn cart__btn" aria-label="Add To Cart"><i
+                  class="fi fi-rs-shopping-bag-add"></i></a>
             </div>
           </div>
 
-          <div class="product__item swiper-slide">
-            <div class="product__banner">
-              <a href="details.html?id=daffodil-golden" class="product__images">
-                <img src="assets/img/items/daffodils/gorgousdaffoldils.jpg" alt="Golden Spring Elegance" class="product__img default" />
-                <img src="assets/img/items/daffodils/gorgousdaffoldils.jpg" alt="Golden Spring Elegance hover" class="product__img hover" />
+          <div class="product__item swiper-slide occ-slide">
+            <div class="product__banner occ-banner">
+              <a href="details.html?id=daffodil-golden" class="product__images occ-images">
+                <img src="assets/img/items/daffodils/gorgousdaffoldils.jpg" alt="Golden Spring Elegance"
+                  class="product__img default occ-img" />
+                <img src="assets/img/items/daffodils/gorgousdaffoldils.jpg" alt="Golden Spring Elegance hover"
+                  class="product__img hover occ-img" />
               </a>
               <div class="product__badge light-green">Most Loved</div>
             </div>
-            <div class="product__content">
+            <div class="product__content occ-content">
               <span class="product__category">Daffodils</span>
               <a href="details.html?id=daffodil-golden">
                 <h3 class="product__title">Golden Spring Elegance</h3>
@@ -592,19 +635,22 @@
                 <span class="new__price">$35</span>
                 <span class="old__price">$44</span>
               </div>
-              <a href="#" class="action__btn cart__btn" aria-label="Add To Cart"><i class="fi fi-rs-shopping-bag-add"></i></a>
+              <a href="#" class="action__btn cart__btn" aria-label="Add To Cart"><i
+                  class="fi fi-rs-shopping-bag-add"></i></a>
             </div>
           </div>
 
-          <div class="product__item swiper-slide">
-            <div class="product__banner">
-              <a href="details.html?id=mixed-white-elegance" class="product__images">
-                <img src="assets/img/items/mixed/mixed_10.jpg" alt="White Elegance Bouquet" class="product__img default" />
-                <img src="assets/img/items/mixed/mixed_10.jpg" alt="White Elegance Bouquet hover" class="product__img hover" />
+          <div class="product__item swiper-slide occ-slide">
+            <div class="product__banner occ-banner">
+              <a href="details.html?id=mixed-white-elegance" class="product__images occ-images">
+                <img src="assets/img/items/mixed/mixed_10.jpg" alt="White Elegance Bouquet"
+                  class="product__img default occ-img" />
+                <img src="assets/img/items/mixed/mixed_10.jpg" alt="White Elegance Bouquet hover"
+                  class="product__img hover occ-img" />
               </a>
               <div class="product__badge light-orange">Popular</div>
             </div>
-            <div class="product__content">
+            <div class="product__content occ-content">
               <span class="product__category">Mixed</span>
               <a href="details.html?id=mixed-white-elegance">
                 <h3 class="product__title">White Elegance Bouquet</h3>
@@ -613,19 +659,22 @@
                 <span class="new__price">$47</span>
                 <span class="old__price">$57</span>
               </div>
-              <a href="#" class="action__btn cart__btn" aria-label="Add To Cart"><i class="fi fi-rs-shopping-bag-add"></i></a>
+              <a href="#" class="action__btn cart__btn" aria-label="Add To Cart"><i
+                  class="fi fi-rs-shopping-bag-add"></i></a>
             </div>
           </div>
 
-          <div class="product__item swiper-slide">
-            <div class="product__banner">
-              <a href="details.html?id=buttercup-sunset" class="product__images">
-                <img src="assets/img/items/buttercup/orangebuttercup.jpg" alt="Sunset Orange Buttercup" class="product__img default" />
-                <img src="assets/img/items/buttercup/orangebuttercup.jpg" alt="Sunset Orange Buttercup hover" class="product__img hover" />
+          <div class="product__item swiper-slide occ-slide">
+            <div class="product__banner occ-banner">
+              <a href="details.html?id=buttercup-sunset" class="product__images occ-images">
+                <img src="assets/img/items/buttercup/orangebuttercup.jpg" alt="Sunset Orange Buttercup"
+                  class="product__img default occ-img" />
+                <img src="assets/img/items/buttercup/orangebuttercup.jpg" alt="Sunset Orange Buttercup hover"
+                  class="product__img hover occ-img" />
               </a>
               <div class="product__badge light-pink">Trending</div>
             </div>
-            <div class="product__content">
+            <div class="product__content occ-content">
               <span class="product__category">Buttercup</span>
               <a href="details.html?id=buttercup-sunset">
                 <h3 class="product__title">Sunset Orange Buttercup</h3>
@@ -634,46 +683,34 @@
                 <span class="new__price">$32</span>
                 <span class="old__price">$40</span>
               </div>
-              <a href="#" class="action__btn cart__btn" aria-label="Add To Cart"><i class="fi fi-rs-shopping-bag-add"></i></a>
+              <a href="#" class="action__btn cart__btn" aria-label="Add To Cart"><i
+                  class="fi fi-rs-shopping-bag-add"></i></a>
             </div>
           </div>
-<div class="product__item swiper-slide">
-  <div class="product__banner">
-    <a href="details.html?id=buttercup-golden" class="product__images">
-      <img src="assets/img/items/buttercup/buttercup.jpg" alt="Golden Buttercup Bouquet" class="product__img default" />
-      <img src="assets/img/items/buttercup/buttercup.jpg" alt="Golden Buttercup Bouquet hover" class="product__img hover" />
-    </a>
-
-    <div class="product__actions">
-      <a href="#" class="action__btn" aria-label="Add to Wishlist">
-        <i class="fi fi-rs-heart"></i>
-      </a>
-      <a href="details.html?id=buttercup-golden" class="action__btn" aria-label="Quick View">
-        <i class="fi fi-rs-eye"></i>
-      </a>
-    </div>
-
-    <div class="product__badge light-pink">Hot</div>
-  </div>
-
-  <div class="product__content">
-    <span class="product__category">Buttercup</span>
-
-    <a href="details.html?id=buttercup-golden">
-      <h3 class="product__title">Golden Buttercup Bouquet</h3>
-    </a>
-
-    <div class="product__price flex">
-      <span class="new__price">$25</span>
-      <span class="old__price">$32</span>
-    </div>
-
-    <a href="#" class="action__btn cart__btn" aria-label="Add To Cart">
-      <i class="fi fi-rs-shopping-bag-add"></i>
-    </a>
-  </div>
-</div>
-
+          <div class="product__item swiper-slide occ-slide">
+            <div class="product__banner occ-banner">
+              <a href="details.html?id=buttercup-golden" class="product__images occ-images">
+                <img src="assets/img/items/buttercup/buttercup.jpg" alt="Golden Buttercup Bouquet"
+                  class="product__img default occ-img" />
+                <img src="assets/img/items/buttercup/buttercup.jpg" alt="Golden Buttercup Bouquet hover"
+                  class="product__img hover occ-img" />
+              </a>
+              <div class="product__badge light-pink">Hot</div>
+            </div>
+            <div class="product__content occ-content">
+              <span class="product__category">Buttercup</span>
+              <a href="details.html?id=buttercup-golden">
+                <h3 class="product__title">Golden Buttercup Bouquet</h3>
+              </a>
+              <div class="product__price flex">
+                <span class="new__price">$25</span>
+                <span class="old__price">$32</span>
+              </div>
+              <a href="#" class="action__btn cart__btn" aria-label="Add To Cart">
+                <i class="fi fi-rs-shopping-bag-add"></i>
+              </a>
+            </div>
+          </div>
         </div>
         <div class="swiper-button-prev">
           <i class="fi fi-rs-angle-left"></i>
@@ -685,166 +722,186 @@
     </section>
 
 
-<!--=============== Other Available Gifts ===============-->
-<section class="new__arrivals container section">
-  <h3 class="section__title"><span> Other Available</span> Gifts</h3>
+    <!--=============== Other Available Gifts ===============-->
+    <section class="new__arrivals container section occ-section">
+      <h3 class="section__title"><span> Other Available</span> Gifts</h3>
 
-  <div class="new__container swiper">
-    <div class="swiper-wrapper">
+      <div class="new__container swiper occ-swiper">
+        <div class="swiper-wrapper">
 
-      <!-- 1 -->
-      <div class="product__item swiper-slide">
-        <div class="product__banner">
-          <a href="giftdetail.html?id=gift-bear" class="product__images">
-            <img src="assets/img/items/other/c6.jpg" class="product__img default">
-            <img src="assets/img/items/other/c6.jpg" class="product__img hover">
-          </a>
-          <div class="product__badge light-pink">Cute</div>
-        </div>
-        <div class="product__content">
-          <span class="product__category">Gifts</span>
-          <h3 class="product__title">Cute Bear Gift Set</h3>
-          <div class="product__price flex">
-            <span class="new__price">$45</span>
-            <span class="old__price">$55</span>
+          <!-- 1 -->
+          <div class="product__item swiper-slide occ-slide">
+            <div class="product__banner occ-banner">
+              <a href="giftdetail.html?id=gift-bear" class="product__images occ-images">
+                <img src="assets/img/items/other/c6.jpg" class="product__img default occ-img">
+                <img src="assets/img/items/other/c6.jpg" class="product__img hover occ-img">
+              </a>
+              <div class="product__badge light-pink">Cute</div>
+            </div>
+            <div class="product__content occ-content">
+              <span class="product__category">Gifts</span>
+              <h3 class="product__title">Cute Bear Gift Set</h3>
+              <div class="product__price flex">
+                <span class="new__price">$45</span>
+                <span class="old__price">$55</span>
+              </div>
+              <a href="#" class="action__btn cart__btn occ-cart-btn" aria-label="Add To Cart">
+                <i class="fi fi-rs-shopping-bag-add"></i>
+              </a>
+            </div>
           </div>
-        </div>
-      </div>
 
-      <!-- 2 -->
-      <div class="product__item swiper-slide">
-        <div class="product__banner">
-          <a href="giftdetail.html?id=gift-succulent" class="product__images">
-            <img src="assets/img/items/other/c10.jpg" class="product__img default">
-            <img src="assets/img/items/other/c10.jpg" class="product__img hover">
-          </a>
-          <div class="product__badge light-green">New</div>
-        </div>
-        <div class="product__content">
-          <span class="product__category">Home</span>
-          <h3 class="product__title">Mini Succulent Tray</h3>
-          <div class="product__price flex">
-            <span class="new__price">$48</span>
-            <span class="old__price">$60</span>
+          <!-- 2 -->
+          <div class="product__item swiper-slide occ-slide">
+            <div class="product__banner occ-banner">
+              <a href="giftdetail.html?id=gift-succulent" class="product__images occ-images">
+                <img src="assets/img/items/other/c10.jpg" class="product__img default occ-img">
+                <img src="assets/img/items/other/c10.jpg" class="product__img hover occ-img">
+              </a>
+              <div class="product__badge light-green">New</div>
+            </div>
+            <div class="product__content occ-content">
+              <span class="product__category">Home</span>
+              <h3 class="product__title">Mini Succulent Tray</h3>
+              <div class="product__price flex">
+                <span class="new__price">$48</span>
+                <span class="old__price">$60</span>
+              </div>
+              <a href="#" class="action__btn cart__btn occ-cart-btn" aria-label="Add To Cart">
+                <i class="fi fi-rs-shopping-bag-add"></i>
+              </a>
+            </div>
           </div>
-        </div>
-      </div>
 
-      <!-- 3 (FIXED IMAGE) -->
-      <div class="product__item swiper-slide">
-        <div class="product__banner">
-          <a href="giftdetail.html?id=gift-garden" class="product__images">
-            <img src="assets/img/items/other/Mini Garden Gift.jpg" class="product__img default">
-            <img src="assets/img/items/other/Mini Garden Gift.jpg" class="product__img hover">
-          </a>
-          <div class="product__badge light-orange">Popular</div>
-        </div>
-        <div class="product__content">
-          <span class="product__category">Gifts</span>
-          <h3 class="product__title">Mini Garden Gift</h3>
-          <div class="product__price flex">
-            <span class="new__price">$72</span>
-            <span class="old__price">$89</span>
+          <!-- 3 (FIXED IMAGE) -->
+          <div class="product__item swiper-slide occ-slide">
+            <div class="product__banner occ-banner">
+              <a href="giftdetail.html?id=gift-garden" class="product__images occ-images">
+                <img src="assets/img/items/other/Mini Garden Gift.jpg" class="product__img default occ-img">
+                <img src="assets/img/items/other/Mini Garden Gift.jpg" class="product__img hover occ-img">
+              </a>
+              <div class="product__badge light-orange">Popular</div>
+            </div>
+            <div class="product__content occ-content">
+              <span class="product__category">Gifts</span>
+              <h3 class="product__title">Mini Garden Gift</h3>
+              <div class="product__price flex">
+                <span class="new__price">$72</span>
+                <span class="old__price">$89</span>
+              </div>
+              <a href="#" class="action__btn cart__btn occ-cart-btn" aria-label="Add To Cart">
+                <i class="fi fi-rs-shopping-bag-add"></i>
+              </a>
+            </div>
           </div>
-        </div>
-      </div>
 
-      <!-- 4 -->
-      <div class="product__item swiper-slide">
-        <div class="product__banner">
-          <a href="giftdetail.html?id=gift-romantic-box" class="product__images">
-            <img src="assets/img/items/other/s2.jpg" class="product__img default">
-            <img src="assets/img/items/other/s2.jpg" class="product__img hover">
-          </a>
-          <div class="product__badge light-green">New</div>
-        </div>
-        <div class="product__content">
-          <span class="product__category">Gift Box</span>
-          <h3 class="product__title">Romantic Gift Box</h3>
-          <div class="product__price flex">
-            <span class="new__price">$59</span>
-            <span class="old__price">$75</span>
+          <!-- 4 -->
+          <div class="product__item swiper-slide occ-slide">
+            <div class="product__banner occ-banner">
+              <a href="giftdetail.html?id=gift-romantic-box" class="product__images occ-images">
+                <img src="assets/img/items/other/s2.jpg" class="product__img default occ-img">
+                <img src="assets/img/items/other/s2.jpg" class="product__img hover occ-img">
+              </a>
+              <div class="product__badge light-green">New</div>
+            </div>
+            <div class="product__content occ-content">
+              <span class="product__category">Gift Box</span>
+              <h3 class="product__title">Romantic Gift Box</h3>
+              <div class="product__price flex">
+                <span class="new__price">$59</span>
+                <span class="old__price">$75</span>
+              </div>
+              <a href="#" class="action__btn cart__btn occ-cart-btn" aria-label="Add To Cart">
+                <i class="fi fi-rs-shopping-bag-add"></i>
+              </a>
+            </div>
           </div>
-        </div>
-      </div>
 
-      <!-- 5 -->
-      <div class="product__item swiper-slide">
-        <div class="product__banner">
-          <a href="giftdetail.html?id=gift-tea-basket" class="product__images">
-            <img src="assets/img/items/other/s3.jpg" class="product__img default">
-            <img src="assets/img/items/other/s3.jpg" class="product__img hover">
-          </a>
-          <div class="product__badge light-orange">Popular</div>
-        </div>
-        <div class="product__content">
-          <span class="product__category">Gifts</span>
-          <h3 class="product__title">Tea Time Basket</h3>
-          <div class="product__price flex">
-            <span class="new__price">$63</span>
-            <span class="old__price">$78</span>
+          <!-- 5 -->
+          <div class="product__item swiper-slide occ-slide">
+            <div class="product__banner occ-banner">
+              <a href="giftdetail.html?id=gift-tea-basket" class="product__images occ-images">
+                <img src="assets/img/items/other/s3.jpg" class="product__img default occ-img">
+                <img src="assets/img/items/other/s3.jpg" class="product__img hover occ-img">
+              </a>
+              <div class="product__badge light-orange">Popular</div>
+            </div>
+            <div class="product__content occ-content">
+              <span class="product__category">Gifts</span>
+              <h3 class="product__title">Tea Time Basket</h3>
+              <div class="product__price flex">
+                <span class="new__price">$63</span>
+                <span class="old__price">$78</span>
+              </div>
+              <a href="#" class="action__btn cart__btn occ-cart-btn" aria-label="Add To Cart">
+                <i class="fi fi-rs-shopping-bag-add"></i>
+              </a>
+            </div>
           </div>
-        </div>
-      </div>
 
-      <!-- 6 -->
-      <div class="product__item swiper-slide">
-        <div class="product__banner">
-          <a href="giftdetail.html?id=gift-jewelry" class="product__images">
-            <img src="assets/img/items/other/s4.jpg" class="product__img default">
-            <img src="assets/img/items/other/s4.jpg" class="product__img hover">
-          </a>
-          <div class="product__badge light-blue">Luxury</div>
-        </div>
-        <div class="product__content">
-          <span class="product__category">Jewelry</span>
-          <h3 class="product__title">Jewelry Gift Box</h3>
-          <div class="product__price flex">
-            <span class="new__price">$79</span>
-            <span class="old__price">$95</span>
+          <!-- 6 -->
+          <div class="product__item swiper-slide occ-slide">
+            <div class="product__banner occ-banner">
+              <a href="giftdetail.html?id=gift-jewelry" class="product__images occ-images">
+                <img src="assets/img/items/other/s4.jpg" class="product__img default occ-img">
+                <img src="assets/img/items/other/s4.jpg" class="product__img hover occ-img">
+              </a>
+              <div class="product__badge light-blue">Luxury</div>
+            </div>
+            <div class="product__content occ-content">
+              <span class="product__category">Jewelry</span>
+              <h3 class="product__title">Jewelry Gift Box</h3>
+              <div class="product__price flex">
+                <span class="new__price">$79</span>
+                <span class="old__price">$95</span>
+              </div>
+              <a href="#" class="action__btn cart__btn occ-cart-btn" aria-label="Add To Cart">
+                <i class="fi fi-rs-shopping-bag-add"></i>
+              </a>
+            </div>
           </div>
-        </div>
-      </div>
 
-      <!-- 7 -->
-      <div class="product__item swiper-slide">
-        <div class="product__banner">
-          <a href="giftdetail.html?id=gift-mug" class="product__images">
-            <img src="assets/img/items/other/s7.jpg" class="product__img default">
-            <img src="assets/img/items/other/s7.jpg" class="product__img hover">
-          </a>
-          <div class="product__badge light-green">New</div>
-        </div>
-        <div class="product__content">
-          <span class="product__category">Gifts</span>
-          <h3 class="product__title">Mug Gift Set</h3>
-          <div class="product__price flex">
-            <span class="new__price">$42</span>
-            <span class="old__price">$55</span>
+          <!-- 7 -->
+          <div class="product__item swiper-slide occ-slide">
+            <div class="product__banner occ-banner">
+              <a href="giftdetail.html?id=gift-mug" class="product__images occ-images">
+                <img src="assets/img/items/other/s7.jpg" class="product__img default occ-img">
+                <img src="assets/img/items/other/s7.jpg" class="product__img hover occ-img">
+              </a>
+              <div class="product__badge light-green">New</div>
+            </div>
+            <div class="product__content occ-content">
+              <span class="product__category">Gifts</span>
+              <h3 class="product__title">Mug Gift Set</h3>
+              <div class="product__price flex">
+                <span class="new__price">$42</span>
+                <span class="old__price">$55</span>
+              </div>
+              <a href="#" class="action__btn cart__btn occ-cart-btn" aria-label="Add To Cart">
+                <i class="fi fi-rs-shopping-bag-add"></i>
+              </a>
+            </div>
           </div>
+
         </div>
+
+        <div class="swiper-button-prev">
+          <i class="fi fi-rs-angle-left"></i>
+        </div>
+        <div class="swiper-button-next">
+          <i class="fi fi-rs-angle-right"></i>
+        </div>
+
       </div>
-
-    </div>
-
-    <div class="swiper-button-prev">
-      <i class="fi fi-rs-angle-left"></i>
-    </div>
-    <div class="swiper-button-next">
-      <i class="fi fi-rs-angle-right"></i>
-    </div>
-
-  </div>
-</section>
+    </section>
 
 
   </main>
 
   <script src="assets/js/swiper.js"></script>
   <script src="assets/js/main.js"></script>
-   <!--=============== search ===============-->
-    <script src="assets/js/search.js"></script>
+  <!--=============== search ===============-->
+  <script src="assets/js/search.js"></script>
 </body>
 
 </html>
-

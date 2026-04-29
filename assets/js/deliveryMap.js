@@ -1,718 +1,633 @@
-/**
- * ============================================================
- * 🌸 LIORA DELIVERY TRACKING SYSTEM - deliveryMap.js 🌸
- * ============================================================
- * Advanced real-time delivery tracking with Leaflet.js
- * Features: Animated cute truck, route visualization, 
- * Beautiful ETA countdown, Iraq-focused map, dynamic status updates
- * ============================================================
- */
-
-class LioraDeliveryTracker {
-    constructor() {
-        this.map = null;
-        this.truckMarker = null;
-        this.routeLine = null;
-        this.destinationMarker = null;
-        this.startMarker = null;
-        this.animationInterval = null;
-        this.countdownInterval = null;
-        this.truckAnimationFrame = null;
-
-        // Animation state
-        this.truckProgress = 0;
-        this.isDelivered = false;
-        this.currentCityIndex = 2; // Start at Sulaymaniyah
-
-        // Iraq cities coordinates (warehouse to customer)
-        this.warehouseLocation = [33.3152, 44.3661]; // Baghdad
-        this.currentLocation = [35.5575, 45.4350];   // Sulaymaniyah (current)
-        this.destinationLocation = [36.1911, 44.0092]; // Erbil (destination)
-
-        // Route waypoints (simulated path through Iraq)
-        this.routeWaypoints = [
-            [33.3152, 44.3661], // Baghdad (Start/Warehouse)
-            [33.8980, 44.5760], // Baqubah
-            [34.3929, 45.1310], // Khanaqin
-            [35.5575, 45.4350], // Sulaymaniyah (Current)
-            [36.1911, 44.0092]  // Erbil (Destination)
-        ];
-
-        // City names for display
-        this.cityNames = ['Baghdad', 'Baqubah', 'Khanaqin', 'Sulaymaniyah', 'Erbil'];
-
-        // Delivery data
-        this.deliveryData = {
-            orderId: 'LIO-784392',
-            orderDate: 'March 27, 2026',
-            currentStep: 2,
-            totalSteps: 4,
-            estimatedArrival: null,
-            bouquet: 'Romantic Rose Bouquet',
-            quantity: 2,
-            total: 232,
-            truckSpeed: 60,
-            animationSpeed: 0.002
-        };
-
-        // Custom icons
-        this.icons = {};
-
-        this.init();
-    }
-
-    /**
-     * Initialize the delivery tracker
-     */
-    init() {
-        // Load order data from localStorage if available
-        const order = JSON.parse(localStorage.getItem("liora_order"));
-        if (order) {
-            this.deliveryData.bouquet = order.name || this.deliveryData.bouquet;
-            this.deliveryData.quantity = order.quantity || this.deliveryData.quantity;
-            this.deliveryData.total = order.total || this.deliveryData.total;
-        }
-
-        this.initIcons();
-        this.initMap();
-        this.initRoute();
-        this.initTruck();
-        this.initMarkers();
-        this.initProgressSteps();
-        this.initCountdown();
-        this.updateDeliveryInfo();
-        this.initEventListeners();
-        this.startTruckAnimation();
-        this.animateProgressBar();
-    }
-
-    /**
-     * Create custom SVG icons - Cute Floral Design
-     */
-    initIcons() {
-        // 🚚 Cute Truck Icon with Flowers
-        this.icons.truck = L.divIcon({
-            className: 'custom-truck-icon',
-            html: `
-                <div class="truck-container" style="position: relative; width: 60px; height: 60px;">
-                    <svg viewBox="0 0 80 80" style="width: 100%; height: 100%; filter: drop-shadow(0 4px 8px rgba(193,78,143,0.3));">
-                        <defs>
-                            <linearGradient id="truckBodyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                                <stop offset="0%" style="stop-color:#ff9ec4"/>
-                                <stop offset="100%" style="stop-color:#e83e7c"/>
-                            </linearGradient>
-                            <linearGradient id="truckCabinGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                                <stop offset="0%" style="stop-color:#ffb8d4"/>
-                                <stop offset="100%" style="stop-color:#f06292"/>
-                            </linearGradient>
-                        </defs>
-                        <!-- Truck Body -->
-                        <rect x="8" y="22" width="44" height="32" rx="8" fill="url(#truckBodyGrad)"/>
-                        <!-- Truck Cabin -->
-                        <rect x="52" y="30" width="20" height="24" rx="6" fill="url(#truckCabinGrad)"/>
-                        <!-- Window -->
-                        <rect x="56" y="34" width="12" height="10" rx="3" fill="#b3e5fc" opacity="0.8"/>
-                        <!-- Wheels -->
-                        <circle cx="22" cy="58" r="7" fill="#4a1f2d"/>
-                        <circle cx="62" cy="58" r="7" fill="#4a1f2d"/>
-                        <circle cx="22" cy="58" r="4" fill="#fff"/>
-                        <circle cx="62" cy="58" r="4" fill="#fff"/>
-                        <!-- Flower decoration on truck -->
-                        <text x="26" y="42" font-size="16" text-anchor="middle">🌸</text>
-                        <!-- Headlight -->
-                        <circle cx="72" cy="48" r="3" fill="#fff9c4" opacity="0.9"/>
-                    </svg>
-                    <div class="truck-pulse"></div>
-                </div>
-            `,
-            iconSize: [60, 60],
-            iconAnchor: [30, 30],
-            popupAnchor: [0, -35]
-        });
-
-        // 🏠 Warehouse/Start icon - Cute Shop
-        this.icons.warehouse = L.divIcon({
-            className: 'custom-warehouse-icon',
-            html: `
-                <div class="warehouse-container" style="position: relative; width: 44px; height: 44px;">
-                    <svg viewBox="0 0 44 44" style="width: 100%; height: 100%;">
-                        <defs>
-                            <linearGradient id="shopGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                                <stop offset="0%" style="stop-color:#ffb8d4"/>
-                                <stop offset="100%" style="stop-color:#f48fb1"/>
-                            </linearGradient>
-                        </defs>
-                        <rect x="4" y="16" width="36" height="24" rx="4" fill="url(#shopGrad)"/>
-                        <polygon points="2,16 22,4 42,16" fill="#ff9ec4"/>
-                        <rect x="16" y="26" width="12" height="14" rx="2" fill="#fff"/>
-                        <circle cx="22" cy="33" r="2" fill="#e83e7c"/>
-                        <text x="34" y="14" font-size="12">🌷</text>
-                    </svg>
-                    <div class="location-pulse" style="position: absolute; top: 50%; left: 50%; width: 50px; height: 50px; background: rgba(255,158,196,0.3); border-radius: 50%; transform: translate(-50%,-50%); animation: pulse 2s ease infinite;"></div>
-                </div>
-            `,
-            iconSize: [44, 44],
-            iconAnchor: [22, 22],
-            popupAnchor: [0, -25]
-        });
-
-        // 🏡 Destination/Home icon - Cute House with Heart
-        this.icons.destination = L.divIcon({
-            className: 'custom-destination-icon',
-            html: `
-                <div class="destination-container" style="position: relative; width: 48px; height: 48px;">
-                    <svg viewBox="0 0 48 48" style="width: 100%; height: 100%;">
-                        <defs>
-                            <linearGradient id="destGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                                <stop offset="0%" style="stop-color:#e83e7c"/>
-                                <stop offset="100%" style="stop-color:#c14e8f"/>
-                            </linearGradient>
-                        </defs>
-                        <circle cx="24" cy="24" r="22" fill="url(#destGrad)" opacity="0.15"/>
-                        <circle cx="24" cy="24" r="16" fill="url(#destGrad)" opacity="0.25"/>
-                        <circle cx="24" cy="24" r="10" fill="url(#destGrad)"/>
-                        <text x="24" y="30" font-size="14" text-anchor="middle" fill="white">🏠</text>
-                    </svg>
-                    <div class="destination-pulse" style="position: absolute; top: 50%; left: 50%; width: 55px; height: 55px; background: rgba(232,62,124,0.2); border-radius: 50%; transform: translate(-50%,-50%); animation: pulse 2s ease infinite;"></div>
-                </div>
-            `,
-            iconSize: [48, 48],
-            iconAnchor: [24, 24],
-            popupAnchor: [0, -25]
-        });
-
-        // 📍 Current location pulse icon
-        this.icons.current = L.divIcon({
-            className: 'custom-current-icon',
-            html: `
-                <div class="current-container" style="position: relative; width: 60px; height: 60px;">
-                    <div class="current-ring ring-1" style="position: absolute; border: 3px solid #e83e7c; border-radius: 50%; width: 40px; height: 40px; top: 10px; left: 10px; animation: ringPulse 2s ease infinite;"></div>
-                    <div class="current-ring ring-2" style="position: absolute; border: 3px solid #e83e7c; border-radius: 50%; width: 60px; height: 60px; top: 0; left: 0; animation: ringPulse 2s ease infinite 1s;"></div>
-                    <div class="current-dot" style="position: absolute; width: 18px; height: 18px; background: #e83e7c; border-radius: 50%; top: 21px; left: 21px; box-shadow: 0 0 15px rgba(232,62,124,0.6);"></div>
-                </div>
-            `,
-            iconSize: [60, 60],
-            iconAnchor: [30, 30]
-        });
-    }
-
-    /**
-     * Initialize Leaflet map focused on Iraq
-     */
-    initMap() {
-        this.map = L.map('map', {
-            center: [34.8, 44.8],
-            zoom: 7,
-            minZoom: 6,
-            maxZoom: 12,
-            zoomControl: true,
-            attributionControl: true
-        });
-
-        // Add CartoDB light tiles for clean, cute look
-        L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
-            attribution: '&copy; OpenStreetMap &copy; CARTO',
-            subdomains: 'abcd',
-            maxZoom: 20
-        }).addTo(this.map);
-
-        // Restrict panning to Iraq region
-        const iraqBounds = L.latLngBounds(
-            [29.0, 38.0], // Southwest
-            [37.5, 48.5]  // Northeast
-        );
-        this.map.setMaxBounds(iraqBounds);
-    }
-
-    /**
-     * Initialize the route line with cute styling
-     */
-    initRoute() {
-        // Create smooth curved route using polyline
-        this.routeLine = L.polyline(this.routeWaypoints, {
-            color: '#e89bc2',
-            weight: 6,
-            opacity: 0.7,
-            dashArray: '12, 8',
-            lineCap: 'round',
-            lineJoin: 'round'
-        }).addTo(this.map);
-
-        // Add animated dashed line effect
-        this.animateRoute();
-    }
-
-    /**
-     * Animate the route line (marching ants effect)
-     */
-    animateRoute() {
-        let offset = 0;
-        setInterval(() => {
-            offset -= 2;
-            if (this.routeLine) {
-                this.routeLine.setStyle({ dashOffset: offset });
-            }
-        }, 50);
-    }
-
-    /**
-     * Initialize cute truck marker
-     */
-    initTruck() {
-        this.truckMarker = L.marker(this.currentLocation, {
-            icon: this.icons.truck,
-            zIndexOffset: 1000
-        }).addTo(this.map);
-
-        this.truckMarker.bindPopup(`
-            <div style="text-align: center; padding: 8px;">
-                <strong style="color: #c14e8f; font-size: 1.1rem;">🚚 Liora Delivery Truck</strong><br>
-                <span style="color: #6d4a57;">Current: <strong>${this.cityNames[this.currentCityIndex]}</strong></span><br>
-                <span style="color: #9c6f81; font-size: 0.9rem;">Speed: ${this.deliveryData.truckSpeed} km/h</span><br>
-                <span style="color: #e83e7c; font-weight: 600;">Status: In Transit 💐</span>
-            </div>
-        `, {
-            closeButton: false,
-            className: 'custom-popup'
-        });
-
-        // Auto open popup after delay
-        setTimeout(() => this.truckMarker.openPopup(), 1500);
-    }
-
-    /**
-     * Initialize all markers
-     */
-    initMarkers() {
-        // Warehouse marker (start)
-        this.startMarker = L.marker(this.warehouseLocation, {
-            icon: this.icons.warehouse
-        }).addTo(this.map);
-
-        this.startMarker.bindPopup(`
-            <div style="text-align: center; padding: 8px;">
-                <strong style="color: #c14e8f; font-size: 1.1rem;">🏭 Liora Warehouse</strong><br>
-                <span style="color: #6d4a57;">Baghdad, Iraq</span><br>
-                <span style="color: #9c6f81; font-size: 0.9rem;">Order packed with love 💝</span>
-            </div>
-        `, { className: 'custom-popup' });
-
-        // Destination marker (end)
-        this.destinationMarker = L.marker(this.destinationLocation, {
-            icon: this.icons.destination
-        }).addTo(this.map);
-
-        this.destinationMarker.bindPopup(`
-            <div style="text-align: center; padding: 8px;">
-                <strong style="color: #c14e8f; font-size: 1.1rem;">🏠 Your Location</strong><br>
-                <span style="color: #6d4a57;">Erbil, Iraq</span><br>
-                <span style="color: #9c6f81; font-size: 0.9rem;">Delivery destination 🌸</span>
-            </div>
-        `, { className: 'custom-popup' });
-
-        // Current location pulse
-        this.currentPulseMarker = L.marker(this.currentLocation, {
-            icon: this.icons.current,
-            zIndexOffset: 500
-        }).addTo(this.map);
-
-        // Fit bounds to show entire route with padding
-        const group = new L.featureGroup([
-            this.startMarker,
-            this.destinationMarker,
-            this.truckMarker
-        ]);
-        this.map.fitBounds(group.getBounds().pad(0.25));
-    }
-
-    /**
-     * Initialize progress steps
-     */
-    initProgressSteps() {
-        this.updateProgressSteps();
-    }
-
-    /**
-     * Update progress steps visual
-     */
-    updateProgressSteps() {
-        const steps = document.querySelectorAll('.progress-steps .step');
-        steps.forEach((step, index) => {
-            step.classList.remove('active', 'completed');
-
-            if (index < this.deliveryData.currentStep) {
-                step.classList.add('completed');
-                step.querySelector('.step-circle').textContent = '✓';
-            } else if (index === this.deliveryData.currentStep) {
-                step.classList.add('active');
-                step.querySelector('.step-circle').textContent = (index + 1).toString();
-            } else {
-                step.querySelector('.step-circle').textContent = (index + 1).toString();
-            }
-        });
-
-        // Update progress bar
-        const progressFill = document.getElementById('progressFill');
-        if (progressFill) {
-            const percentage = ((this.deliveryData.currentStep) / (this.deliveryData.totalSteps - 1)) * 100;
-            setTimeout(() => {
-                progressFill.style.width = percentage + '%';
-            }, 500);
-        }
-    }
-
-    /**
-     * Initialize countdown timer - calculates time left to arrival
-     */
-    initCountdown() {
-        // Set ETA to 4 hours from now (simulated delivery time)
-        const now = new Date();
-        this.deliveryData.estimatedArrival = new Date(now.getTime() + (4 * 60 * 60 * 1000) + (35 * 60 * 1000));
-
-        this.updateCountdown();
-        this.countdownInterval = setInterval(() => this.updateCountdown(), 1000);
-    }
-
-    /**
-     * Update countdown display with hours, minutes, seconds
-     */
-    updateCountdown() {
-        const now = new Date();
-        const diff = this.deliveryData.estimatedArrival - now;
-
-        if (diff <= 0) {
-            this.updateDeliveryStatus('Delivered');
-            clearInterval(this.countdownInterval);
-            return;
-        }
-
-        const hours = Math.floor(diff / (1000 * 60 * 60));
-        const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
-        const seconds = Math.floor((diff % (1000 * 60)) / 1000);
-
-        // Update countdown numbers
-        const hoursEl = document.getElementById('countdown-hours');
-        const minutesEl = document.getElementById('countdown-minutes');
-        const secondsEl = document.getElementById('countdown-seconds');
-
-        if (hoursEl) hoursEl.textContent = String(hours).padStart(2, '0');
-        if (minutesEl) minutesEl.textContent = String(minutes).padStart(2, '0');
-        if (secondsEl) secondsEl.textContent = String(seconds).padStart(2, '0');
-
-        // Update ETA text with cute message
-        const etaText = document.getElementById('etaText');
-        if (etaText) {
-            let message = '';
-            if (hours > 0) {
-                message = `🌸 Arriving in ${hours}h ${minutes}m ${seconds}s 💐`;
-            } else if (minutes > 0) {
-                message = `🌸 Almost there! ${minutes}m ${seconds}s left 💐`;
-            } else {
-                message = `🌸 Just ${seconds} seconds away! 💐`;
-            }
-            etaText.textContent = message;
-        }
-
-        // Update delivery info panel
-        this.updateDeliveryInfo();
-    }
-
-    /**
-     * Update delivery info cards
-     */
-    updateDeliveryInfo() {
-        const now = new Date();
-        const arrival = new Date(this.deliveryData.estimatedArrival);
-        const diff = arrival - now;
-
-        const hours = Math.max(0, Math.floor(diff / (1000 * 60 * 60)));
-        const minutes = Math.max(0, Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60)));
-
-        const currentLocationEl = document.getElementById("current-location");
-        const estimatedTimeEl = document.getElementById("estimated-time");
-        const bouquetInfoEl = document.getElementById("bouquet-info");
-        const orderTotalEl = document.getElementById("order-total");
-
-        if (currentLocationEl) {
-            currentLocationEl.textContent = `Truck is near ${this.cityNames[this.currentCityIndex]} 🚚`;
-        }
-
-        if (estimatedTimeEl) {
-            if (this.isDelivered) {
-                estimatedTimeEl.textContent = "✅ Delivered! Enjoy your flowers! 🌸";
-                estimatedTimeEl.style.color = "#4caf50";
-            } else {
-                estimatedTimeEl.textContent = `⏰ Arriving in ${hours}h ${minutes}m`;
-            }
-        }
-
-        if (bouquetInfoEl) {
-            bouquetInfoEl.innerHTML = `
-                <strong style="color: #4a1f2d;">${this.deliveryData.bouquet}</strong> 
-                <span style="color: #9c6f81;">× ${this.deliveryData.quantity}</span>
-            `;
-        }
-
-        if (orderTotalEl) {
-            orderTotalEl.textContent = `Total: $${this.deliveryData.total} 💝`;
-        }
-    }
-
-    /**
-     * Animate progress bar on load
-     */
-    animateProgressBar() {
-        const progressFill = document.getElementById('progressFill');
-        if (progressFill) {
-            // Start at 0 and animate to current progress
-            progressFill.style.width = '0%';
-            setTimeout(() => {
-                const targetWidth = ((this.deliveryData.currentStep) / (this.deliveryData.totalSteps - 1)) * 100;
-                progressFill.style.width = targetWidth + '%';
-            }, 300);
-        }
-    }
-
-    /**
-     * Start truck animation (smooth movement along route)
-     */
-    startTruckAnimation() {
-        let currentWaypointIndex = 2; // Start from Sulaymaniyah
-        const targetWaypointIndex = 4; // Destination: Erbil
-        let stepProgress = 0;
-        const stepSize = 0.008; // Movement speed
-
-        this.animationInterval = setInterval(() => {
-            if (this.isDelivered) {
-                clearInterval(this.animationInterval);
-                return;
-            }
-
-            if (currentWaypointIndex >= targetWaypointIndex) {
-                // Reached destination
-                this.isDelivered = true;
-                this.deliveryData.currentStep = 3;
-                this.updateProgressSteps();
-                this.updateDeliveryStatus('Delivered');
-                clearInterval(this.animationInterval);
-                return;
-            }
-
-            // Get current and next waypoints
-            const current = this.routeWaypoints[currentWaypointIndex];
-            const next = this.routeWaypoints[currentWaypointIndex + 1];
-
-            // Interpolate position
-            stepProgress += stepSize;
-
-            if (stepProgress >= 1) {
-                // Move to next waypoint
-                stepProgress = 0;
-                currentWaypointIndex++;
-                this.currentCityIndex = currentWaypointIndex;
-
-                // Update current step when reaching new city
-                if (currentWaypointIndex === 3) {
-                    this.deliveryData.currentStep = 2; // In Transit
-                }
-                this.updateProgressSteps();
-                this.updateDeliveryInfo();
-
-                // Show notification for new location
-                if (currentWaypointIndex < this.cityNames.length) {
-                    this.showNotification(`🚚 Truck reached ${this.cityNames[currentWaypointIndex]}!`, 'info');
-                }
-            }
-
-            // Calculate new position
-            const newLat = current[0] + (next[0] - current[0]) * stepProgress;
-            const newLng = current[1] + (next[1] - current[1]) * stepProgress;
-
-            this.currentLocation = [newLat, newLng];
-
-            // Update truck position
-            if (this.truckMarker) {
-                this.truckMarker.setLatLng(this.currentLocation);
-            }
-            if (this.currentPulseMarker) {
-                this.currentPulseMarker.setLatLng(this.currentLocation);
-            }
-
-        }, 2000); // Update every 2 seconds for smooth animation
-    }
-
-    /**
-     * Calculate distance between two points (haversine formula)
-     */
-    calculateDistance(point1, point2) {
-        const R = 6371; // Earth's radius in km
-        const dLat = this.toRad(point2[0] - point1[0]);
-        const dLon = this.toRad(point2[1] - point1[1]);
-        const a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
-            Math.cos(this.toRad(point1[0])) * Math.cos(this.toRad(point2[0])) *
-            Math.sin(dLon / 2) * Math.sin(dLon / 2);
-        const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
-        return R * c;
-    }
-
-    toRad(deg) {
-        return deg * (Math.PI / 180);
-    }
-
-    /**
-     * Update delivery status
-     */
-    updateDeliveryStatus(status) {
-        const etaHeader = document.querySelector('.eta-header');
-        if (etaHeader) {
-            if (status === 'Delivered') {
-                etaHeader.innerHTML = `
-                    <span style="font-size: 2rem;">🎉</span>
-                    Your Flowers Have Been Delivered!
-                    <span style="font-size: 2rem;">🌸</span>
-                `;
-                etaHeader.style.color = '#4caf50';
-            }
-        }
-
-        if (status === 'Delivered') {
-            // Update countdown to show delivered
-            const countdownContainer = document.getElementById('deliveryCountdown');
-            if (countdownContainer) {
-                countdownContainer.innerHTML = `
-                    <div style="font-size: 3rem; margin: 1rem 0;">🌸✅🌷</div>
-                    <div style="color: #4caf50; font-weight: 700; font-size: 1.2rem;">Successfully Delivered!</div>
-                `;
-            }
-
-            // Update ETA text
-            const etaText = document.getElementById('etaText');
-            if (etaText) {
-                etaText.textContent = "💝 Thank you for choosing Liora! Enjoy your beautiful flowers! 💝";
-                etaText.style.color = '#4caf50';
-            }
-
-            // Show delivered notification
-            this.showNotification('🎉 Your flowers have been delivered! Enjoy! 🌸', 'success');
-
-            // Change truck icon to delivered state
-            if (this.truckMarker) {
-                this.truckMarker.setPopupContent(`
-                    <div style="text-align: center; padding: 8px;">
-                        <strong style="color: #4caf50; font-size: 1.1rem;">✅ Delivered!</strong><br>
-                        <span style="color: #6d4a57;">Your flowers are here! 🌸</span><br>
-                        <span style="color: #9c6f81; font-size: 0.9rem;">Thank you for choosing Liora 💝</span>
-                    </div>
-                `);
-            }
-
-            // Update info cards
-            this.updateDeliveryInfo();
-        }
-    }
-
-    /**
-     * Show notification toast
-     */
-    showNotification(message, type = 'info') {
-        // Remove existing notifications
-        const existing = document.querySelector('.delivery-notification');
-        if (existing) existing.remove();
-
-        const notification = document.createElement('div');
-        notification.className = `delivery-notification ${type}`;
-
-        const icon = type === 'success' ? '✅' : type === 'error' ? '❌' : 'ℹ️';
-
-        notification.innerHTML = `
-            <span style="font-size: 1.5rem;">${icon}</span>
-            <span style="color: #4a1f2d; font-weight: 500;">${message}</span>
-        `;
-
-        document.body.appendChild(notification);
-
-        // Trigger animation
-        requestAnimationFrame(() => {
-            notification.classList.add('show');
-        });
-
-        // Remove after delay
-        setTimeout(() => {
-            notification.classList.remove('show');
-            setTimeout(() => notification.remove(), 400);
-        }, 4000);
-    }
-
-    /**
-     * Initialize event listeners
-     */
-    initEventListeners() {
-        // Refresh button
-        const refreshBtn = document.getElementById('refreshTracking');
-        if (refreshBtn) {
-            refreshBtn.addEventListener('click', () => {
-                refreshBtn.classList.add('spinning');
-                this.showNotification('🔄 Refreshing tracking data...', 'info');
-
-                setTimeout(() => {
-                    refreshBtn.classList.remove('spinning');
-                    this.showNotification('✅ Tracking data updated!', 'success');
-
-                    // Recenter map
-                    if (this.map && this.truckMarker) {
-                        this.map.flyTo(this.truckMarker.getLatLng(), 9, {
-                            duration: 1.5,
-                            easeLinearity: 0.25
-                        });
-                    }
-                }, 1500);
-            });
-        }
-
-        // Recenter map button
-        const recenterBtn = document.getElementById('recenterMap');
-        if (recenterBtn) {
-            recenterBtn.addEventListener('click', () => {
-                if (this.map && this.truckMarker) {
-                    this.map.flyTo(this.truckMarker.getLatLng(), 9, {
-                        duration: 1.5,
-                        easeLinearity: 0.25
-                    });
-                    this.showNotification('📍 Map centered on truck location', 'info');
-                }
-            });
-        }
-    }
-
-    /**
-     * Destroy the tracker (cleanup)
-     */
-    destroy() {
-        if (this.animationInterval) clearInterval(this.animationInterval);
-        if (this.countdownInterval) clearInterval(this.countdownInterval);
-        if (this.map) this.map.remove();
-    }
+// ================================================================
+// 🌷 LIORA — deliveryMap.js
+// Real Leaflet Map + Animated Truck + Full Interactive Features
+// ================================================================
+
+let map, truckMarker, routeLine;
+let animationInterval = null;
+let countdownInterval = null;
+let isTracking = false;
+let selectedNewDate = '';
+let animationProgress = 0;
+let orderCancelled = false;
+
+// Route coordinates (warehouse → home)
+const ROUTE_COORDS = [
+  [33.3220, 44.3550],
+  [33.3195, 44.3580],
+  [33.3175, 44.3615],
+  [33.3158, 44.3648],
+  [33.3140, 44.3690],
+  [33.3122, 44.3725],
+  [33.3105, 44.3748],
+  [33.3090, 44.3762],
+  [33.3080, 44.3780]
+];
+
+// ================================================================
+// MAP INITIALIZATION
+// ================================================================
+function initMap() {
+  try {
+    map = L.map('map', {
+      zoomControl: true,
+      attributionControl: false,
+      scrollWheelZoom: true
+    }).setView([33.315, 44.366], 14);
+
+    // Tile layer — CartoDB Voyager (beautiful pastel-style map)
+    L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+      maxZoom: 19,
+      subdomains: 'abcd'
+    }).addTo(map);
+
+    // Fallback to OSM if CartoDB fails
+    map.on('tileerror', function() {
+      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: 19
+      }).addTo(map);
+    });
+
+    // ── Warehouse marker ─────────────────────────────────────────
+    const warehouseIcon = L.divIcon({
+      className: '',
+      html: `<div class="map-marker warehouse-marker">
+               <div class="marker-pin">🏭</div>
+               <div class="marker-label">LIORA Warehouse</div>
+             </div>`,
+      iconSize: [120, 60],
+      iconAnchor: [60, 55],
+      popupAnchor: [0, -55]
+    });
+
+    L.marker(ROUTE_COORDS[0], { icon: warehouseIcon })
+      .addTo(map)
+      .bindPopup(`
+        <div class="custom-popup">
+          <b>🏭 LIORA Warehouse</b><br>
+          <small>Your order was picked up here with care 🌷</small>
+        </div>
+      `);
+
+    // ── Home / destination marker ─────────────────────────────────
+    const homeIcon = L.divIcon({
+      className: '',
+      html: `<div class="map-marker home-marker">
+               <div class="marker-pin">🏠</div>
+               <div class="marker-label">Your Address</div>
+             </div>`,
+      iconSize: [120, 60],
+      iconAnchor: [60, 55],
+      popupAnchor: [0, -55]
+    });
+
+    L.marker(ROUTE_COORDS[ROUTE_COORDS.length - 1], { icon: homeIcon })
+      .addTo(map)
+      .bindPopup(`
+        <div class="custom-popup">
+          <b>🏠 Your Delivery Address</b><br>
+          <small>Ruby Red Romance is coming! 🌹</small>
+        </div>
+      `);
+
+    // ── Animated dashed route line ────────────────────────────────
+    routeLine = L.polyline(ROUTE_COORDS, {
+      color: '#e83e7c',
+      weight: 5,
+      opacity: 0.85,
+      dashArray: '14, 10',
+      lineCap: 'round',
+      lineJoin: 'round'
+    }).addTo(map);
+
+    // Animate dashes
+    let dashOffset = 0;
+    setInterval(() => {
+      dashOffset -= 1;
+      if (routeLine) routeLine.setStyle({ dashOffset });
+    }, 40);
+
+    // ── Truck marker ──────────────────────────────────────────────
+    const truckHtml = buildTruckHtml();
+    const truckIcon = L.divIcon({
+      className: '',
+      html: truckHtml,
+      iconSize: [64, 64],
+      iconAnchor: [32, 32],
+      popupAnchor: [0, -36]
+    });
+
+    truckMarker = L.marker(ROUTE_COORDS[0], { icon: truckIcon, zIndexOffset: 1000 })
+      .addTo(map)
+      .bindPopup(`
+        <div class="custom-popup">
+          <b>🚚 Your Delivery Truck</b><br>
+          <small>Carrying your bouquet with love!</small>
+        </div>
+      `);
+
+    // Fit map view
+    map.fitBounds(routeLine.getBounds(), { padding: [60, 60] });
+
+    // Start truck animation
+    animateTruck();
+
+    // Initial texts
+    updateLocationText('Near Central Flower Market');
+    updateDistanceText(2400);
+
+    injectMapStyles();
+
+  } catch (err) {
+    console.error('Map init error:', err);
+    showToast('❌ Map could not load. Check your connection.', 'error');
+  }
 }
 
-// ============================================================
-// 🌸 INITIALIZATION 🌸
-// ============================================================
+// ── Build truck icon HTML (uses PNG from uploads, falls back to emoji) ──
+function buildTruckHtml() {
+  // Tries the uploaded truck PNG first, then emoji fallback
+  return `<div class="truck-wrapper" id="truck-wrapper">
+    <img 
+      src="assets/img/truck_icon.png"
+      onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+      width="64" height="64"
+      alt="Delivery Truck"
+      class="truck-img"
+      id="truck-img"
+    />
+    <div class="truck-emoji-fallback" style="display:none;">🚚</div>
+  </div>`;
+}
 
-document.addEventListener('DOMContentLoaded', () => {
-    // Initialize the delivery tracker
-    window.lioraTracker = new LioraDeliveryTracker();
+// ── CSS injected into document for map markers ──
+function injectMapStyles() {
+  if (document.getElementById('map-injected-styles')) return;
+  const s = document.createElement('style');
+  s.id = 'map-injected-styles';
+  s.textContent = `
+    .map-marker { display:flex; flex-direction:column; align-items:center; }
+    .marker-pin {
+      font-size: 32px;
+      filter: drop-shadow(0 4px 8px rgba(193,78,143,0.5));
+      animation: markerBounce 2s ease-in-out infinite;
+      cursor: pointer;
+    }
+    .marker-label {
+      background: rgba(255,255,255,0.95);
+      color: #c14e8f;
+      font-size: 11px;
+      font-weight: 700;
+      border: 1.5px solid #f7c9dd;
+      border-radius: 20px;
+      padding: 2px 8px;
+      white-space: nowrap;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+      margin-top: 2px;
+    }
+    @keyframes markerBounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+    .truck-wrapper {
+      position: relative;
+      display: flex; align-items: center; justify-content: center;
+      width: 64px; height: 64px;
+      animation: truckFloat 1.4s ease-in-out infinite;
+    }
+    .truck-img {
+      width: 64px; height: 64px;
+      filter: drop-shadow(0 6px 14px rgba(193,78,143,0.5));
+      transition: transform 0.3s ease;
+    }
+    .truck-emoji-fallback {
+      font-size: 42px;
+      filter: drop-shadow(0 4px 10px rgba(193,78,143,0.5));
+      align-items: center; justify-content: center;
+      width: 64px; height: 64px;
+    }
+    @keyframes truckFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+    .truck-wrapper::after {
+      content: '';
+      position: absolute;
+      bottom: -6px; left: 50%;
+      transform: translateX(-50%);
+      width: 28px; height: 7px;
+      background: rgba(193,78,143,0.18);
+      border-radius: 50%;
+      animation: shadowPulse 1.4s ease-in-out infinite;
+    }
+    @keyframes shadowPulse {
+      0%, 100% { transform: translateX(-50%) scale(1); opacity:0.3; }
+      50% { transform: translateX(-50%) scale(1.3); opacity:0.1; }
+    }
+    .custom-popup {
+      font-family: 'DM Sans', sans-serif;
+      line-height: 1.5;
+      text-align: center;
+    }
+    .custom-popup b { color:#c14e8f; }
+    .leaflet-popup-content-wrapper {
+      border-radius: 18px !important;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.15) !important;
+      border: 2px solid #f7c9dd !important;
+    }
+    .leaflet-popup-tip {
+      background: #fff !important;
+    }
+  `;
+  document.head.appendChild(s);
+}
 
-    console.log('%c🌸 Liora Delivery Tracker Initialized 🌸', 'color: #e83e7c; font-size: 16px; font-weight: bold;');
-    console.log('%cOrder: LIO-784392 | Status: In Transit 💐', 'color: #c14e8f; font-size: 13px;');
+// ================================================================
+// TRUCK ANIMATION
+// ================================================================
+function animateTruck() {
+  if (animationInterval) clearInterval(animationInterval);
+  if (orderCancelled) return;
+
+  animationProgress = 0;
+  const totalSegments = ROUTE_COORDS.length - 1;
+
+  animationInterval = setInterval(() => {
+    if (orderCancelled) {
+      clearInterval(animationInterval);
+      return;
+    }
+
+    animationProgress += 0.004;
+
+    if (animationProgress >= 1) {
+      animationProgress = 1;
+      clearInterval(animationInterval);
+      animationInterval = null;
+
+      updateLocationText('🏠 Arriving at your address!');
+      updateDistanceText(0);
+      showToast('🎉 Your delivery is arriving! Go meet Sara! 🌹', 'success');
+      updateStepToDelivered();
+      return;
+    }
+
+    const pos = animationProgress * totalSegments;
+    const segIdx = Math.min(Math.floor(pos), totalSegments - 1);
+    const segProg = pos - segIdx;
+
+    const start = ROUTE_COORDS[segIdx];
+    const end = ROUTE_COORDS[segIdx + 1] || ROUTE_COORDS[segIdx];
+    const lat = start[0] + (end[0] - start[0]) * segProg;
+    const lng = start[1] + (end[1] - start[1]) * segProg;
+
+    if (truckMarker) {
+      truckMarker.setLatLng([lat, lng]);
+
+      // Rotate truck image in direction of travel
+     const angle = getBearing(start[0], start[1], end[0], end[1]) -90;
+if (img) img.style.transform = `rotate(${angle}deg)`;
+    }
+
+    // Update distance to destination
+    if (map) {
+      const dest = ROUTE_COORDS[ROUTE_COORDS.length - 1];
+      const dist = Math.round(map.distance([lat, lng], dest));
+      updateDistanceText(dist);
+    }
+
+    updateLocationByProgress(animationProgress);
+
+  }, 120);
+}
+
+function getBearing(lat1, lng1, lat2, lng2) {
+  const dLng = lng2 - lng1;
+  const y = Math.sin(dLng) * Math.cos(lat2);
+  const x = Math.cos(lat1) * Math.sin(lat2) - Math.sin(lat1) * Math.cos(lat2) * Math.cos(dLng);
+  return (Math.atan2(y, x) * 180 / Math.PI + 360) % 360;
+}
+
+function updateLocationByProgress(p) {
+  const locations = [
+    [0.0, 'Near Central Flower Market 🌸'],
+    [0.2, 'Passing Rose Garden District 🌹'],
+    [0.4, 'Near Tulip Square 🌷'],
+    [0.55, 'On Jasmine Boulevard 🌼'],
+    [0.7, 'Approaching your neighborhood 🏘️'],
+    [0.85, 'Just around the corner! 🎉'],
+    [0.95, '🏠 Almost at your door!']
+  ];
+  let text = locations[0][1];
+  for (const [threshold, label] of locations) {
+    if (p >= threshold) text = label;
+  }
+  updateLocationText(text);
+}
+
+// ================================================================
+// UI HELPERS
+// ================================================================
+function updateDistanceText(meters) {
+  const el = document.getElementById('distance');
+  if (!el) return;
+  el.textContent = meters < 100 ? 'Arriving now!' : meters < 1000 ? `${meters}m away` : `${(meters / 1000).toFixed(1)}km away`;
+}
+
+function updateLocationText(text) {
+  const el = document.getElementById('current-location');
+  if (el) el.textContent = text;
+}
+
+function updateStepToDelivered() {
+  document.querySelectorAll('.step').forEach(s => {
+    s.classList.remove('active');
+    s.classList.add('completed');
+  });
+}
+
+// ================================================================
+// LIVE TRACK BUTTON
+// ================================================================
+function liveTrack() {
+  if (isTracking || orderCancelled) return;
+  isTracking = true;
+
+  const btn = document.getElementById('live-track-btn');
+  if (btn) {
+    btn.innerHTML = '<span class="live-dot"></span> Tracking...';
+    btn.disabled = true;
+  }
+
+  showToast('📡 Live tracking enabled! Watch Sara move! 🚚', 'success');
+
+  if (truckMarker && map) {
+    map.flyTo(truckMarker.getLatLng(), 16, { duration: 1.5 });
+  }
+
+  setTimeout(() => {
+    isTracking = false;
+    if (btn) {
+      btn.innerHTML = '<span class="live-dot"></span> Live Track';
+      btn.disabled = false;
+    }
+    // Zoom back out
+    if (map) map.flyTo([33.315, 44.366], 14, { duration: 1.2 });
+  }, 6000);
+}
+
+// ================================================================
+// COUNTDOWN TIMER
+// ================================================================
+function startCountdown() {
+  if (countdownInterval) clearInterval(countdownInterval);
+
+  let totalSeconds = 2 * 3600 + 38 * 60;
+
+  function tick() {
+    if (orderCancelled) {
+      clearInterval(countdownInterval);
+      return;
+    }
+    totalSeconds = Math.max(0, totalSeconds - 1);
+
+    const h = Math.floor(totalSeconds / 3600);
+    const m = Math.floor((totalSeconds % 3600) / 60);
+    const s = totalSeconds % 60;
+
+    const hoursEl = document.getElementById('hours');
+    const minutesEl = document.getElementById('minutes');
+    const secondsEl = document.getElementById('seconds');
+
+    if (hoursEl) hoursEl.textContent = String(h).padStart(2, '0');
+    if (minutesEl) minutesEl.textContent = String(m).padStart(2, '0');
+    if (secondsEl) secondsEl.textContent = String(s).padStart(2, '0');
+
+    // Update ETA display
+    const etaEl = document.getElementById('eta-time');
+    if (etaEl) {
+      const eta = new Date(Date.now() + totalSeconds * 1000);
+      etaEl.textContent = `Today • ${eta.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: false })}`;
+    }
+
+    if (totalSeconds === 0) {
+      clearInterval(countdownInterval);
+      showToast('🎉 Your flowers have arrived! Enjoy your Ruby Red Romance 🌹', 'success');
+    }
+  }
+
+  tick();
+  countdownInterval = setInterval(tick, 1000);
+}
+
+function resetCountdown(extraSeconds = 0) {
+  if (countdownInterval) clearInterval(countdownInterval);
+  // Re-init with default + extra
+  let totalSeconds = 2 * 3600 + 38 * 60 + extraSeconds;
+
+  function tick() {
+    if (orderCancelled) { clearInterval(countdownInterval); return; }
+    totalSeconds = Math.max(0, totalSeconds - 1);
+    const h = Math.floor(totalSeconds / 3600);
+    const m = Math.floor((totalSeconds % 3600) / 60);
+    const s = totalSeconds % 60;
+    const hoursEl = document.getElementById('hours');
+    const minutesEl = document.getElementById('minutes');
+    const secondsEl = document.getElementById('seconds');
+    if (hoursEl) hoursEl.textContent = String(h).padStart(2, '0');
+    if (minutesEl) minutesEl.textContent = String(m).padStart(2, '0');
+    if (secondsEl) secondsEl.textContent = String(s).padStart(2, '0');
+    const etaEl = document.getElementById('eta-time');
+    if (etaEl) {
+      const eta = new Date(Date.now() + totalSeconds * 1000);
+      etaEl.textContent = `${selectedNewDate || 'Today'} • ${eta.toLocaleTimeString('en-US', { hour:'2-digit', minute:'2-digit', hour12:false })}`;
+    }
+    if (totalSeconds === 0) clearInterval(countdownInterval);
+  }
+
+  tick();
+  countdownInterval = setInterval(tick, 1000);
+}
+
+// ================================================================
+// MODALS
+// ================================================================
+function showRescheduleModal() {
+  if (orderCancelled) { showToast('⚠️ This order has been cancelled.', 'error'); return; }
+  const modal = document.getElementById('reschedule-modal');
+  const container = document.getElementById('date-options');
+  if (!modal || !container) return;
+
+  const dates = generateDateOptions();
+  container.innerHTML = dates.map((d, i) => `
+    <div class="date-chip ${i === 0 ? 'selected' : ''}" onclick="selectDate(this, '${d.fullDate}')">
+      <div class="date-chip__day">${d.day}</div>
+      <div class="date-chip__date">${d.date}</div>
+      <div class="date-chip__time">${d.time}</div>
+    </div>
+  `).join('');
+
+  if (dates.length > 0) selectedNewDate = dates[0].fullDate;
+  openModal(modal);
+}
+
+function generateDateOptions() {
+  const options = [];
+  const today = new Date();
+  const times = ['10:00 AM', '2:00 PM', '11:30 AM', '9:00 AM', '3:30 PM', '1:00 PM', '4:00 PM'];
+  const days = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+
+  for (let i = 1; i <= 7; i++) {
+    const d = new Date(today);
+    d.setDate(today.getDate() + i);
+    options.push({
+      day: days[d.getDay()],
+      date: `${months[d.getMonth()]} ${d.getDate()}`,
+      time: times[i - 1],
+      fullDate: `${months[d.getMonth()]} ${d.getDate()}, ${d.getFullYear()}`
+    });
+  }
+  return options;
+}
+
+function selectDate(el, date) {
+  document.querySelectorAll('.date-chip').forEach(c => c.classList.remove('selected'));
+  el.classList.add('selected');
+  selectedNewDate = date;
+}
+
+function confirmReschedule() {
+  if (!selectedNewDate) { showToast('⚠️ Please select a date first', 'warning'); return; }
+  hideModals();
+  showToast(`✅ Delivery rescheduled to ${selectedNewDate} 🌷`, 'success');
+
+  const dateEl = document.getElementById('original-date');
+  if (dateEl) dateEl.textContent = selectedNewDate;
+
+  // Reset animation and countdown for new date
+  animationProgress = 0;
+  animateTruck();
+  resetCountdown(24 * 3600); // adds a day
+}
+
+function showCallDriverModal() {
+  if (orderCancelled) { showToast('⚠️ This order has been cancelled.', 'error'); return; }
+  const modal = document.getElementById('call-modal');
+  if (modal) openModal(modal);
+}
+
+function showCancelModal() {
+  if (orderCancelled) { showToast('⚠️ This order is already cancelled.', 'error'); return; }
+  const modal = document.getElementById('cancel-modal');
+  if (modal) openModal(modal);
+}
+
+function confirmCancel() {
+  hideModals();
+  orderCancelled = true;
+
+  if (animationInterval) { clearInterval(animationInterval); animationInterval = null; }
+  if (countdownInterval) { clearInterval(countdownInterval); countdownInterval = null; }
+
+  // Grey out steps
+  document.querySelectorAll('.step').forEach(s => {
+    s.classList.remove('active', 'completed');
+    s.style.opacity = '0.4';
+  });
+
+  // Zero the countdown
+  ['hours','minutes','seconds'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = '00';
+  });
+
+  const etaEl = document.getElementById('eta-time');
+  if (etaEl) etaEl.textContent = 'Cancelled';
+
+  updateLocationText('Order cancelled 💔');
+  updateDistanceText(0);
+
+  // Grey out action buttons
+  document.querySelectorAll('.option-btn--reschedule, .option-btn--call').forEach(btn => {
+    btn.disabled = true;
+    btn.style.opacity = '0.4';
+  });
+
+  showToast('❌ Order cancelled. Refund in 3–5 business days.', 'error');
+}
+
+function openModal(modal) {
+  modal.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function hideModals() {
+  document.querySelectorAll('.liora-modal').forEach(m => m.classList.remove('open'));
+  document.body.style.overflow = '';
+}
+
+// ================================================================
+// TOAST
+// ================================================================
+function showToast(message, type = 'success') {
+  const toast = document.getElementById('toast');
+  const text = document.getElementById('toast-text');
+  const icon = document.getElementById('toast-icon');
+
+  if (!toast || !text) return;
+
+  const icons = { success: '🌷', error: '❌', warning: '⚠️', info: '📍' };
+  if (icon) icon.textContent = icons[type] || '🌷';
+  text.innerHTML = message;
+  toast.className = `delivery-notification ${type} show`;
+  toast.style.display = 'flex';
+
+  // Clear any existing timeout
+  if (toast._timeout) clearTimeout(toast._timeout);
+  toast._timeout = setTimeout(() => closeToast(), 5000);
+}
+
+function closeToast() {
+  const toast = document.getElementById('toast');
+  if (!toast) return;
+  toast.classList.remove('show');
+  setTimeout(() => { toast.style.display = 'none'; }, 350);
+}
+
+// ================================================================
+// KEYBOARD + CLICK OUTSIDE
+// ================================================================
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') hideModals();
 });
 
-// Handle page visibility changes (pause/resume animation)
-document.addEventListener('visibilitychange', () => {
-    if (window.lioraTracker) {
-        if (document.hidden) {
-            console.log('💤 Tracking paused (tab inactive)');
-        } else {
-            console.log('👀 Tracking resumed');
-        }
-    }
+document.addEventListener('click', e => {
+  const userMenu = document.querySelector('.user-menu-container');
+  if (userMenu && !userMenu.contains(e.target)) {
+    const dropdown = userMenu.querySelector('.user-dropdown');
+    if (dropdown) dropdown.classList.remove('show');
+  }
+});
+
+// ================================================================
+// INIT
+// ================================================================
+document.addEventListener('DOMContentLoaded', () => {
+  initMap();
+  startCountdown();
+
+  const userMenuBtn = document.querySelector('.user-menu-btn');
+  if (userMenuBtn) {
+    userMenuBtn.addEventListener('click', e => {
+      e.preventDefault();
+      const dropdown = document.querySelector('.user-dropdown');
+      if (dropdown) dropdown.classList.toggle('show');
+    });
+  }
+});
+
+window.addEventListener('beforeunload', () => {
+  if (animationInterval) clearInterval(animationInterval);
+  if (countdownInterval) clearInterval(countdownInterval);
 });

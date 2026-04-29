@@ -40,14 +40,16 @@
           <li class="nav__item">
             <a href="birthday.html" class="nav__link">Birthday</a>
           </li>
-          <li class="nav__item search-center">
-            <div class="header__search custom-search">
-              <input type="text" placeholder="Search gifts..." class="form__input search-input" />
-              <button class="search__btn">
-                <img src="assets/img/search.png" alt="search icon" />
-              </button>
-            </div>
-          </li>
+        <li class="nav__item search-center">
+  <div class="header__search custom-search">
+    <input type="text" placeholder="Search flowers..." class="form__input search-input" />
+    <button class="search__btn">
+      <img src="assets/img/search.svg" alt="search icon" />
+    </button>
+
+    <div id="search-history" class="search-history-box"></div>  <!-- ✅ ADD THIS -->
+  </div>
+</li>
           <li class="nav__item">
             <a href="newyear.html" class="nav__link">New Year</a>
           </li>
@@ -114,7 +116,7 @@
             </a>
             <div class="product__actions">
               <a href="#" class="action__btn" aria-label="Add to Wishlist"><i class="fi fi-rs-heart"></i></a>
-              <a href="details.html?id=rose-peach-paradise" class="action__btn" aria-label="Quick View"><i
+              <a href="details.html?id=rose-peach-paradise" class="action__btn" aria-label="Share"><i
                   class="fi fi-rs-eye"></i></a>
             </div>
             <div class="product__badge light-pink">Premium</div>
@@ -144,7 +146,7 @@
             </a>
             <div class="product__actions">
               <a href="#" class="action__btn" aria-label="Add to Wishlist"><i class="fi fi-rs-heart"></i></a>
-              <a href="details.html?id=tulip-pure-white" class="action__btn" aria-label="Quick View"><i
+              <a href="details.html?id=tulip-pure-white" class="action__btn" aria-label="Share"><i
                   class="fi fi-rs-eye"></i></a>
             </div>
             <div class="product__badge light-green">New</div>
@@ -174,7 +176,7 @@
             </a>
             <div class="product__actions">
               <a href="#" class="action__btn" aria-label="Add to Wishlist"><i class="fi fi-rs-heart"></i></a>
-              <a href="details.html?id=orchid-pink-champagne" class="action__btn" aria-label="Quick View"><i
+              <a href="details.html?id=orchid-pink-champagne" class="action__btn" aria-label="Share"><i
                   class="fi fi-rs-eye"></i></a>
             </div>
             <div class="product__badge light-orange">Premium</div>
@@ -203,7 +205,7 @@
             </a>
             <div class="product__actions">
               <a href="#" class="action__btn" aria-label="Add to Wishlist"><i class="fi fi-rs-heart"></i></a>
-              <a href="details.html?id=mixed-blush-blossom" class="action__btn" aria-label="Quick View"><i
+              <a href="details.html?id=mixed-blush-blossom" class="action__btn" aria-label="Share"><i
                   class="fi fi-rs-eye"></i></a>
             </div>
             <div class="product__badge light-blue">Hot</div>
@@ -233,7 +235,7 @@
             </a>
             <div class="product__actions">
               <a href="#" class="action__btn" aria-label="Add to Wishlist"><i class="fi fi-rs-heart"></i></a>
-              <a href="details.html?id=lily-pink-galaxy" class="action__btn" aria-label="Quick View"><i
+              <a href="details.html?id=lily-pink-galaxy" class="action__btn" aria-label="Share"><i
                   class="fi fi-rs-eye"></i></a>
             </div>
             <div class="product__badge light-pink">Hot</div>
@@ -263,7 +265,7 @@
             </a>
             <div class="product__actions">
               <a href="#" class="action__btn" aria-label="Add to Wishlist"><i class="fi fi-rs-heart"></i></a>
-              <a href="details.html?id=daisy-rosy-garden" class="action__btn" aria-label="Quick View"><i
+              <a href="details.html?id=daisy-rosy-garden" class="action__btn" aria-label="Share"><i
                   class="fi fi-rs-eye"></i></a>
             </div>
             <div class="product__badge light-green">New</div>
@@ -293,7 +295,7 @@
             </a>
             <div class="product__actions">
               <a href="#" class="action__btn" aria-label="Add to Wishlist"><i class="fi fi-rs-heart"></i></a>
-              <a href="details.html?id=minirose-pretty-pink" class="action__btn" aria-label="Quick View"><i
+              <a href="details.html?id=minirose-pretty-pink" class="action__btn" aria-label="Share"><i
                   class="fi fi-rs-eye"></i></a>
             </div>
             <div class="product__badge light-orange">Premium</div>
@@ -323,7 +325,7 @@
             </a>
             <div class="product__actions">
               <a href="#" class="action__btn" aria-label="Add to Wishlist"><i class="fi fi-rs-heart"></i></a>
-              <a href="details.html?id=daffodil-golden" class="action__btn" aria-label="Quick View"><i
+              <a href="details.html?id=daffodil-golden" class="action__btn" aria-label="Share"><i
                   class="fi fi-rs-eye"></i></a>
             </div>
             <div class="product__badge light-pink">Hot</div>
@@ -353,7 +355,7 @@
             </a>
             <div class="product__actions">
               <a href="#" class="action__btn" aria-label="Add to Wishlist"><i class="fi fi-rs-heart"></i></a>
-              <a href="details.html?id=buttercup-cream" class="action__btn" aria-label="Quick View"><i
+              <a href="details.html?id=buttercup-cream" class="action__btn" aria-label="Share"><i
                   class="fi fi-rs-eye"></i></a>
             </div>
             <div class="product__badge light-blue">New</div>
@@ -383,7 +385,7 @@
             </a>
             <div class="product__actions">
               <a href="#" class="action__btn" aria-label="Add to Wishlist"><i class="fi fi-rs-heart"></i></a>
-              <a href="details.html?id=sunflower-classic" class="action__btn" aria-label="Quick View"><i
+              <a href="details.html?id=sunflower-classic" class="action__btn" aria-label="Share"><i
                   class="fi fi-rs-eye"></i></a>
             </div>
             <div class="product__badge light-green">Hot</div>
@@ -414,4 +416,5 @@
 </body>
 
 </html>
+
 

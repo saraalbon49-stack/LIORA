@@ -60,7 +60,7 @@ function toggleWishlist(product) {
   updateHeaderCounts();
 }
 
-/*=============== UNIVERSAL CLICK LISTENER (most reliable) ===============*/
+/*=============== UNIVERSAL CLICK LISTENER ===============*/
 document.addEventListener("click", function (e) {
   // === ADD TO CART ===
   if (e.target.closest(".cart__btn") || e.target.closest('i.fi-rs-shopping-bag-add')) {
@@ -72,12 +72,12 @@ document.addEventListener("click", function (e) {
         price: parseFloat(card.querySelector(".new__price").textContent.replace("$", "")),
         img: card.querySelector("img").src
       };
-      console.log("🛒 Cart button clicked →", product.title); // debug
+      console.log("🛒 Cart button clicked →", product.title);
       addToCart(product);
     }
   }
 
-  // === ADD / REMOVE FROM WISHLIST (heart) ===
+  // === ADD / REMOVE FROM WISHLIST ===
   if (e.target.closest('i.fi-rs-heart') || e.target.closest('[aria-label="Add to Wishlist"]')) {
     const card = e.target.closest(".product__item");
     if (card) {
@@ -87,8 +87,36 @@ document.addEventListener("click", function (e) {
         price: parseFloat(card.querySelector(".new__price").textContent.replace("$", "")),
         img: card.querySelector("img").src
       };
-      console.log("❤️ Heart clicked →", product.title); // debug
+      console.log("❤️ Heart clicked →", product.title);
       toggleWishlist(product);
+    }
+  }
+
+  // Share menu
+  if (e.target.closest(".share__btn")) {
+    const card = e.target.closest(".product__item");
+    const menu = card ? card.querySelector(".share-menu") : null;
+    if (menu) {
+      document.querySelectorAll(".share-menu").forEach(m => m.classList.remove("active"));
+      menu.classList.toggle("active");
+    }
+  }
+
+  if (e.target.classList.contains("share-link")) {
+    const card = e.target.closest(".product__item");
+    if (card) {
+      const title = card.querySelector(".product__title").innerText;
+      const url = window.location.href;
+
+      if (e.target.classList.contains("fb")) {
+        window.open(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}&t=${encodeURIComponent(title)}`);
+      }
+      if (e.target.classList.contains("wa")) {
+        window.open(`https://wa.me/?text=${encodeURIComponent(title + ' ' + url)}`);
+      }
+      if (e.target.classList.contains("tg")) {
+        window.open(`https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(title)}`);
+      }
     }
   }
 });
@@ -102,6 +130,72 @@ function imgGallery() {
   });
 }
 imgGallery();
+
+/*=============== REVIEWS & RATING SYSTEM ===============*/
+let currentRating = 0;
+
+document.addEventListener('DOMContentLoaded', function() {
+    const stars = document.querySelectorAll('#star-rating-input span');
+    
+    stars.forEach(star => {
+        star.addEventListener('mouseenter', function() {
+            const value = parseInt(this.dataset.value);
+            highlightStars(value);
+        });
+
+        star.addEventListener('click', function() {
+            currentRating = parseInt(this.dataset.value);
+            highlightStars(currentRating);
+            this.style.transform = 'scale(1.4)';
+            setTimeout(() => this.style.transform = 'scale(1.25)', 150);
+        });
+    });
+
+    const ratingContainer = document.getElementById('star-rating-input');
+    if (ratingContainer) {
+      ratingContainer.addEventListener('mouseleave', function() {
+        highlightStars(currentRating);
+      });
+    }
+
+    loadSampleReviews();
+});
+
+function highlightStars(rating) {
+    const stars = document.querySelectorAll('#star-rating-input span');
+    stars.forEach(star => {
+        const value = parseInt(star.dataset.value);
+        if (value <= rating) {
+            star.classList.add('active');
+            star.style.color = '#ff69b4';
+            star.style.textShadow = '0 0 12px rgba(255, 105, 180, 0.4)';
+        } else {
+            star.classList.remove('active');
+            star.style.color = '#e0e0e0';
+            star.style.textShadow = 'none';
+        }
+    });
+}
+
+function submitReview() {
+    const text = document.getElementById('review-text').value.trim();
+    if (!currentRating || !text) {
+        alert("💕 Please add stars and write a short review!");
+        return;
+    }
+    alert("🌷 Thank you! Your review has been posted 💖");
+    // You can expand this later to save reviews
+}
+
+function loadSampleReviews() {
+    // Sample reviews already in HTML or you can add here
+}
+
+function escapeHtml(text) {
+    const div = document.createElement('div');
+    div.textContent = text;
+    return div.innerHTML;
+}
 
 /*=============== SWIPERS ===============*/
 new Swiper(".categories__container", {
@@ -122,197 +216,65 @@ new Swiper(".new__container", {
 document.querySelectorAll("[data-target]").forEach(tab => {
   tab.addEventListener("click", () => {
     document.querySelectorAll("[content]").forEach(c => c.classList.remove("active-tab"));
-    document.querySelector(tab.dataset.target).classList.add("active-tab");
+    const target = document.querySelector(tab.dataset.target);
+    if (target) target.classList.add("active-tab");
 
     document.querySelectorAll("[data-target]").forEach(t => t.classList.remove("active-tab"));
     tab.classList.add("active-tab");
   });
 });
 
-/*=============== DELIVERY MAP & PROGRESS ===============*/
-if (document.getElementById("map")) {
-  const progressFill = document.getElementById("progressFill");
-  if (progressFill) {
-    let progress = 30;
-    const timer = setInterval(() => {
-      progress += Math.random() * 15;
-      if (progress > 100) progress = 100;
-      progressFill.style.width = `${progress}%`;
-      if (progress >= 100) clearInterval(timer);
+/*=============== CHATBOT FUNCTIONALITY (FIXED - Moved outside click listener) ===============*/
+document.addEventListener('DOMContentLoaded', function () {
+  const chatWindow = document.getElementById('chat-window');
+  const userInput = document.getElementById('user-input');
+  const sendBtn = document.getElementById('send-btn');
+
+  if (!chatWindow || !userInput || !sendBtn) return;
+
+  function addBotMessage(text) {
+    const msg = document.createElement('div');
+    msg.className = 'message bot-message';
+    msg.textContent = text;
+    chatWindow.appendChild(msg);
+    chatWindow.scrollTop = chatWindow.scrollHeight;
+  }
+
+  function addUserMessage(text) {
+    const msg = document.createElement('div');
+    msg.className = 'message user-message';
+    msg.textContent = text;
+    chatWindow.appendChild(msg);
+    chatWindow.scrollTop = chatWindow.scrollHeight;
+  }
+
+  function sendMessage() {
+    const text = userInput.value.trim();
+    if (!text) return;
+    addUserMessage(text);
+    userInput.value = '';
+
+    setTimeout(() => {
+      const botReplies = [
+        "That's a wonderful occasion! 💐 I recommend our Luxury Rose Bouquet.",
+        "Would you like me to suggest something romantic, elegant, or colorful?",
+        "I can help you schedule delivery on any date you want.",
+        "Perfect! Shall I also add a personalized message card?"
+      ];
+      const randomReply = botReplies[Math.floor(Math.random() * botReplies.length)];
+      addBotMessage(randomReply);
     }, 700);
   }
 
-  const map = L.map("map").setView([35.55, 45.43], 10);
-  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png").addTo(map);
-
-  const truck = L.marker([35.55, 45.43], {
-    icon: L.divIcon({ html: "🚚", iconSize: [40, 40] })
-  }).addTo(map).bindPopup("Your bouquet is on the way!").openPopup();
-
-  const route = [[35.55, 45.43], [35.56, 45.45], [35.57, 45.48], [35.58, 45.52], [35.57, 45.57], [35.55, 45.60]];
-
-  L.polyline(route, {
-    color: "#c14e8f",
-    weight: 5,
-    opacity: 0.8
-  }).addTo(map);
-
-  map.fitBounds(route);
-
-  L.marker(route[0])
-    .addTo(map)
-    .bindPopup("🌷 Shop - Order picked up");
-
-  L.marker(route[route.length - 1])
-    .addTo(map)
-    .bindPopup("🏠 Customer - Delivery destination");
-
-  let i = 0;
-
-  setInterval(() => {
-    let i = 0;
-
-    const deliveryTimer = setInterval(() => {
-      i++;
-
-      if (i >= route.length) {
-        clearInterval(deliveryTimer);
-        truck.bindPopup("✅ Delivered successfully!").openPopup();
-        return;
-      }
-
-      truck.setLatLng(route[i]);
-
-      const progress = ((i + 1) / route.length) * 100;
-      if (progressFill) {
-        progressFill.style.width = `${progress}%`;
-      }
-    }, 1500);
-    truck.setLatLng(route[i]);
-
-    const progress = ((i + 1) / route.length) * 100;
-    if (progressFill) {
-      progressFill.style.width = `${progress}%`;
-    }
-  }, 1500);
-
-}
-
-/*=============== INIT ===============*/
-document.addEventListener("click", function (e) {
-
-
-  if (e.target.closest(".share__btn")) {
-    const card = e.target.closest(".product__item");
-    const menu = card.querySelector(".share-menu");
-
-    // داخستنی هەموو menuکان
-    document.querySelectorAll(".share-menu").forEach(m => {
-      m.classList.remove("active");
-    });
-
-    menu.classList.toggle("active");
-  }
-
-
-  if (e.target.classList.contains("share-link")) {
-    const card = e.target.closest(".product__item");
-    const title = card.querySelector(".product__title").innerText;
-    const url = window.location.href;
-
-    if (e.target.classList.contains("fb")) {
-      window.open(`https://www.facebook.com/sharer/sharer.php?u=${url}`);
-    }
-
-    if (e.target.classList.contains("wa")) {
-      window.open(`https://wa.me/?text=${title} ${url}`);
-    }
-
-    if (e.target.classList.contains("tg")) {
-      window.open(`https://t.me/share/url?url=${url}&text=${title}`);
-    }
-  }
-
-  // 👉 داخستن کاتێک لە دەرەوە کرتە دەکەیت
-  if (!e.target.closest(".product__item")) {
-    document.querySelectorAll(".share-menu").forEach(m => {
-      m.classList.remove("active");
-    });
-  }
-
-
-  // =============== CHATBOT FUNCTIONALITY ===============
-  document.addEventListener('DOMContentLoaded', function () {
-    const chatWindow = document.getElementById('chat-window');
-    const userInput = document.getElementById('user-input');
-    const sendBtn = document.getElementById('send-btn');
-
-    if (!chatWindow || !userInput || !sendBtn) return; // Only run on chatbot page
-
-    // Add welcome message
-    function addBotMessage(text) {
-      const msg = document.createElement('div');
-      msg.className = 'message bot-message';
-      msg.textContent = text;
-      chatWindow.appendChild(msg);
-      chatWindow.scrollTop = chatWindow.scrollHeight;
-    }
-
-    function addUserMessage(text) {
-      const msg = document.createElement('div');
-      msg.className = 'message user-message';
-      msg.textContent = text;
-      chatWindow.appendChild(msg);
-      chatWindow.scrollTop = chatWindow.scrollHeight;
-    }
-
-    // Send message
-    function sendMessage() {
-      const text = userInput.value.trim();
-      if (!text) return;
-
-      addUserMessage(text);
-      userInput.value = '';
-
-      // Simulate AI thinking + reply
-      setTimeout(() => {
-        const botReplies = [
-          "That's a wonderful occasion! 💐 I recommend our Luxury Rose Bouquet.",
-          "Would you like me to suggest something romantic, elegant, or colorful?",
-          "I can help you schedule delivery on any date you want.",
-          "Perfect! Shall I also add a personalized message card?",
-          "Here are some popular choices for Mother's Day 🌷"
-        ];
-        const randomReply = botReplies[Math.floor(Math.random() * botReplies.length)];
-        addBotMessage(randomReply);
-      }, 700);
-    }
-
-    // Event listeners
-    sendBtn.addEventListener('click', sendMessage);
-
-    userInput.addEventListener('keypress', function (e) {
-      if (e.key === 'Enter') {
-        sendMessage();
-      }
-    });
-
-    // Initial welcome message
-    setTimeout(() => {
-      addBotMessage("Hello! 🌸 I'm Liora, your personal flower assistant. How can I help you choose the perfect bouquet today?");
-    }, 600);
+  sendBtn.addEventListener('click', sendMessage);
+  userInput.addEventListener('keypress', function (e) {
+    if (e.key === 'Enter') sendMessage();
   });
+
+  setTimeout(() => {
+    addBotMessage("Hello! 🌸 I'm Liora, your personal flower assistant. How can I help you today?");
+  }, 600);
 });
-function addToWishlist(product) {
-  let wishlist = JSON.parse(localStorage.getItem("liora_wishlist")) || [];
 
-  const exists = wishlist.some(item => item.id === product.id);
-
-  if (!exists) {
-    wishlist.push(product);
-    localStorage.setItem("liora_wishlist", JSON.stringify(wishlist));
-    alert("Added to wishlist 💖");
-  } else {
-    alert("Already in wishlist!");
-  }
-}
+/*=============== FINAL INIT ===============*/
+console.log("%c✅ All systems loaded successfully!", "color:#10b981; font-weight:bold");

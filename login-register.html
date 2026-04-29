@@ -63,14 +63,16 @@
           </li>
 
 
-          <li class="nav__item search-center">
-            <div class="header__search custom-search">
-              <input type="text" placeholder="Search flowers..." class="form__input search-input" />
-              <button class="search__btn">
-                <img src="assets/img/search.png" alt="search icon" />
-              </button>
-            </div>
-          </li>
+        <li class="nav__item search-center">
+  <div class="header__search custom-search">
+    <input type="text" placeholder="Search flowers..." class="form__input search-input" />
+    <button class="search__btn">
+      <img src="assets/img/search.svg" alt="search icon" />
+    </button>
+
+    <div id="search-history" class="search-history-box"></div>  <!-- ✅ ADD THIS -->
+  </div>
+</li>
 
 
 
@@ -130,7 +132,12 @@
 
     <!--=============== MAIN ===============-->
     <main class="main">
-    
+      <div class="cart__header cart__header-box container">
+      <h2 class="section__title">
+        <span>Login</span> Register 🌸
+      </h2>
+      <p class="delivery__order">Register to save your details </p>
+    </div>
 
       <!--=============== LOGIN-REGISTER ===============-->
       <section class="login-register section--lg">
@@ -182,3 +189,4 @@
     <script src="assets/js/search.js"></script>
   </body>
 </html>
+

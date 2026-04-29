@@ -58,19 +58,20 @@
 
 
           <li class="nav__item">
-            <a href="mother.html" class="nav__link">Mother’s Day</a>
+            <a href="mother.html" class="nav__link">Mother's Day</a>
           </li>
           <li class="nav__item">
             <a href="birthday.html" class="nav__link">Birthday</a>
           </li>
 
-
           <li class="nav__item search-center">
             <div class="header__search custom-search">
               <input type="text" placeholder="Search flowers..." class="form__input search-input" />
               <button class="search__btn">
-                <img src="assets/img/search.png" alt="search icon" />
+                <img src="assets/img/search.svg" alt="search icon" />
               </button>
+
+              <div id="search-history" class="search-history-box"></div> 
             </div>
           </li>
 
@@ -131,16 +132,17 @@
   </header>
   <!--=============== MAIN ===============-->
   <main class="main">
-
+    <div class="cart__header cart__header-box container">
+      <h2 class="section__title">
+        <span>My</span> Account 🌸
+      </h2>
+      <p class="delivery__order">check your account details and preferences</p>
+    </div>
 
     <!--=============== ACCOUNTS ===============-->
     <section class="accounts section--lg">
-        <div class="delivery__header delivery__header-box">
-        <h2 class="section__title" style="margin-bottom: .5rem; font-size: 2.2rem;">
-          <span style="color: #e83e7c;">My</span> Account
-        </h2>
-        <p class="delivery__order">My account</p>
-      </div>
+
+
       <div class="accounts__container container grid">
         <div class="account__tabs">
           <p class="account__tab active-tab" data-target="#dashboard">
@@ -192,30 +194,48 @@
                     <th>Actions</th>
                   </tr>
                 </thead>
-                <tbody>
-                  <tr>
+                <tbody id="orders-tbody">
+                  <tr data-order-id="1357">
                     <td>#1357</td>
                     <td>March 19, 2026</td>
                     <td>Processing</td>
                     <td>$125.00</td>
-                    <td><a href="#" class="view__order">View</a></td>
+                    <td>
+                      <a href="#" class="view__order">View</a>
+                      <button class="delete__order" title="Remove Order">
+                        <i class="fi fi-rs-trash"></i>
+                      </button>
+                    </td>
                   </tr>
-                  <tr>
+                  <tr data-order-id="2468">
                     <td>#2468</td>
                     <td>June 29, 2026</td>
                     <td>Completed</td>
                     <td>$364.00</td>
-                    <td><a href="#" class="view__order">View</a></td>
+                    <td>
+                      <a href="#" class="view__order">View</a>
+                      <button class="delete__order" title="Remove Order">
+                        <i class="fi fi-rs-trash"></i>
+                      </button>
+                    </td>
                   </tr>
-                  <tr>
+                  <tr data-order-id="2366">
                     <td>#2366</td>
                     <td>August 02, 2026</td>
                     <td>Completed</td>
                     <td>$280.00</td>
-                    <td><a href="#" class="view__order">View</a></td>
+                    <td>
+                      <a href="#" class="view__order">View</a>
+                      <button class="delete__order" title="Remove Order">
+                        <i class="fi fi-rs-trash"></i>
+                      </button>
+                    </td>
                   </tr>
                 </tbody>
               </table>
+              <div id="no-orders" class="no-orders" style="display: none; text-align: center; padding: 40px 20px; color: #888;">
+                <p>No orders found 🌷</p>
+              </div>
             </div>
           </div>
 
@@ -307,17 +327,16 @@
   <script src="assets/js/search.js"></script>
   <!--=============== MAIN JS ===============-->
   <script src="assets/js/main.js"></script>
-  <!--<script src="assets/js/account.js"></script>
-    <div id="login-popup" class="login-popup">
+  <script src="assets/js/account.js"></script>
+  <!--=============== search ===============-->
+  <div id="login-popup" class="login-popup">
 
-  <div class="popup-box">
-    <h2>🌸 Oops!</h2>
-    <p>Please login first 💖</p>
-    <button id="go-login-btn">Go to Login</button>
+    <div class="popup-box">
+      <h2>🌸 Oops!</h2>
+      <p>Please login first 💖</p>
+      <button id="go-login-btn">Go to Login</button>
+    </div>
   </div>
-</div>
-=============== search ===============
-    <script src="assets/js/search.js"></script>-->
 </body>
 
 </html>

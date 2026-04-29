@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,7 +8,9 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500&display=swap"
+    rel="stylesheet">
 
   <link rel="stylesheet" href="assets/css/styles.css">
   <link rel="stylesheet" href="assets/css/search.css">
@@ -16,23 +19,29 @@
   <style>
     /* ── TOKENS ─────────────────────────────── */
     :root {
-      --rose:         #e91e63;
-      --rose-light:   #ff6fa5;
-      --rose-pale:    #fce4ec;
-      --rose-blush:   #fff0f6;
-      --rose-glow:    rgba(233,30,99,.13);
-      --rose-shadow:  rgba(233,30,99,.22);
-      --petal-1:      #ffd6e7;
-      --text-dark:    #2d1a24;
-      --text-mid:     #7a5568;
-      --text-soft:    #b08fa0;
-      --white:        #ffffff;
-      --radius-card:  22px;
-      --ease-bounce:  cubic-bezier(.34,1.56,.64,1);
+      --rose: #e91e63;
+      --rose-light: #ff6fa5;
+      --rose-pale: #fce4ec;
+      --rose-blush: #fff0f6;
+      --rose-glow: rgba(233, 30, 99, .13);
+      --rose-shadow: rgba(233, 30, 99, .22);
+      --petal-1: #ffd6e7;
+      --text-dark: #2d1a24;
+      --text-mid: #7a5568;
+      --text-soft: #b08fa0;
+      --white: #ffffff;
+      --radius-card: 22px;
+      --ease-bounce: cubic-bezier(.34, 1.56, .64, 1);
     }
 
     /* ── RESET / BASE ───────────────────────── */
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
     body {
       font-family: 'DM Sans', sans-serif;
@@ -53,17 +62,65 @@
       animation: drift linear infinite;
       z-index: 0;
     }
-    .petal:nth-child(1)  { left:  5%; animation-duration: 14s; animation-delay:  0s; }
-    .petal:nth-child(2)  { left: 20%; animation-duration: 18s; animation-delay: -5s; font-size: 1rem; }
-    .petal:nth-child(3)  { left: 40%; animation-duration: 12s; animation-delay: -3s; font-size: 1.6rem; }
-    .petal:nth-child(4)  { left: 60%; animation-duration: 16s; animation-delay: -8s; }
-    .petal:nth-child(5)  { left: 80%; animation-duration: 20s; animation-delay: -2s; font-size: .9rem; }
-    .petal:nth-child(6)  { left: 92%; animation-duration: 13s; animation-delay: -6s; font-size: 1.8rem; }
+
+    .petal:nth-child(1) {
+      left: 5%;
+      animation-duration: 14s;
+      animation-delay: 0s;
+    }
+
+    .petal:nth-child(2) {
+      left: 20%;
+      animation-duration: 18s;
+      animation-delay: -5s;
+      font-size: 1rem;
+    }
+
+    .petal:nth-child(3) {
+      left: 40%;
+      animation-duration: 12s;
+      animation-delay: -3s;
+      font-size: 1.6rem;
+    }
+
+    .petal:nth-child(4) {
+      left: 60%;
+      animation-duration: 16s;
+      animation-delay: -8s;
+    }
+
+    .petal:nth-child(5) {
+      left: 80%;
+      animation-duration: 20s;
+      animation-delay: -2s;
+      font-size: .9rem;
+    }
+
+    .petal:nth-child(6) {
+      left: 92%;
+      animation-duration: 13s;
+      animation-delay: -6s;
+      font-size: 1.8rem;
+    }
+
     @keyframes drift {
-      0%   { transform: translateY(-60px) rotate(0deg);   opacity: 0; }
-      10%  { opacity: .18; }
-      90%  { opacity: .18; }
-      100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+      0% {
+        transform: translateY(-60px) rotate(0deg);
+        opacity: 0;
+      }
+
+      10% {
+        opacity: .18;
+      }
+
+      90% {
+        opacity: .18;
+      }
+
+      100% {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0;
+      }
     }
 
     /* ── HEADER ─────────────────────────────── */
@@ -71,10 +128,10 @@
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(255,255,255,.75);
+      background: rgba(255, 255, 255, .75);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
-      border-bottom: 1px solid rgba(233,30,99,.08);
+      border-bottom: 1px solid rgba(233, 30, 99, .08);
       padding: 14px 0;
     }
 
@@ -111,7 +168,7 @@
       padding: 11px 20px 11px 44px;
       border-radius: 50px;
       border: 2px solid var(--petal-1);
-      background: rgba(255,255,255,.9);
+      background: rgba(255, 255, 255, .9);
       font-family: 'DM Sans', sans-serif;
       font-size: 14px;
       color: var(--text-dark);
@@ -119,12 +176,14 @@
       transition: border-color .25s, box-shadow .25s, background .25s;
     }
 
-    .search-input::placeholder { color: var(--text-soft); }
+    .search-input::placeholder {
+      color: var(--text-soft);
+    }
 
     .search-input:focus {
       border-color: var(--rose);
       background: var(--white);
-      box-shadow: 0 0 0 4px rgba(233,30,99,.08), 0 4px 16px rgba(233,30,99,.12);
+      box-shadow: 0 0 0 4px rgba(233, 30, 99, .08), 0 4px 16px rgba(233, 30, 99, .12);
     }
 
     /* search icon */
@@ -142,84 +201,141 @@
     #search-history {
       position: absolute;
       top: calc(100% + 10px);
-      left: 0; right: 0;
+      left: 0;
+      right: 0;
       background: var(--white);
       border-radius: 20px;
-      box-shadow: 0 12px 48px var(--rose-glow), 0 2px 8px rgba(0,0,0,.07);
+      box-shadow: 0 12px 48px var(--rose-glow), 0 2px 8px rgba(0, 0, 0, .07);
       display: none;
       z-index: 999;
       overflow: hidden;
-      border: 1.5px solid rgba(233,30,99,.09);
+      border: 1.5px solid rgba(233, 30, 99, .09);
       animation: dropIn .22s var(--ease-bounce);
+      min-width: 280px;
     }
 
     @keyframes dropIn {
-      from { opacity:0; transform: translateY(-8px) scale(.97); }
-      to   { opacity:1; transform: translateY(0)    scale(1);   }
+      from {
+        opacity: 0;
+        transform: translateY(-8px) scale(.97);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
     }
 
     .history-header {
       font-family: 'Playfair Display', serif;
-      font-size: 15px;
+      font-size: 13px;
       font-weight: 600;
-      color: var(--text-dark);
-      padding: 15px 18px 10px;
+      color: var(--text-soft);
+      padding: 12px 16px 8px;
       border-bottom: 1px solid var(--rose-pale);
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
     }
 
     .history-item {
       display: flex;
       align-items: center;
-      gap: 14px;
-      padding: 10px 14px;
+      gap: 12px;
+      padding: 8px 14px;
       cursor: pointer;
       transition: background .18s;
-      border-bottom: 1px solid rgba(233,30,99,.04);
+      border-bottom: 1px solid rgba(233, 30, 99, .04);
     }
-    .history-item:last-child { border-bottom: none; }
-    .history-item:hover { background: var(--rose-blush); }
 
+    .history-item:last-child {
+      border-bottom: none;
+    }
+
+    .history-item:hover {
+      background: var(--rose-blush);
+    }
+
+    /* 🌸 CUTE SMALL HISTORY THUMBNAILS 🌸 */
     .history-thumb {
-      width: 48px; height: 48px;
-      border-radius: 12px;
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
       object-fit: cover;
       flex-shrink: 0;
       background: var(--rose-pale);
+      border: 2px solid var(--rose-pale);
+      transition: transform .2s var(--ease-bounce), border-color .2s;
     }
+
+    .history-item:hover .history-thumb {
+      transform: scale(1.1);
+      border-color: var(--rose-light);
+    }
+
     .history-thumb--placeholder {
-      display: flex; align-items: center; justify-content: center;
-      font-size: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: var(--rose-blush);
+      border: 2px solid var(--rose-pale);
     }
 
     .history-item__text {
       flex: 1;
-      font-size: 14px;
+      font-size: 13px;
       color: var(--text-dark);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+      font-weight: 400;
     }
-    .history-item:hover .history-item__text { color: var(--rose); }
+
+    .history-item:hover .history-item__text {
+      color: var(--rose);
+    }
 
     .history-item__remove {
       flex-shrink: 0;
-      width: 28px; height: 28px;
+      width: 22px;
+      height: 22px;
       border-radius: 50%;
       border: none;
       background: transparent;
       color: var(--text-soft);
-      font-size: 12px;
+      font-size: 10px;
       cursor: pointer;
-      display: flex; align-items: center; justify-content: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       opacity: 0;
       transition: background .18s, color .18s, opacity .18s;
     }
-    .history-item:hover .history-item__remove { opacity: 1; }
-    .history-item__remove:hover { background: var(--rose-pale); color: var(--rose); }
+
+    .history-item:hover .history-item__remove {
+      opacity: 1;
+    }
+
+    .history-item__remove:hover {
+      background: var(--rose-pale);
+      color: var(--rose);
+    }
 
     /* ── CONTAINER ──────────────────────────── */
-    .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
-    .section   { padding: 48px 0 80px; position: relative; z-index: 1; }
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .section {
+      padding: 48px 0 80px;
+      position: relative;
+      z-index: 1;
+    }
 
     /* ── SEARCH HERO ────────────────────────── */
     .search-header {
@@ -234,9 +350,17 @@
       margin-bottom: .5rem;
       animation: floatIcon 3s ease-in-out infinite;
     }
+
     @keyframes floatIcon {
-      0%,100% { transform: translateY(0) rotate(-4deg); }
-      50%      { transform: translateY(-7px) rotate(4deg); }
+
+      0%,
+      100% {
+        transform: translateY(0) rotate(-4deg);
+      }
+
+      50% {
+        transform: translateY(-7px) rotate(4deg);
+      }
     }
 
     #search-title {
@@ -253,9 +377,15 @@
       line-height: 1.2;
       margin-bottom: .4rem;
     }
+
     @keyframes shimmer {
-      0%   { background-position: 0%   center; }
-      100% { background-position: 200% center; }
+      0% {
+        background-position: 0% center;
+      }
+
+      100% {
+        background-position: 200% center;
+      }
     }
 
     .search-subtext {
@@ -276,8 +406,17 @@
       font-size: 18px;
       letter-spacing: 6px;
     }
-    .search-divider span { display: inline-block; animation: spin 8s linear infinite; }
-    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .search-divider span {
+      display: inline-block;
+      animation: spin 8s linear infinite;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
 
     /* ── PRODUCTS GRID ──────────────────────── */
     .products__container {
@@ -291,8 +430,8 @@
       background: var(--white);
       border-radius: var(--radius-card);
       padding: 13px;
-      box-shadow: 0 4px 18px var(--rose-glow), 0 1px 4px rgba(0,0,0,.04);
-      border: 1.5px solid rgba(233,30,99,.07);
+      box-shadow: 0 4px 18px var(--rose-glow), 0 1px 4px rgba(0, 0, 0, .04);
+      border: 1.5px solid rgba(233, 30, 99, .07);
       transition: transform .3s var(--ease-bounce), box-shadow .3s ease, border-color .3s ease;
       overflow: hidden;
       animation: cardIn .5s var(--ease-bounce) both;
@@ -305,42 +444,81 @@
       position: absolute;
       inset: 0;
       border-radius: var(--radius-card);
-      background: linear-gradient(135deg, rgba(255,214,231,.22) 0%, transparent 55%);
+      background: linear-gradient(135deg, rgba(255, 214, 231, .22) 0%, transparent 55%);
       pointer-events: none;
     }
 
-    .product__item:nth-child(1) { animation-delay:.05s; }
-    .product__item:nth-child(2) { animation-delay:.10s; }
-    .product__item:nth-child(3) { animation-delay:.15s; }
-    .product__item:nth-child(4) { animation-delay:.20s; }
-    .product__item:nth-child(5) { animation-delay:.25s; }
-    .product__item:nth-child(6) { animation-delay:.30s; }
-    .product__item:nth-child(7) { animation-delay:.35s; }
-    .product__item:nth-child(8) { animation-delay:.40s; }
+    .product__item:nth-child(1) {
+      animation-delay: .05s;
+    }
+
+    .product__item:nth-child(2) {
+      animation-delay: .10s;
+    }
+
+    .product__item:nth-child(3) {
+      animation-delay: .15s;
+    }
+
+    .product__item:nth-child(4) {
+      animation-delay: .20s;
+    }
+
+    .product__item:nth-child(5) {
+      animation-delay: .25s;
+    }
+
+    .product__item:nth-child(6) {
+      animation-delay: .30s;
+    }
+
+    .product__item:nth-child(7) {
+      animation-delay: .35s;
+    }
+
+    .product__item:nth-child(8) {
+      animation-delay: .40s;
+    }
 
     @keyframes cardIn {
-      from { opacity:0; transform: translateY(22px) scale(.95); }
-      to   { opacity:1; transform: translateY(0)    scale(1);   }
+      from {
+        opacity: 0;
+        transform: translateY(22px) scale(.95);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
     }
 
     .product__item:hover {
       transform: translateY(-8px) scale(1.02);
-      box-shadow: 0 20px 50px var(--rose-shadow), 0 4px 12px rgba(0,0,0,.06);
-      border-color: rgba(233,30,99,.2);
+      box-shadow: 0 20px 50px var(--rose-shadow), 0 4px 12px rgba(0, 0, 0, .06);
+      border-color: rgba(233, 30, 99, .2);
     }
 
-    .product__banner { overflow: hidden; border-radius: 14px; }
+    .product__banner {
+      overflow: hidden;
+      border-radius: 14px;
+    }
 
     .product__img {
-      width: 100%; height: 200px;
+      width: 100%;
+      height: 200px;
       object-fit: cover;
       border-radius: 14px;
       display: block;
       transition: transform .4s ease;
     }
-    .product__item:hover .product__img { transform: scale(1.06); }
 
-    .product__content { padding: 10px 4px 4px; }
+    .product__item:hover .product__img {
+      transform: scale(1.06);
+    }
+
+    .product__content {
+      padding: 10px 4px 4px;
+    }
 
     .product__category {
       display: inline-block;
@@ -364,9 +542,15 @@
       line-height: 1.35;
       transition: color .2s;
     }
-    .product__item:hover .product__title { color: var(--rose); }
 
-    .product__price { display: flex; align-items: center; }
+    .product__item:hover .product__title {
+      color: var(--rose);
+    }
+
+    .product__price {
+      display: flex;
+      align-items: center;
+    }
 
     .new__price {
       font-weight: 600;
@@ -402,19 +586,157 @@
     .no-results__sub {
       color: var(--text-soft);
       font-size: 14px;
+      margin-bottom: 1.5rem;
+    }
+
+    /* No results chips */
+    .no-results__chips {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .no-results__chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 16px;
+      border-radius: 50px;
+      background: var(--white);
+      border: 1.5px solid var(--petal-1);
+      color: var(--text-mid);
+      font-size: 13px;
+      font-weight: 500;
+      text-decoration: none;
+      transition: all .2s var(--ease-bounce);
+      box-shadow: 0 2px 8px var(--rose-glow);
+    }
+
+    .no-results__chip:hover {
+      background: var(--rose-blush);
+      border-color: var(--rose-light);
+      color: var(--rose);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px var(--rose-glow);
     }
 
     /* ── ANIMATIONS ─────────────────────────── */
     @keyframes fadeUp {
-      from { opacity:0; transform: translateY(18px); }
-      to   { opacity:1; transform: translateY(0);    }
+      from {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
 
     /* ── SCROLLBAR ──────────────────────────── */
-    ::-webkit-scrollbar { width: 6px; }
-    ::-webkit-scrollbar-track { background: transparent; }
-    ::-webkit-scrollbar-thumb { background: var(--petal-1); border-radius: 10px; }
-    ::-webkit-scrollbar-thumb:hover { background: var(--rose-light); }
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--petal-1);
+      border-radius: 10px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--rose-light);
+    }
+
+    /* ── INVALID TOAST ──────────────────────── */
+    #invalid-toast {
+      position: fixed;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: var(--white);
+      border-radius: 18px;
+      padding: 14px 22px;
+      box-shadow: 0 12px 40px var(--rose-shadow), 0 4px 12px rgba(0, 0, 0, .08);
+      border: 1.5px solid var(--rose-pale);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      z-index: 1000;
+      opacity: 0;
+      transition: transform .4s var(--ease-bounce), opacity .3s ease;
+      pointer-events: none;
+    }
+
+    #invalid-toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    #invalid-toast.hide {
+      transform: translateX(-50%) translateY(20px);
+      opacity: 0;
+    }
+
+    .invalid-toast__icon {
+      font-size: 1.6rem;
+      flex-shrink: 0;
+    }
+
+    .invalid-toast__body {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .invalid-toast__title {
+      font-family: 'Playfair Display', serif;
+      font-weight: 600;
+      font-size: 14px;
+      color: var(--text-dark);
+    }
+
+    .invalid-toast__sub {
+      font-size: 12px;
+      color: var(--text-soft);
+      margin-top: 2px;
+    }
+
+    /* Input shake animation */
+    .search-input.invalid {
+      animation: shake .5s ease;
+      border-color: var(--rose);
+    }
+
+    @keyframes shake {
+
+      0%,
+      100% {
+        transform: translateX(0);
+      }
+
+      20% {
+        transform: translateX(-6px);
+      }
+
+      40% {
+        transform: translateX(6px);
+      }
+
+      60% {
+        transform: translateX(-4px);
+      }
+
+      80% {
+        transform: translateX(4px);
+      }
+    }
   </style>
 </head>
 
@@ -429,7 +751,7 @@
   <div class="petal" aria-hidden="true">🌺</div>
 
   <!-- ── HEADER ── -->
-<header class="header">
+  <header class="header">
     <div class="header__top">
       <div class="header__container container">
         <div class="header__contact">
@@ -458,25 +780,23 @@
 
 
           <li class="nav__item">
-            <a href="mother.html" class="nav__link">Mother’s Day</a>
+            <a href="mother.html" class="nav__link">Mother's Day</a>
           </li>
           <li class="nav__item">
             <a href="birthday.html" class="nav__link">Birthday</a>
           </li>
 
 
-          <li class="nav__item search-center">
-            <div class="header__search custom-search">
-              <input type="text" placeholder="Search flowers, bears, chocolates, gifts..." class="form__input search-input" />
-              <button class="search__btn">
-                <img src="assets/img/search.png" alt="search icon" />
-              </button>
+        <li class="nav__item search-center">
+  <div class="header__search custom-search">
+    <input type="text" placeholder="Search flowers..." class="form__input search-input" />
+    <button class="search__btn">
+      <img src="assets/img/search.svg" alt="search icon" />
+    </button>
 
-              <div id="search-history" class="search-history-box"></div>
-            </div>
-          </li>
-
-
+    <div id="search-history" class="search-history-box"></div>  <!-- ✅ ADD THIS -->
+  </div>
+</li>
 
           <li class="nav__item">
             <a href="birthday.html" class="nav__link">New Year</a>
@@ -505,7 +825,7 @@
           <img src="assets/img/robot-pink.svg" alt="AI Assistant" class="robot-icon" />
         </a>
 
-              <!-- Cute Menu Dropdown -->
+        <!-- Cute Menu Dropdown -->
         <div class="user-menu-container">
           <a href="#" class="header__action-btn user-menu-btn" title="My Liora Menu">
             <img src="assets/img/menu-pink.svg" alt="Menu" />
@@ -554,27 +874,28 @@
       <p class="no-results__title">Not available…</p>
       <p class="no-results__sub">We couldn't find that. Try one of these:</p>
       <div class="no-results__chips">
-        <a href="rose.html"       class="no-results__chip">🌹 Roses</a>
-        <a href="tulip.html"      class="no-results__chip">🌷 Tulips</a>
-        <a href="lily.html"       class="no-results__chip">🌸 Lilies</a>
-        <a href="orchids.html"    class="no-results__chip">🌺 Orchids</a>
-        <a href="sunflower.html"  class="no-results__chip">🌻 Sunflowers</a>
-        <a href="valentine.html"  class="no-results__chip">🐻 Bears</a>
-        <a href="valentine.html"  class="no-results__chip">🍫 Chocolates</a>
-        <a href="occasions.html"  class="no-results__chip">🎁 Gifts</a>
+        <a href="rose.html" class="no-results__chip">🌹 Roses</a>
+        <a href="tulip.html" class="no-results__chip">🌷 Tulips</a>
+        <a href="lily.html" class="no-results__chip">🌸 Lilies</a>
+        <a href="orchids.html" class="no-results__chip">🌺 Orchids</a>
+        <a href="sunflower.html" class="no-results__chip">🌻 Sunflowers</a>
+        <a href="valentine.html" class="no-results__chip">🐻 Bears</a>
+        <a href="valentine.html" class="no-results__chip">🍫 Chocolates</a>
+        <a href="occasions.html" class="no-results__chip">🎁 Gifts</a>
       </div>
     </div>
 
   </main>
 
-<div id="invalid-toast">
-  <span class="invalid-toast__icon">🥀</span>
-  <div class="invalid-toast__body">
-    <span class="invalid-toast__title">Not available…</span>
-    <span class="invalid-toast__sub">Try flowers, bears, or chocolates 🌸</span>
+  <div id="invalid-toast">
+    <span class="invalid-toast__icon">🥀</span>
+    <div class="invalid-toast__body">
+      <span class="invalid-toast__title">Not available…</span>
+      <span class="invalid-toast__sub">Try flowers, bears, or chocolates 🌸</span>
+    </div>
   </div>
-</div>
   <script src="assets/js/search.js"></script>
 
 </body>
+
 </html>

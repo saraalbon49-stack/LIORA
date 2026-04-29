@@ -110,8 +110,6 @@ const masterCatalog = [
   { id: "chocolate_5",  title: "Luxury Valentine Chocolate", category: "Chocolates",price: "$58", image: "assets/img/items/chocolate/chocolate_5.jpg", link: "giftdetail.html?id=chocolate_5" }
 ];
 
-// (duplicate early listener removed — single listener below handles all navigation)
-
 // =============================
 // 🌸 SEARCH INPUT SETUP
 // =============================
@@ -147,7 +145,6 @@ function findBestMatch(query) {
   if (includedByQuery) return includedByQuery;
 
   // 6️⃣ ALL WORDS MATCH IN ANY ORDER & ANY CASE
-  //    e.g. "PASTEL PINK DREAM LILIES", "dream lilies pastel pink", "pastel pink dream lilies" all work
   const qWords = q.split(/\s+/).filter(Boolean);
   if (qWords.length > 1) {
     const allWordsMatch = masterCatalog.find(p => {
@@ -164,6 +161,36 @@ function findBestMatch(query) {
   if (categoryMatch) return { isCategory: true, category: categoryMatch.category };
 
   return null;
+}
+
+
+// =============================
+// 🌸 FIND ALL MATCHING PRODUCTS
+// =============================
+function findAllMatches(query) {
+  const q = query.toLowerCase().trim();
+  if (!q) return [];
+
+  const qWords = q.split(/\s+/).filter(Boolean);
+
+  return masterCatalog.filter(p => {
+    const title = p.title.toLowerCase();
+    const category = p.category.toLowerCase();
+    const fullText = title + " " + category;
+
+    // Check if all query words appear somewhere in title or category
+    return qWords.every(word => fullText.includes(word));
+  }).sort((a, b) => {
+    // Sort by relevance: exact matches first, then starts with, then includes
+    const aTitle = a.title.toLowerCase();
+    const bTitle = b.title.toLowerCase();
+
+    if (aTitle === q && bTitle !== q) return -1;
+    if (bTitle === q && aTitle !== q) return 1;
+    if (aTitle.startsWith(q) && !bTitle.startsWith(q)) return -1;
+    if (bTitle.startsWith(q) && !aTitle.startsWith(q)) return 1;
+    return 0;
+  });
 }
 
 
@@ -190,21 +217,19 @@ const categoryPages = {
   "basket": "occasions.html", "garden": "occasions.html",
   "gift box": "occasions.html", "romantic box": "occasions.html"
 };
-function redirectIfPureCategory(value) {
-  const v = value.toLowerCase().trim();
 
-  // Sort longest keys first so "mini roses" beats "rose"
+// Check if query is a PURE category keyword (not a product name containing a category word)
+function isPureCategoryQuery(value) {
+  const v = value.toLowerCase().trim();
+  const wordCount = v.split(/\s+/).length;
+
+  // Only treat as pure category if 1-2 words AND matches a category key exactly
+  if (wordCount > 2) return false;
+
   const sortedKeys = Object.keys(categoryPages).sort((a, b) => b.length - a.length);
 
   for (let key of sortedKeys) {
-    if (
-      v === key ||
-      v === key + "s" ||
-      v === key + "es" ||
-      v === key.replace(/s$/, "") ||
-      v.includes(key)
-    ) {
-      window.location.href = categoryPages[key];
+    if (v === key || v === key + "s" || v === key + "es") {
       return true;
     }
   }
@@ -212,10 +237,20 @@ function redirectIfPureCategory(value) {
   return false;
 }
 
-// Helper: is this query a pure category keyword (1-2 words, no product match)?
-function isCategoryOnlyQuery(value) {
-  const wordCount = value.trim().split(/\s+/).length;
-  return wordCount <= 2;
+function redirectIfPureCategory(value) {
+  if (!isPureCategoryQuery(value)) return false;
+
+  const v = value.toLowerCase().trim();
+  const sortedKeys = Object.keys(categoryPages).sort((a, b) => b.length - a.length);
+
+  for (let key of sortedKeys) {
+    if (v === key || v === key + "s" || v === key + "es" || v === key.replace(/s$/, "")) {
+      window.location.href = categoryPages[key];
+      return true;
+    }
+  }
+
+  return false;
 }
 
 
@@ -228,15 +263,19 @@ if (searchInput) {
     e.preventDefault();
 
     const rawValue = this.value.trim();
+    if (!rawValue) return;
+
     saveSearchHistory(rawValue);
     const value = rawValue.toLowerCase();
 
-    if (!value) return;
-    if (redirectIfPureCategory(value)) return;
+    // STEP 1: Check if it's a pure category query (e.g., "roses", "bears", "chocolates")
+    // Only redirect to category page for SHORT exact category matches
+    if (isPureCategoryQuery(rawValue)) {
+      if (redirectIfPureCategory(rawValue)) return;
+    }
 
-    // A) PRODUCT MATCH FIRST — always highest priority
-    //    This ensures "Pinky Baby Rose Wrap" goes to its detail page,
-    //    not rose.html, even though it contains the word "rose"
+    // STEP 2: Try to find a SPECIFIC product match first
+    // This ensures "Soft Classic Teddy Bear" goes to the product page, not valentine.html
     const match = findBestMatch(rawValue);
 
     if (match && !match.isCategory) {
@@ -244,20 +283,18 @@ if (searchInput) {
       return;
     }
 
-    // B) CATEGORY REDIRECT — runs when:
-    //    - No product was found, OR match was a category-type result
-    //    - Query is short (1-2 words) like "rose", "orchids", "mini roses"
-    //    - OR query exactly equals a category key
-    if (isCategoryOnlyQuery(value) || match?.isCategory) {
+    // STEP 3: If no specific product found, check for category match
+    if (match && match.isCategory) {
+      const catKey = match.category.toLowerCase();
       for (let key in categoryPages) {
-        if (value === key || value.includes(key)) {
+        if (catKey === key || catKey.includes(key)) {
           window.location.href = categoryPages[key];
           return;
         }
       }
     }
 
-    // C) FALLBACK → SEARCH RESULTS PAGE
+    // STEP 4: FALLBACK → SEARCH RESULTS PAGE
     window.location.href = `search.html?q=${encodeURIComponent(rawValue)}`;
   });
 }
@@ -290,23 +327,17 @@ if (searchInput && !isSearchPage) {
 // =============================
 if (isSearchPage) {
   const params = new URLSearchParams(window.location.search);
-  const query = params.get("q")?.toLowerCase() || "";
+  const rawQuery = params.get("q") || "";
+  const query = rawQuery.toLowerCase();
 
   const resultsContainer = document.getElementById("search-results");
   const titleEl = document.getElementById("search-title");
   const noResults = document.getElementById("no-results");
 
-  if (titleEl) titleEl.textContent = `Results for "${query}"`;
+  if (titleEl) titleEl.textContent = `Results for "${rawQuery}"`;
 
-  // Filter from master catalog
-  const words = query.split(" ").filter(Boolean);
-
-const filtered = masterCatalog.filter(p => {
-  const text = (p.title + " " + p.category).toLowerCase();
-
-  return words.every(word => text.includes(word));
-});
-
+  // Use findAllMatches for better results
+  const filtered = findAllMatches(rawQuery);
 
   if (filtered.length === 0) {
     if (noResults) noResults.style.display = "block";
@@ -330,6 +361,9 @@ const filtered = masterCatalog.filter(p => {
   }
 }
 
+// =============================
+// 🌸 SEARCH HISTORY
+// =============================
 function saveSearchHistory(query) {
   let history = JSON.parse(localStorage.getItem("lioraSearchHistory")) || [];
 
@@ -347,13 +381,36 @@ function saveSearchHistory(query) {
 
 function getHistoryImage(query) {
   const q = query.toLowerCase().trim();
-  const match = masterCatalog.find(p =>
-    p.title.toLowerCase().includes(q) ||
-    q.includes(p.title.toLowerCase()) ||
-    p.category.toLowerCase() === q ||
-    p.category.toLowerCase().includes(q)
+
+  // Try exact match first
+  let match = masterCatalog.find(p => p.title.toLowerCase() === q);
+  if (match) return match.image;
+
+  // Try title includes query
+  match = masterCatalog.find(p => p.title.toLowerCase().includes(q));
+  if (match) return match.image;
+
+  // Try query includes title
+  match = masterCatalog.find(p => q.includes(p.title.toLowerCase()));
+  if (match) return match.image;
+
+  // Try category match
+  match = masterCatalog.find(p =>
+    p.category.toLowerCase() === q || p.category.toLowerCase().includes(q)
   );
-  return match ? match.image : null;
+  if (match) return match.image;
+
+  // Try word-by-word matching
+  const qWords = q.split(/\s+/).filter(Boolean);
+  if (qWords.length > 0) {
+    match = masterCatalog.find(p => {
+      const titleWords = p.title.toLowerCase().split(/\s+/);
+      return qWords.some(w => titleWords.some(tw => tw.includes(w) || w.includes(tw)));
+    });
+    if (match) return match.image;
+  }
+
+  return null;
 }
 
 function removeSearchHistory(query) {
